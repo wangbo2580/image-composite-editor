@@ -182,6 +182,102 @@ async function handleContact(request, env) {
   return contactJson({ ok: true });
 }
 
+// The site's measurement store (owner-accounts.md "Events"): one POST per
+// reported event (page_view, task_start, task_complete, export) from the
+// page's own helper (lib/events.ts). Nothing about the visitor is kept — no
+// identifier, nothing they typed or uploaded (prd.md: anonymous aggregate
+// counting): only the event name, the page it happened on and a few short
+// props, for the owner's funnel and revenue view in Studio.
+const EVENTS_RATE_LIMIT = 120;
+const EVENTS_RATE_WINDOW_MS = 3_600_000;
+const EVENT_NAME_PATTERN = /^[a-z][a-z0-9_]{1,39}$/;
+const EVENT_PATH_PATTERN = /^\/[\w./-]{0,200}$/;
+const eventRateCounts = new Map();
+
+function eventsJson(data, status) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+      "x-content-type-options": "nosniff",
+    },
+  });
+}
+
+async function handleEvents(request, env) {
+  if (request.method !== "POST") return eventsJson({ error: "method_not_allowed" }, 405);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return eventsJson({ error: "invalid_input" }, 400);
+  }
+  if (!body || typeof body !== "object") return eventsJson({ error: "invalid_input" }, 400);
+  const name = typeof body.name === "string" ? body.name : "";
+  const path = typeof body.path === "string" ? body.path : "";
+  const props = body.props;
+  if (!EVENT_NAME_PATTERN.test(name)) return eventsJson({ error: "invalid_input" }, 400);
+  if (!EVENT_PATH_PATTERN.test(path)) return eventsJson({ error: "invalid_input" }, 400);
+  if (!props || typeof props !== "object" || Array.isArray(props)) return eventsJson({ error: "invalid_input" }, 400);
+  const entries = Object.entries(props);
+  if (entries.length > 8) return eventsJson({ error: "invalid_input" }, 400);
+  const cleanProps = {};
+  for (const [key, value] of entries) {
+    if (key.length > 40) return eventsJson({ error: "invalid_input" }, 400);
+    if (typeof value === "string") {
+      if (value.length > 512) return eventsJson({ error: "invalid_input" }, 400);
+      cleanProps[key] = value;
+    } else if (typeof value === "number" && Number.isFinite(value)) {
+      cleanProps[key] = value;
+    } else if (typeof value === "boolean") {
+      cleanProps[key] = value;
+    } else {
+      return eventsJson({ error: "invalid_input" }, 400);
+    }
+  }
+  if (!env.DB) return eventsJson({ error: "store_unavailable" }, 503);
+  // Rate limit per visitor: QA's visit header when present, else the
+  // connecting IP. Counted in Worker memory — an isolate reset only lets an
+  // extra event row through, it never blocks a visitor or loses a stored one.
+  const visitor =
+    request.headers.get("x-shipsite-qa-visit") ?? request.headers.get("cf-connecting-ip") ?? "unknown";
+  const now = Date.now();
+  let counter = eventRateCounts.get(visitor);
+  if (!counter || now - counter.start >= EVENTS_RATE_WINDOW_MS) {
+    counter = { start: now, count: 0 };
+    eventRateCounts.set(visitor, counter);
+    for (const [key, value] of eventRateCounts) {
+      if (now - value.start >= EVENTS_RATE_WINDOW_MS) eventRateCounts.delete(key);
+    }
+  }
+  counter.count += 1;
+  if (counter.count > EVENTS_RATE_LIMIT) return eventsJson({ error: "rate_limited" }, 429);
+  const id =
+    "evt_" +
+    [...crypto.getRandomValues(new Uint8Array(8))]
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("");
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?1, ?2, ?3, ?4, ?5)",
+    )
+      .bind(id, name, path, JSON.stringify(cleanProps), new Date().toISOString())
+      .run();
+    // The table keeps 90 days; sweep older rows opportunistically so the
+    // store never grows past that without a separate cron.
+    const cutoff = new Date(now - 90 * 24 * 3_600_000).toISOString();
+    await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?1")
+      .bind(cutoff)
+      .run();
+  } catch (error) {
+    console.error(`events-store-failed: ${error?.message ?? error}`);
+    return eventsJson({ error: "store_unavailable" }, 503);
+  }
+  return eventsJson({ ok: true });
+}
+
 // A production Worker whose site URL is another host (the workers.dev address
 // before a domain connects) moves visitors and crawlers to it once and for
 // all, path and query kept. The preview never redirects.
@@ -214,6 +310,9 @@ export default {
     if (hostRedirect) return hostRedirect;
     if (new URL(request.url).pathname === "/api/_site/contact") {
       return handleContact(request, env);
+    }
+    if (new URL(request.url).pathname === "/api/_site/events") {
+      return handleEvents(request, env);
     }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);

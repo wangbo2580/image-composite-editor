@@ -130,9 +130,18 @@
     }
   ],
   "nav": [
-    { "label": "Privacy", "href": "/privacy/" },
-    { "label": "Terms", "href": "/terms/" },
-    { "label": "Contact", "href": "/contact/" }
+    {
+      "label": "Privacy",
+      "href": "/privacy/"
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/"
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/"
+    }
   ],
   "navGroups": [],
   "navMore": [],
@@ -785,7 +794,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1018,5 +1026,8 @@
       ]
     }
   ],
-  "footerNote": "StitchPano is an independent site and is not affiliated with PTGui, PhotoJoiner or Microsoft. It stitches flat panoramic photos, not 360° virtual-tour files. Your photos are processed in your browser and never uploaded; stitching results are automatic and worth checking before you rely on them."
+  "footerNote": "StitchPano is an independent site and is not affiliated with PTGui, PhotoJoiner or Microsoft. It stitches flat panoramic photos, not 360° virtual-tour files. Your photos are processed in your browser and never uploaded; stitching results are automatic and worth checking before you rely on them.",
+  "analyticsTags": {
+    "ga4": "G-F4PHL8SW3P"
+  }
 }

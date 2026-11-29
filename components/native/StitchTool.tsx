@@ -14,6 +14,7 @@ import {
   stitchPanorama,
 } from "../../lib/stitch/browser";
 import type { UiStrings } from "../../lib/ui-strings";
+import { bucketOf, reportEvent } from "../../lib/events";
 
 type Phase = "ready" | "working" | "done";
 type StageKey = "read" | "align" | "blend";
@@ -116,6 +117,12 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
     setError(null);
     setStage("read");
     setProgress({ done: 0, total: thumbs.length });
+    // The plan's measurement (prd.md §5): the core action started, with the
+    // photo count and the stitcher's only mode. Nothing about the photos
+    // themselves — no name, no content — ever goes out.
+    const photoCount = thumbs.length;
+    const startedAt = performance.now();
+    reportEvent("task_start", { photo_count: photoCount, mode: "auto" });
     try {
       const res = await stitchPanorama(photosRef.current, (u: StitchProgress) => {
         setStage(u.stage === "done" ? "blend" : u.stage);
@@ -134,6 +141,21 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
       setWarnings(
         res.warnings.map((w) => (/tilt|straight/i.test(w.text) ? t.warnings.tilt : t.warnings.lowConfidence)),
       );
+      // The result preview is on screen: the core action finished.
+      reportEvent("task_complete", {
+        photo_count: photoCount,
+        duration_bucket: bucketOf(
+          (performance.now() - startedAt) / 1000,
+          [
+            [2, "<2s"],
+            [5, "2-5s"],
+            [15, "5-15s"],
+            [60, "15-60s"],
+          ],
+          "60s+",
+        ),
+        fallback: false,
+      });
       setPhase("done");
     } catch (err) {
       setError(err instanceof StitchError ? err.message : t.errors.errorGeneric);
@@ -146,6 +168,19 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
     setBusy(true);
     try {
       const out = await exportPanorama(result, format, quality / 100, targetWidth || result.width);
+      // The visitor downloaded the watermark-free result.
+      reportEvent("export", {
+        format: format === "image/png" ? "png" : "jpeg",
+        bytes_bucket: bucketOf(
+          out.blob.size,
+          [
+            [1_000_000, "<1MB"],
+            [5_000_000, "1-5MB"],
+            [20_000_000, "5-20MB"],
+          ],
+          "20MB+",
+        ),
+      });
       const url = URL.createObjectURL(out.blob);
       const a = document.createElement("a");
       a.href = url;
