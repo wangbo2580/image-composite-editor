@@ -314,6 +314,9 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
                 {ready ? t.tool.primaryReady : t.tool.primaryNotReady}
               </button>
             </div>
+            {hint ? (
+              <p className="zone-error" role="alert">{hint}</p>
+            ) : null}
           </div>
         ) : null}
 
@@ -442,7 +445,7 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
           </div>
         ) : (
           <div className="canvasbox placeholder">
-            <p>{phase === "working" ? t.tool.workingBayHint : hint ?? t.tool.emptyHint}</p>
+            <p>{phase === "working" ? t.tool.workingBayHint : t.tool.emptyHint}</p>
           </div>
         )}
       </div>

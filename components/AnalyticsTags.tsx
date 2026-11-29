@@ -24,11 +24,14 @@ export default function AnalyticsTags() {
     const ga4 = typeof tags.ga4 === "string" ? tags.ga4.trim() : "";
     if (ga4) {
       window.dataLayer = window.dataLayer || [];
-      window.gtag = function gtag(...args: unknown[]) {
-        (window.dataLayer as unknown[]).push(args);
-      };
-      window.gtag("js", new Date());
-      window.gtag("config", ga4);
+      // The vendor's documented bootstrap form: the Arguments object itself
+      // goes on the queue, so gtag.js reads commands the way it expects.
+      window.gtag = function () {
+        (window.dataLayer as unknown[]).push(arguments);
+      } as unknown as typeof window.gtag;
+      const gtag = window.gtag as (...args: unknown[]) => void;
+      gtag("js", new Date());
+      gtag("config", ga4);
       const script = document.createElement("script");
       script.src = `https://www.googletagmanager.com/gtag/js?id=${ga4}`;
       script.async = true;
@@ -38,15 +41,17 @@ export default function AnalyticsTags() {
     // Microsoft Clarity (analyticsTags.clarity).
     const clarityId = typeof tags.clarity === "string" ? tags.clarity.trim() : "";
     if (clarityId) {
-      window.clarity =
-        window.clarity ||
-        function clarityQueue(...args: unknown[]) {
+      // The vendor's documented bootstrap form: the Arguments object itself
+      // goes on the queue.
+      if (!window.clarity) {
+        window.clarity = function () {
           const queue = window.clarity;
           if (queue) {
             queue.q = queue.q || [];
-            queue.q.push(args);
+            queue.q.push(arguments);
           }
-        };
+        } as unknown as typeof window.clarity;
+      }
       const script = document.createElement("script");
       script.src = `https://www.clarity.ms/tag/${clarityId}`;
       script.async = true;

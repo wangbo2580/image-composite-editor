@@ -1,6 +1,7 @@
 {
   "title": "Contact – StitchPano",
   "description": "Reach StitchPano through the message form: report a stitch that came out wrong, suggest a feature, or ask a privacy question.",
+  "updated": "2026-11-29",
   "h1": "Contact",
   "heroText": "",
   "ctas": [
@@ -48,6 +49,7 @@
         "@type": "WebPage",
         "name": "Contact – StitchPano",
         "url": "https://site.example/contact/",
+        "dateModified": "2026-11-29",
         "publisher": {
           "@type": "Organization",
           "name": "StitchPano"

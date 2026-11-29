@@ -600,14 +600,14 @@ a:hover { color: var(--accent-strong); }
   background: var(--accent);
   color: var(--accent-ink);
 }
-.button-primary:hover { background: var(--accent-strong); }
+.button-primary:hover { background: #f2c066; }
 .button-primary:active { background: var(--accent-deep); }
 .button-primary[aria-disabled="true"] {
   background: var(--not-ready-bg);
   color: var(--not-ready-ink);
   cursor: pointer;
 }
-.button-primary[aria-disabled="true"]:hover { background: #b3944a; }
+.button-primary[aria-disabled="true"]:hover { background: #cdac60; }
 .button-primary[aria-disabled="true"]:active { background: #8f7431; }
 .button-choose {
   background: var(--surface-2);
@@ -650,6 +650,16 @@ a:hover { color: var(--accent-strong); }
   font-size: 0.9375rem;
 }
 .tool .error-panel p { margin: 0; }
+
+/* A validation error about the input itself, shown inside the zone next to
+   the action the visitor just took — red so it reads as an error, announced
+   by role="alert". */
+.zone-error {
+  margin: 0;
+  color: #ff9b93;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
 .tool .error-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
 
 .tool-note {

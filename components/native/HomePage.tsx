@@ -182,7 +182,7 @@ export default function HomePage({
                         height={1253}
                       />
                     </div>
-                    <figcaption>{t.home.pairCaption}{photoCredit}</figcaption>
+                    <figcaption>{t.home.pairCaption}</figcaption>
                   </figure>
                 </div>
               </section>
@@ -285,7 +285,7 @@ export default function HomePage({
                     />
                   </picture>
                 </div>
-                <figcaption>{t.home.seamedCaption}{photoCredit}</figcaption>
+                <figcaption>{t.home.seamedCaption}</figcaption>
               </figure>
             ) : null;
           if (media) {

@@ -17,7 +17,7 @@ _(none yet)_
 - 2026-11-29 · StitchPano 定稿为「暗房长卷」：深石板蓝 #131A22 底＋琥珀 #E4A93C 地平线/接缝色，签名元素是 2px 羽化接缝线；排名网页工具全是白底表单＋广告，暗底长卷是本站区分位。 — why: ev_053/ev_054：PhotoJoiner/IMGonline 只做并排且流程内挂第三方广告，Hugin 是桌面软件；暗底全景第一视觉是无人占据的位置。 (from run_bbd51860-be0-design)
 
 ## Open issues
-_(none yet)_
+- 2026-11-29 · The contact route still depends on migrations 0001/0002 being applied to whatever D1 it answers against: on a fresh local stack a valid submit answers 500 store_unavailable (the events route self-creates its table, conta — why: The QA tester recorded this exact 500 as a local artifact and judged checks/verify-live.mjs sound; the same ensureEventsSchema pattern in worker.mjs would close it if a later round wants the contact form robust on unmigrated stacks too. (from run_b8a22b95-5df)
 
 ## Lessons
-_(none yet)_
+- 2026-11-29 · QA/platform check stacks run the Worker against a fresh local D1 with no tables: every table a site route writes must also be self-created on first write (CREATE TABLE IF NOT EXISTS mirroring its migration SQL) or every  — why: The events entrance POST hit "D1_ERROR: no such table: shipsite_events" on the check's stack although migration 0003 was applied to both remote databases; the route now self-creates the table in worker.mjs (ensureEventsSchema) and tool-smoke passes. (from run_b8a22b95-5df)

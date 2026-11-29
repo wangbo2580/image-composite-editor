@@ -10,6 +10,7 @@ export type UiStrings = {
     navAria: string;
     footerAria: string;
     faqHeading: string;
+    lastUpdated: string;
   };
   tool: {
     toolAria: string;
@@ -101,6 +102,7 @@ const en: UiStrings = {
     navAria: "Site",
     footerAria: "Footer",
     faqHeading: "Frequently asked questions",
+    lastUpdated: "Last updated:",
   },
   tool: {
     toolAria: "Panorama stitching tool",

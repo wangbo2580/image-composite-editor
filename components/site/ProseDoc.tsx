@@ -2,7 +2,7 @@
 // hero, the approved sections in order, and the page's own closing links.
 // Contact is drawn differently and has its own page.
 import Link from "next/link";
-import type { PageContent } from "../../lib/content";
+import { formatDocDate, type PageContent } from "../../lib/content";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { Paragraphs, renderInline } from "./inline";
@@ -21,6 +21,9 @@ export default function ProseDoc({
   const sections = (content.sections ?? []) as unknown as DocSection[];
   const h1 = content.h1 ?? content.title;
   const ctas = content.ctas ?? [];
+  // The page's last-updated marker: the date the document was last revised,
+  // shown as a real <time> element and carried into its JSON-LD dateModified.
+  const updatedDate = formatDocDate(content.updated ?? "");
   return (
     <>
       <SiteHeader config={config} />
@@ -29,6 +32,12 @@ export default function ProseDoc({
           <h1>{h1}</h1>
           {content.heroText ? (
             <p className="lede">{renderInline(content.heroText, "hero")}</p>
+          ) : null}
+          {updatedDate ? (
+            <p className="doc-meta">
+              {t.lastUpdated}{" "}
+              <time dateTime={content.updated}>{updatedDate}</time>
+            </p>
           ) : null}
         </section>
         <div className="container prose">
@@ -66,7 +75,6 @@ export default function ProseDoc({
         ) : null}
       </main>
       <SiteFooter config={config} />
-      {void t}
     </>
   );
 }

@@ -74,11 +74,29 @@ export type PageContent = {
   ctas: PageCta[];
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
+  /** The page's own last-updated date (ISO yyyy-mm-dd), rendered as a visible
+   *  <time> marker by the document pages and stamped into their JSON-LD. */
+  updated?: string;
   schema?: Record<string, unknown>;
   hero?: PageImage;
   gallery?: PageImage[];
   videos?: PageVideo[];
 };
+
+const DOC_MONTHS = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
+/** A document date ("2026-11-29") as the words the page shows ("29 November
+ *  2026"), UTC-pinned so the build and every visitor read the same day.
+ *  Null for a missing or malformed date — the marker then simply does not
+ *  render. */
+export function formatDocDate(iso: string): string | null {
+  const date = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return null;
+  return `${date.getUTCDate()} ${DOC_MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+}
 
 const YOUTUBE_ID = /^[\w-]{11}$/;
 

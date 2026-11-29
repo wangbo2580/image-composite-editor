@@ -206,6 +206,30 @@ function eventsJson(data, status) {
   });
 }
 
+// The events table wherever this Worker runs against a D1 database the
+// migrations have not reached yet (a fresh local stack): created on first
+// write with the exact SQL of migrations/0003_shipsite_events.sql, which
+// stays the canonical record applied to the remote databases.
+let eventsSchemaReady = null;
+function ensureEventsSchema(db) {
+  if (!eventsSchemaReady) {
+    eventsSchemaReady = db
+      .batch([
+        db.prepare(
+          "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT NOT NULL, occurred_at TEXT NOT NULL)",
+        ),
+        db.prepare(
+          "CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events (occurred_at)",
+        ),
+      ])
+      .catch((error) => {
+        eventsSchemaReady = null;
+        throw error;
+      });
+  }
+  return eventsSchemaReady;
+}
+
 async function handleEvents(request, env) {
   if (request.method !== "POST") return eventsJson({ error: "method_not_allowed" }, 405);
   let body;
@@ -260,6 +284,9 @@ async function handleEvents(request, env) {
       .map((byte) => byte.toString(16).padStart(2, "0"))
       .join("");
   try {
+    // A D1 the migration has not reached yet (a fresh local stack) gets the
+    // table here; a migrated database answers with a no-op.
+    await ensureEventsSchema(env.DB);
     await env.DB.prepare(
       "INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?1, ?2, ?3, ?4, ?5)",
     )

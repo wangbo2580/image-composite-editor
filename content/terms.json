@@ -1,6 +1,7 @@
 {
   "title": "Terms of Use – StitchPano",
   "description": "The terms for using StitchPano: the free browser-based panorama stitcher, provided as is, with your photos remaining your own.",
+  "updated": "2026-11-29",
   "h1": "Terms of Use",
   "heroText": "",
   "ctas": [
@@ -54,6 +55,7 @@
         "@type": "WebPage",
         "name": "Terms of Use – StitchPano",
         "url": "https://site.example/terms/",
+        "dateModified": "2026-11-29",
         "publisher": {
           "@type": "Organization",
           "name": "StitchPano"

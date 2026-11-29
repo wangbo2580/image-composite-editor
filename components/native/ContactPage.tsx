@@ -1,6 +1,6 @@
 // The contact page: the ways to reach us where the eye lands, with the form
 // beside them, then what the site cannot help with.
-import type { PageContent } from "../../lib/content";
+import { formatDocDate, type PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import ContactForm from "../site/ContactForm";
@@ -26,6 +26,8 @@ export default function ContactPage({
   const cantHelp = sections.find((s) => s !== write);
   const h1 = content.h1 ?? content.title;
   const ctas = content.ctas ?? [];
+  // Same last-updated marker the document pages carry.
+  const updatedDate = formatDocDate(content.updated ?? "");
 
   return (
     <>
@@ -35,6 +37,12 @@ export default function ContactPage({
           <h1>{h1}</h1>
           {content.heroText ? (
             <p className="lede">{renderInline(content.heroText, "hero")}</p>
+          ) : null}
+          {updatedDate ? (
+            <p className="doc-meta">
+              {t.chrome.lastUpdated}{" "}
+              <time dateTime={content.updated}>{updatedDate}</time>
+            </p>
           ) : null}
         </section>
 

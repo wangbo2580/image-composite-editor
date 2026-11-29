@@ -1,6 +1,7 @@
 {
   "title": "Privacy Policy – StitchPano",
   "description": "How StitchPano handles your photos and data: images are processed in your browser's memory and never uploaded; what the site does and does not collect.",
+  "updated": "2026-11-29",
   "h1": "Privacy",
   "heroText": "",
   "ctas": [
@@ -53,6 +54,7 @@
         "@type": "WebPage",
         "name": "Privacy Policy – StitchPano",
         "url": "https://site.example/privacy/",
+        "dateModified": "2026-11-29",
         "publisher": {
           "@type": "Organization",
           "name": "StitchPano"
