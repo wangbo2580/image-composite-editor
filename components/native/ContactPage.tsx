@@ -29,7 +29,7 @@ export default function ContactPage({
 
   return (
     <>
-      <SiteHeader config={config} currentPath="/contact/" />
+      <SiteHeader config={config} />
       <main id="main">
         <section className="container page-hero">
           <h1>{h1}</h1>

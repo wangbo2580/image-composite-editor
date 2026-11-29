@@ -13,5 +13,5 @@ export default function TermsPage({
   config: SiteConfig;
 }) {
   void route;
-  return <ProseDoc content={content} config={config} currentPath="/terms/" />;
+  return <ProseDoc content={content} config={config} />;
 }

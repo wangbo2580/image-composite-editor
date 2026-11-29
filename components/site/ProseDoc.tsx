@@ -13,11 +13,9 @@ type DocSection = { id?: string; title?: string; body?: string; items?: { title?
 export default function ProseDoc({
   content,
   config,
-  currentPath,
 }: {
   content: PageContent;
   config: SiteConfig;
-  currentPath: string;
 }) {
   const t = uiStringsFor(config.language).chrome;
   const sections = (content.sections ?? []) as unknown as DocSection[];
@@ -25,7 +23,7 @@ export default function ProseDoc({
   const ctas = content.ctas ?? [];
   return (
     <>
-      <SiteHeader config={config} currentPath={currentPath} />
+      <SiteHeader config={config} />
       <main id="main">
         <section className="container page-hero">
           <h1>{h1}</h1>

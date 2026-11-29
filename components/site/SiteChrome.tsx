@@ -1,11 +1,22 @@
+"use client";
+
 // The site's shared chrome: header and footer every page renders. The look
 // lives in app/globals.css; the words come from lib/ui-strings by key.
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 
-export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath: string }) {
+// The router may report "/privacy" while the nav's exported hrefs are
+// "/privacy/", so the active check folds the trailing slash away on both
+// sides before comparing.
+const withoutTrailingSlash = (path: string) =>
+  path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+
+export function SiteHeader({ config }: { config: SiteConfig }) {
   const t = uiStringsFor(config.language).chrome;
+  const pathname = usePathname();
+  const current = pathname ? withoutTrailingSlash(pathname) : null;
   return (
     <>
       <a className="skip-link" href="#main">
@@ -22,7 +33,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={item.href === currentPath ? "page" : undefined}
+                aria-current={current !== null && withoutTrailingSlash(item.href) === current ? "page" : undefined}
               >
                 {item.label}
               </Link>

@@ -76,7 +76,7 @@ export default function HomePage({
 
   return (
     <>
-      <SiteHeader config={config} currentPath="/" />
+      <SiteHeader config={config} />
       <main id="main">
         <section className="container lead">
           <h1>

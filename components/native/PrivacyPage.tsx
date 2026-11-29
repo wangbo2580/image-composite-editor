@@ -13,5 +13,5 @@ export default function PrivacyPage({
   config: SiteConfig;
 }) {
   void route;
-  return <ProseDoc content={content} config={config} currentPath="/privacy/" />;
+  return <ProseDoc content={content} config={config} />;
 }
