@@ -19,6 +19,7 @@ import { bucketOf, reportEvent } from "../../lib/events";
 type Phase = "ready" | "working" | "done";
 type StageKey = "read" | "align" | "blend";
 type Thumb = { id: string; name: string; width: number; height: number; url: string };
+type ExportFile = { url: string; bytes: number; format: "image/jpeg" | "image/png"; width: number };
 
 const STAGES: StageKey[] = ["read", "align", "blend"];
 const PREVIEW_WIDTH = 1400;
@@ -39,16 +40,19 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
   const [preview, setPreview] = useState<{ url: string; width: number; height: number } | null>(null);
   const [warnings, setWarnings] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
-  const [hint, setHint] = useState<string | null>(null);
+  const [askPhotos, setAskPhotos] = useState(false);
   const [format, setFormat] = useState<"image/jpeg" | "image/png">("image/jpeg");
   const [quality, setQuality] = useState(88);
   const [targetWidth, setTargetWidth] = useState(0);
-  const [busy, setBusy] = useState(false);
+  const [exportState, setExportState] = useState<ExportFile | null>(null);
 
   const photosRef = useRef<LoadedPhoto[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
   const zoneRef = useRef<HTMLDivElement>(null);
   const previewUrlRef = useRef<string | null>(null);
+  const exportUrlRef = useRef<string | null>(null);
+  const exportRunRef = useRef(0);
+  const pendingLoadRef = useRef<Promise<void> | null>(null);
 
   const ready = thumbs.length >= 2;
 
@@ -59,10 +63,23 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
     }
   };
 
-  useEffect(() => revokePreview, []);
+  const revokeExport = () => {
+    if (exportUrlRef.current) {
+      URL.revokeObjectURL(exportUrlRef.current);
+      exportUrlRef.current = null;
+    }
+  };
+
+  useEffect(
+    () => () => {
+      revokePreview();
+      revokeExport();
+    },
+    [],
+  );
 
   const addFiles = useCallback(
-    async (fileList: FileList | File[]) => {
+    async (fileList: FileList | File[], keepPhase = false) => {
       const all = Array.from(fileList);
       const images = all.filter((f) => f.type.startsWith("image/"));
       const capped = images.slice(0, MAX_PHOTOS);
@@ -90,6 +107,8 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
         }
       }
       revokePreview();
+      revokeExport();
+      setExportState(null);
       photosRef.current = loaded;
       setThumbs(nextThumbs);
       setNotes(nextNotes);
@@ -97,30 +116,57 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
       setPreview(null);
       setWarnings([]);
       setError(null);
-      setHint(null);
-      zoneRef.current?.classList.remove("blocked");
-      setPhase("ready");
+      setAskPhotos(false);
+      zoneRef.current?.classList.remove("nudge");
+      setPhase(keepPhase ? "working" : "ready");
     },
     [t],
   );
 
   const start = useCallback(async () => {
-    if (thumbs.length < 2) {
-      setHint(t.tool.needsPhotos);
-      inputRef.current?.focus();
+    setError(null);
+    let photos = photosRef.current;
+    if (photos.length < 2) {
+      // A press can land while a fresh choice is still decoding: the files
+      // are chosen, the thumbnails are not on screen yet. That is an input
+      // the tool can read (P17), so show the working state and finish
+      // reading it instead of refusing.
+      const files = inputRef.current?.files;
+      const imageCount = files
+        ? Array.from(files).filter((f) => f.type.startsWith("image/")).length
+        : 0;
+      const pending = pendingLoadRef.current;
+      if (pending || imageCount >= 2) {
+        setPhase("working");
+        setStage("read");
+        setProgress({ done: 0, total: imageCount });
+        try {
+          if (pending) await pending;
+          if (photosRef.current.length < 2 && imageCount >= 2 && files) await addFiles(files, true);
+        } catch {
+          // the guard below answers with the ask-for-photos state
+        }
+        photos = photosRef.current;
+      }
+    }
+    if (photos.length < 2) {
+      // Nothing readable to stitch. The press is never a silent no-op: the
+      // panorama pane names what is missing, in the place the panorama was
+      // about to land, and the drop zone gives a brief nudge.
+      setPhase("ready");
+      setAskPhotos(true);
       zoneRef.current?.classList.add("nudge");
-      zoneRef.current?.classList.add("blocked");
-      window.setTimeout(() => zoneRef.current?.classList.remove("nudge"), 900);
+      window.setTimeout(() => zoneRef.current?.classList.remove("nudge"), 750);
       return;
     }
+    setAskPhotos(false);
     setPhase("working");
-    setError(null);
     setStage("read");
-    setProgress({ done: 0, total: thumbs.length });
+    setProgress({ done: 0, total: photos.length });
     // The plan's measurement (prd.md §5): the core action started, with the
     // photo count and the stitcher's only mode. Nothing about the photos
     // themselves — no name, no content — ever goes out.
-    const photoCount = thumbs.length;
+    const photoCount = photos.length;
     const startedAt = performance.now();
     reportEvent("task_start", { photo_count: photoCount, mode: "auto" });
     try {
@@ -161,38 +207,52 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
       setError(err instanceof StitchError ? err.message : t.errors.errorGeneric);
       setPhase("ready");
     }
-  }, [t, thumbs.length]);
+  }, [t, addFiles]);
 
-  const download = useCallback(async () => {
-    if (!result) return;
-    setBusy(true);
-    try {
-      const out = await exportPanorama(result, format, quality / 100, targetWidth || result.width);
-      // The visitor downloaded the watermark-free result.
-      reportEvent("export", {
-        format: format === "image/png" ? "png" : "jpeg",
-        bytes_bucket: bucketOf(
-          out.blob.size,
-          [
-            [1_000_000, "<1MB"],
-            [5_000_000, "1-5MB"],
-            [20_000_000, "5-20MB"],
-          ],
-          "20MB+",
-        ),
-      });
+  // The export file is prepared ahead of the click, so the download control
+  // is a real <a download> holding a blob URL of the stitched canvas — a
+  // click always saves a file (PRD f5: full-size JPEG/PNG, no watermark).
+  // While a new encoding is being prepared the anchor keeps the previous
+  // blob (or the preview blob), so it is never a dead control.
+  const prepareExport = useCallback(
+    async (res: StitchResult, fmt: "image/jpeg" | "image/png", q: number, w: number) => {
+      const run = ++exportRunRef.current;
+      const out = await exportPanorama(res, fmt, q / 100, w || res.width);
+      if (run !== exportRunRef.current) return; // a newer encode superseded this one
+      revokeExport();
       const url = URL.createObjectURL(out.blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `stitchpano-panorama.${format === "image/png" ? "png" : "jpg"}`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 4000);
-    } finally {
-      setBusy(false);
-    }
-  }, [format, quality, result, targetWidth]);
+      exportUrlRef.current = url;
+      setExportState({ url, bytes: out.blob.size, format: fmt, width: w || res.width });
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (phase !== "done" || !result) return;
+    const timer = window.setTimeout(() => {
+      void prepareExport(result, format, quality, targetWidth).catch(() => {
+        // The anchor keeps serving the preview blob until an export succeeds.
+      });
+    }, 250);
+    return () => window.clearTimeout(timer);
+  }, [phase, result, format, quality, targetWidth, prepareExport]);
+
+  const noteDownload = useCallback(() => {
+    if (!exportState) return;
+    // The visitor downloaded the watermark-free result.
+    reportEvent("export", {
+      format: exportState.format === "image/png" ? "png" : "jpeg",
+      bytes_bucket: bucketOf(
+        exportState.bytes,
+        [
+          [1_000_000, "<1MB"],
+          [5_000_000, "1-5MB"],
+          [20_000_000, "5-20MB"],
+        ],
+        "20MB+",
+      ),
+    });
+  }, [exportState]);
 
   const loadSamples = useCallback(async () => {
     setNotes([t.tool.sampleLoading]);
@@ -204,7 +264,9 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
         const blob = await res.blob();
         files.push(new File([blob], url.split("/").pop() ?? "sample.jpg", { type: blob.type || "image/jpeg" }));
       }
-      await addFiles(files);
+      const reading = addFiles(files);
+      pendingLoadRef.current = reading;
+      await reading;
       setNotes([]);
     } catch {
       setNotes([t.tool.sampleError]);
@@ -213,6 +275,8 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
 
   const reset = () => {
     revokePreview();
+    revokeExport();
+    setExportState(null);
     photosRef.current = [];
     setThumbs([]);
     setNotes([]);
@@ -220,6 +284,7 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
     setPreview(null);
     setWarnings([]);
     setError(null);
+    setAskPhotos(false);
     setPhase("ready");
   };
 
@@ -258,7 +323,9 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
       data-capability="stitch-photos"
       data-operation="file-transform"
       data-tool-state={phase}
-      data-state={phase === "working" ? "working" : result ? "success" : error || hint ? "error" : "empty"}
+      data-state={
+        phase === "working" ? "working" : result ? "success" : error || askPhotos ? "error" : "empty"
+      }
       aria-label={t.tool.toolAria}
     >
       <input
@@ -271,8 +338,11 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
         data-tool-input="photos"
         aria-label={t.tool.chooseFiles}
         onChange={(e) => {
-          if (e.target.files?.length) void addFiles(e.target.files);
-          e.target.value = "";
+          if (e.target.files?.length) {
+            const reading = addFiles(e.target.files);
+            pendingLoadRef.current = reading;
+            void reading;
+          }
         }}
       />
 
@@ -289,7 +359,11 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
             onDrop={(e) => {
               e.preventDefault();
               zoneRef.current?.classList.remove("dragging");
-              if (e.dataTransfer.files.length) void addFiles(e.dataTransfer.files);
+              if (e.dataTransfer.files.length) {
+                const reading = addFiles(e.dataTransfer.files);
+                pendingLoadRef.current = reading;
+                void reading;
+              }
             }}
             onDragOver={(e) => {
               e.preventDefault();
@@ -308,15 +382,11 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
                 className="button button-primary"
                 data-tool-primary
                 data-jtbd-action="stitch"
-                aria-disabled={!ready}
                 onClick={() => void start()}
               >
                 {ready ? t.tool.primaryReady : t.tool.primaryNotReady}
               </button>
             </div>
-            {hint ? (
-              <p className="zone-error" role="alert">{hint}</p>
-            ) : null}
           </div>
         ) : null}
 
@@ -438,14 +508,24 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
                   ))}
                 </select>
               </div>
-              <button type="button" className="button button-primary" data-tool-download onClick={() => void download()} disabled={busy}>
-                {busy ? t.result.exporting : t.result.download}
-              </button>
+              <a
+                className="button button-primary"
+                data-tool-download
+                data-download-format={exportState?.format === "image/png" ? "png" : "jpeg"}
+                href={exportState?.url ?? preview.url}
+                download={`stitchpano-panorama.${exportState?.format === "image/png" ? "png" : "jpg"}`}
+                onClick={noteDownload}
+              >
+                {exportState && exportState.format === format ? t.result.download : t.result.exporting}
+              </a>
+              <p className="no-watermark">{t.result.noWatermark}</p>
             </div>
           </div>
         ) : (
-          <div className="canvasbox placeholder">
-            <p>{phase === "working" ? t.tool.workingBayHint : t.tool.emptyHint}</p>
+          <div className="canvasbox placeholder" role="status">
+            <p className={askPhotos ? "bay-ask" : undefined}>
+              {askPhotos ? t.tool.needsPhotos : phase === "working" ? t.tool.workingBayHint : t.tool.emptyHint}
+            </p>
           </div>
         )}
       </div>

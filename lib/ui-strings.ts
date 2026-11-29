@@ -48,6 +48,7 @@ export type UiStrings = {
     seamsPlural: string;
     download: string;
     exporting: string;
+    noWatermark: string;
     formatLabel: string;
     formatJpeg: string;
     formatPng: string;
@@ -140,6 +141,7 @@ const en: UiStrings = {
     seamsPlural: "{pairs} seams blended",
     download: "Download panorama",
     exporting: "Preparing…",
+    noWatermark: "No watermark, ever. The full-size file is yours, saved straight from your browser.",
     formatLabel: "Format",
     formatJpeg: "JPEG",
     formatPng: "PNG",

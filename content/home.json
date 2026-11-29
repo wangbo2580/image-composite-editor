@@ -35,7 +35,7 @@
         },
         {
           "title": "Download your panorama",
-          "body": "Save the finished panorama as one full-size JPEG — no watermark, no paywall step."
+          "body": "Save the finished panorama as one full-size JPEG or PNG — no watermark, no paywall step."
         }
       ]
     },
@@ -152,7 +152,7 @@
   "faq": [
     {
       "question": "What file format do I get?",
-      "answer": "A single JPEG at full resolution. The download button saves the stitched panorama straight from your browser, with no watermark and no separate export step."
+      "answer": "A single JPEG or PNG at full resolution. The download button saves the stitched panorama straight from your browser, with no watermark and no separate export step."
     },
     {
       "question": "Where do my photos go after I close the page?",
@@ -204,7 +204,7 @@
             "name": "What file format do I get?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A single JPEG at full resolution. The download button saves the stitched panorama straight from your browser, with no watermark and no separate export step."
+              "text": "A single JPEG or PNG at full resolution. The download button saves the stitched panorama straight from your browser, with no watermark and no separate export step."
             }
           },
           {

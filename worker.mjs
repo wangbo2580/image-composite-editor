@@ -139,6 +139,34 @@ function sha256Hex(text) {
   );
 }
 
+// The contact table wherever this Worker runs against a D1 database the
+// migrations have not reached yet (a fresh local stack): created on first
+// write with the exact SQL of migrations/0001_contact_messages.sql and
+// 0002_contact_ip_index.sql, which stay the canonical records applied to
+// the remote databases.
+let contactSchemaReady = null;
+function ensureContactSchema(db) {
+  if (!contactSchemaReady) {
+    contactSchemaReady = db
+      .batch([
+        db.prepare(
+          "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, name TEXT, email TEXT NOT NULL, message TEXT NOT NULL, ip_hash TEXT NOT NULL, created_at TEXT NOT NULL)",
+        ),
+        db.prepare(
+          "CREATE INDEX IF NOT EXISTS idx_contact_created_at ON shipsite_contact_messages (created_at)",
+        ),
+        db.prepare(
+          "CREATE INDEX IF NOT EXISTS idx_contact_ip_time ON shipsite_contact_messages (ip_hash, created_at)",
+        ),
+      ])
+      .catch((error) => {
+        contactSchemaReady = null;
+        throw error;
+      });
+  }
+  return contactSchemaReady;
+}
+
 async function handleContact(request, env) {
   if (request.method !== "POST") return contactJson({ error: "method_not_allowed" }, 405);
   let body;
@@ -157,6 +185,14 @@ async function handleContact(request, env) {
     return contactJson({ error: "invalid_input" }, 400);
   }
   if (!env.DB) return contactJson({ error: "store_unavailable" }, 503);
+  try {
+    // A D1 the migration has not reached yet (a fresh local stack) gets the
+    // table here; a migrated database answers with a no-op.
+    await ensureContactSchema(env.DB);
+  } catch (error) {
+    console.error(`contact-schema-failed: ${error?.message ?? error}`);
+    return contactJson({ error: "store_unavailable" }, 503);
+  }
   const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
   const ipHash = await sha256Hex(ip);
   // Rate limit by durable count, not Worker memory: isolates come and go, so

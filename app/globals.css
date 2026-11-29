@@ -40,8 +40,6 @@
   --secondary: #8fbfcf;
   --line: rgba(237, 239, 242, 0.14);
   --line-strong: #46566a;
-  --not-ready-bg: #a5873a;
-  --not-ready-ink: #131a22;
   --radius: 12px;
   --radius-control: 8px;
   --font-display: "Fraunces", Georgia, serif;
@@ -410,6 +408,10 @@ a:hover { color: var(--accent-strong); }
   max-width: 34ch;
   text-align: center;
 }
+.canvasbox.placeholder .bay-ask {
+  color: var(--accent);
+  font-weight: 600;
+}
 
 .result { display: grid; gap: var(--space-3); }
 .result .meta { font-variant-numeric: tabular-nums; }
@@ -489,6 +491,12 @@ a:hover { color: var(--accent-strong); }
   color: var(--muted);
 }
 .export-field[data-muted] { opacity: 0.5; }
+.no-watermark {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
 .seg {
   display: inline-flex;
   border: 1px solid var(--line-strong);
@@ -602,13 +610,6 @@ a:hover { color: var(--accent-strong); }
 }
 .button-primary:hover { background: #f2c066; }
 .button-primary:active { background: var(--accent-deep); }
-.button-primary[aria-disabled="true"] {
-  background: var(--not-ready-bg);
-  color: var(--not-ready-ink);
-  cursor: pointer;
-}
-.button-primary[aria-disabled="true"]:hover { background: #cdac60; }
-.button-primary[aria-disabled="true"]:active { background: #8f7431; }
 .button-choose {
   background: var(--surface-2);
   color: var(--ink);
