@@ -1,0 +1,246 @@
+{
+  "title": "Free Panorama Stitcher Online – No Watermark, No Upload",
+  "description": "Stitch overlapping photos into one panoramic photo right in your browser. Free, no sign-up, no watermark, and your pictures never leave your device.",
+  "h1": "Panorama Stitcher Online",
+  "heroText": "A free online panorama stitcher that aligns and blends your overlapping photos into one seamless panoramic photo. Nothing is uploaded, there is no sign-up, and the finished panorama downloads without a watermark — the stitching runs entirely in your browser on your own device.",
+  "ctas": [
+    {
+      "label": "Stitch my photos",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Terms",
+      "href": "/terms/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How stitching works here",
+      "body": "Image stitching lines photos up by the parts they share, then blends the seams. You give the tool the pictures; it does the alignment and the blending.",
+      "steps": [
+        {
+          "title": "Pick your photos",
+          "body": "Choose two or more photos that overlap, taken from left to right (or top to bottom for tall subjects like screenshots and scanned pages)."
+        },
+        {
+          "title": "Automatic image alignment",
+          "body": "The tool finds matching detail in the overlapping area and positions each photo so edges and shapes line up across the whole set."
+        },
+        {
+          "title": "Blending the seams",
+          "body": "The joined area is blended so exposure and color carry smoothly from one photo into the next, instead of showing a hard edge."
+        },
+        {
+          "title": "Download your panorama",
+          "body": "Save the finished panorama as a single JPEG at full size. There is no watermark and no export step that asks you to pay."
+        }
+      ]
+    },
+    {
+      "id": "good-inputs",
+      "title": "Photos that stitch well",
+      "body": "Good input is most of a good panorama. These four habits fix the problems that make stitching fail.",
+      "items": [
+        {
+          "title": "Plenty of overlap",
+          "body": "Let each photo share about a third of the previous one. Photos that barely touch give the alignment too little to work with."
+        },
+        {
+          "title": "Turn, don't walk",
+          "body": "Stand in one spot and swing the camera across the scene. Walking between shots changes the view and the alignment can't join the result."
+        },
+        {
+          "title": "Keep the horizon level",
+          "body": "A steady, level sweep gives straight edges. Tilting up or down between shots bends the finished panorama."
+        },
+        {
+          "title": "Same light in every shot",
+          "body": "Shoot the whole set in one go. Mixed daylight between photos makes the blend visible."
+        }
+      ]
+    },
+    {
+      "id": "screenshots",
+      "title": "Long screenshots and scans",
+      "body": "The same alignment joins vertical sets: scroll captures of a long page, or scanned pages photographed one after another. Stitch them top to bottom and save one tall image instead of a folder of pieces."
+    },
+    {
+      "id": "how-it-compares",
+      "title": "How it compares",
+      "body": "Two well-known options cover different parts of this job. Here is where each one sits, as of 28 November 2026.",
+      "items": [
+        {
+          "title": "Where PTGui fits",
+          "body": "PTGui is long-established [photo stitching software](https://www.ptgui.com/) sold as desktop licenses (read 28 Nov 2026), aimed at professional production work rather than a one-off panorama from a holiday."
+        },
+        {
+          "title": "Where PhotoJoiner fits",
+          "body": "PhotoJoiner is a free online [merge photos online](https://www.photojoiner.com/features/photo-joiner) tool (read 28 Nov 2026) that places photos side by side on a canvas; its page states photos are handled through a third party."
+        }
+      ],
+      "table": {
+        "caption": "Panorama tools compared",
+        "columns": [
+          "Tool",
+          "Runs",
+          "Price",
+          "Photos uploaded",
+          "Watermark"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "StitchPano",
+              "In your browser",
+              "Free",
+              "No — never leaves your device",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "stitchpano-compare",
+            "evidenceRefs": [
+              "ev_053"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.photojoiner.com/features/photo-joiner"
+          },
+          {
+            "cells": [
+              "PTGui",
+              "Desktop software, Windows and macOS",
+              "Paid licenses; trial adds a watermark",
+              "No",
+              "Watermark on trial output"
+            ],
+            "status": "working",
+            "recordKey": "ptgui-compare",
+            "evidenceRefs": [
+              "ev_054"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.ptgui.com/"
+          },
+          {
+            "cells": [
+              "PhotoJoiner",
+              "Online",
+              "Free",
+              "Yes — photos are processed via a third party",
+              "None on joins"
+            ],
+            "status": "working",
+            "recordKey": "photojoiner-compare",
+            "evidenceRefs": [
+              "ev_053"
+            ],
+            "observedAt": "2026-11-28",
+            "sourceUrl": "https://www.photojoiner.com/features/photo-joiner"
+          }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
+    },
+    {
+      "id": "free-and-private",
+      "title": "Free, and why",
+      "body": "StitchPano does the whole job on your device, so there is no server bill to pass on and no paid plan. Your photos are processed in memory and are gone when you close the tab — [the privacy page](/privacy/) explains exactly what is and is not collected. Stitch photos together as often as you like; if a join comes out wrong, [write to us](/contact/) with the photos you used and the result you expected."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What file format do I get?",
+      "answer": "A single JPEG at full resolution. The download button saves the stitched panorama straight from your browser, with no watermark and no separate export step."
+    },
+    {
+      "question": "Where do my photos go after I close the page?",
+      "answer": "Nowhere. The tool reads them into your browser's memory, stitches there, and never sends them anywhere. Once you close the tab, the working copies are gone — so save your panorama before you leave the page."
+    },
+    {
+      "question": "Can I make 360-degree panoramas?",
+      "answer": "No. StitchPano makes flat panoramic photos from a row of overlapping shots, the kind you view as one wide image. It is not a 360 virtual tour tool and does not produce equirectangular files."
+    },
+    {
+      "question": "Why is it free?",
+      "answer": "Because the stitching happens on your device, there is no processing cost per panorama to cover. The site is run independently and supported by unobtrusive sponsor placements rather than charging for the tool."
+    },
+    {
+      "question": "Do I need to install anything?",
+      "answer": "No, and there is no sign-up either. It is a panorama maker online that runs in a current desktop or mobile browser — open the page, pick your overlapping photos, and download the result."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "StitchPano",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "Organization",
+        "name": "StitchPano",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebApplication",
+        "name": "StitchPano",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (browser-based)",
+        "url": "https://site.example/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What file format do I get?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A single JPEG at full resolution. The download button saves the stitched panorama straight from your browser, with no watermark and no separate export step."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where do my photos go after I close the page?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nowhere. The tool reads them into your browser's memory, stitches there, and never sends them anywhere. Once you close the tab, the working copies are gone — so save your panorama before you leave the page."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I make 360-degree panoramas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. StitchPano makes flat panoramic photos from a row of overlapping shots, the kind you view as one wide image. It is not a 360 virtual tour tool and does not produce equirectangular files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is it free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because the stitching happens on your device, there is no processing cost per panorama to cover. The site is run independently and supported by unobtrusive sponsor placements rather than charging for the tool."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install anything?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No, and there is no sign-up either. It is a panorama maker online that runs in a current desktop or mobile browser — open the page, pick your overlapping photos, and download the result."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

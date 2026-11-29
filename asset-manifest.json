@@ -1,0 +1,15 @@
+{
+  "available": [
+    "/images/camera-vista.png",
+    "/images/contact-post.png",
+    "/images/hero-panorama.png",
+    "/images/overlap-prints.png",
+    "/images/phone-gallery.png",
+    "/images/screens-long-capture.png",
+    "/images/vision-manifest.json",
+    "/images/entities/stitchpano-compare.svg",
+    "/images/entities/ptgui-compare.svg",
+    "/images/entities/photojoiner-compare.svg"
+  ],
+  "missing": []
+}

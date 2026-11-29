@@ -1,0 +1,64 @@
+{
+  "title": "Terms of Use – StitchPano",
+  "description": "The terms for using StitchPano: the free browser-based panorama stitcher, provided as is, with your photos remaining your own.",
+  "h1": "Terms of Use",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Home",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Contact",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What this service is",
+      "body": "StitchPano is a free browser-based tool that aligns and joins overlapping photos into a single panoramic photo. It is provided as is, without a fee, sign-up, or account. StitchPano is an independent site and is not affiliated with Microsoft, PTGui, PhotoJoiner, or any other software vendor."
+    },
+    {
+      "id": "your-photos",
+      "title": "Your photos are yours",
+      "body": "You keep all rights to the photos you stitch. Because images are processed only in your own browser, we never receive copies and claim no license over them. You are responsible for having the right to use and modify the photos you bring — for example, panoramas that include other people's private property or identifiable people are your call, not ours."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the tool for lawful purposes with material you have the right to work with. Do not use it to build something that infringes others' rights, and do not attempt to disrupt the site or misrepresent it as your own service."
+    },
+    {
+      "id": "no-warranty",
+      "title": "No warranty",
+      "body": "The tool is offered as is, without any promise of fitness for a particular purpose or uninterrupted availability. Image alignment is automated and can produce imperfect results with difficult inputs; check the panorama before you rely on it."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent permitted by law, StitchPano's operator is not liable for any loss arising from use of the tool or from the results it produces, including any need to reshoot a photo set. Nothing here limits liability that cannot be limited by law."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "These terms may be updated as the service changes. The current version is always the one on this page."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Terms of Use – StitchPano",
+        "url": "https://site.example/terms/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "StitchPano"
+        }
+      }
+    ]
+  }
+}

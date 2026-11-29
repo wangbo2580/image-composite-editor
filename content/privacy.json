@@ -1,0 +1,63 @@
+{
+  "title": "Privacy Policy – StitchPano",
+  "description": "How StitchPano handles your photos and data: images are processed in your browser's memory and never uploaded; what the site does and does not collect.",
+  "h1": "Privacy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Home",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "photos-never-uploaded",
+      "title": "Your photos never leave your device",
+      "body": "StitchPano reads your photos into your browser's memory and stitches them there. Your images are not uploaded to any server, are not sent to any third-party service, and are not stored after you close the page."
+    },
+    {
+      "id": "what-we-collect",
+      "title": "What we do and do not collect",
+      "body": "There are no accounts, so there is no profile to keep. We do not collect your photos, your name, or an email address.",
+      "items": [
+        {
+          "title": "Not collected",
+          "body": "Your photos, sign-up details, or any record of what you stitched. The tool works without you identifying yourself."
+        },
+        {
+          "title": "Hosting logs",
+          "body": "The static host that serves these pages records standard technical logs (such as page requests). StitchPano cannot link them to the photos on your screen."
+        },
+        {
+          "title": "No tracking cookies",
+          "body": "The stitching itself sets no cookies and runs no trackers. If advertising or sponsor placements ever appear, their cookies are governed by the providers' own policies and this page will say so before that happens."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices and rights",
+      "body": "Because photos are processed only in your browser, there is nothing to request, export, or delete on your behalf — closing the tab clears the working copies. If you are in California, note that StitchPano collects no personal information through the tool; if you believe otherwise, contact us and we will look into it. Questions about anything on this page go through [the contact form](/contact/)."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If the site's data handling ever changes, this page will be updated and the change described here in plain words."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Privacy Policy – StitchPano",
+        "url": "https://site.example/privacy/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "StitchPano"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+# Site memory
+
+<!-- site-memory/1 -->
+
+What this site's agents (the engineer, its repairs, the designer and the maker) decided and learned, so a mistake fixed once stays fixed.
+Every build, repair and design run reads it first. It is your file: edit, add or delete any line, and add sections of your own.
+One line per entry: `- date · what — why: reason (from where)`.
+An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
+
+## Owner decisions
+_(none yet)_
+
+## Never do
+_(none yet)_
+
+## Product decisions
+- 2026-11-29 · StitchPano 定稿为「暗房长卷」：深石板蓝 #131A22 底＋琥珀 #E4A93C 地平线/接缝色，签名元素是 2px 羽化接缝线；排名网页工具全是白底表单＋广告，暗底长卷是本站区分位。 — why: ev_053/ev_054：PhotoJoiner/IMGonline 只做并排且流程内挂第三方广告，Hugin 是桌面软件；暗底全景第一视觉是无人占据的位置。 (from run_bbd51860-be0-design)
+
+## Open issues
+_(none yet)_
+
+## Lessons
+_(none yet)_

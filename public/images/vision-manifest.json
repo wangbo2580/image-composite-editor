@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-29T03:50:36.221Z",
+  "assets": {
+    "/images/camera-vista.png": {
+      "path": "/images/camera-vista.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#02070a",
+        "#132634",
+        "#a9a58a",
+        "#c9bb99",
+        "#0a1b27"
+      ],
+      "contentDescription": "Silhouette of a person holding a camera up to their face, photographed against layered hazy blue mountain ridges under a pale dusk sky.",
+      "subjectTags": [
+        "silhouette",
+        "photographer",
+        "camera",
+        "mountains",
+        "dusk",
+        "haze"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 75,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "atmospheric-background",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:50:36.221Z",
+      "sourceEtag": "a2b2ba0b4240200785aefca56e153f5b"
+    },
+    "/images/contact-post.png": {
+      "path": "/images/contact-post.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#856456",
+        "#c9c7c3",
+        "#957566",
+        "#c7c5be",
+        "#7c6156"
+      ],
+      "contentDescription": "A yellow Deutsche Post letterbox mounted on a beige plastered wall next to red-brown sandstone masonry, with a paper collection schedule label and QR codes on its front.",
+      "subjectTags": [
+        "postbox",
+        "yellow",
+        "wall",
+        "sandstone",
+        "mail",
+        "deutsche-post"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:50:36.221Z",
+      "sourceEtag": "d8fef6e42c0113383bd63daeb2691eac"
+    },
+    "/images/hero-panorama.png": {
+      "path": "/images/hero-panorama.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#150c07",
+        "#271816",
+        "#889cb9",
+        "#6989ab",
+        "#aa8a6b"
+      ],
+      "contentDescription": "Aerial panoramic view of a coastal mountain range at dusk, with layered ridgelines, a bay with islands, and a settlement below under an amber-to-blue gradient sky.",
+      "subjectTags": [
+        "panorama",
+        "mountains",
+        "coast",
+        "sunset",
+        "landscape",
+        "aerial"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:50:36.221Z",
+      "sourceEtag": "1f7669e0a1251e08073f1d8a92f7b2b0"
+    },
+    "/images/overlap-prints.png": {
+      "path": "/images/overlap-prints.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#181a19",
+        "#0d0d0c",
+        "#252625",
+        "#14120f",
+        "#49432b"
+      ],
+      "contentDescription": "Multiple photographic prints scattered and overlapping on a dark wooden table, showing portraits, teacups, a sunset, and seascapes, in low moody lighting.",
+      "subjectTags": [
+        "prints",
+        "photos",
+        "table",
+        "overlap",
+        "still-life",
+        "dark"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:50:36.221Z",
+      "sourceEtag": "9b95473cd90dd272fe1b03c35bad5fd4"
+    },
+    "/images/phone-gallery.png": {
+      "path": "/images/phone-gallery.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#c7c7cb",
+        "#b9b9bc",
+        "#cdcdd1",
+        "#bdbec1",
+        "#bfc0c3"
+      ],
+      "contentDescription": "A hand holding a smartphone against a white brick wall; the screen shows a photo gallery app with a grid of landscape and portrait thumbnails.",
+      "subjectTags": [
+        "smartphone",
+        "hand",
+        "photo-gallery",
+        "app",
+        "brick-wall",
+        "portrait-orientation"
+      ],
+      "composition": "isolated-subject",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:50:36.221Z",
+      "sourceEtag": "163277d7295bcaaaab0f74038106fca6"
+    },
+    "/images/screens-long-capture.png": {
+      "path": "/images/screens-long-capture.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#f4f5f6",
+        "#744737",
+        "#796e6f",
+        "#c5c4c9",
+        "#454139"
+      ],
+      "contentDescription": "Two hands with red-painted nails hold a smartphone in a dark case, showing a camera app framing a sunset beach scene with photo mode controls visible.",
+      "subjectTags": [
+        "smartphone",
+        "hands",
+        "camera-app",
+        "beach",
+        "sunset"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-29T03:50:36.221Z",
+      "sourceEtag": "fcce2a7c88ac26585515374a94aa6524"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-29T03:50:36.221Z"
+  }
+}

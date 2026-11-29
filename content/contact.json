@@ -1,0 +1,58 @@
+{
+  "title": "Contact – StitchPano",
+  "description": "Reach StitchPano through the message form: report a stitch that came out wrong, suggest a feature, or ask a privacy question.",
+  "h1": "Contact",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Home",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Privacy",
+      "href": "/privacy/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "write-to-us",
+      "title": "Write to us",
+      "body": "Use the message form on this page. It goes straight to the person who runs StitchPano, and every message gets a reply.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us which photos you used — how many, what they show, roughly how much they overlap — and what you expected the panorama to look like. That is what we need to reproduce the problem."
+        },
+        {
+          "title": "A feature you're missing",
+          "body": "Say what you were trying to make and what the tool didn't do. Concrete requests get built sooner than general wishes."
+        },
+        {
+          "title": "A privacy question",
+          "body": "Ask anything about [how the site handles your photos](/privacy/), including deletion requests — though note that your photos never reach us in the first place."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cant-help-with",
+      "title": "What we can't help with",
+      "body": "We cannot recover photos or panoramas from a tab you have already closed: nothing is stored, so once the page is gone, the working copies are gone with it — [the terms](/terms/) cover this too. We also cannot settle rights disputes over photos you stitched; that stays between you and the rights holder."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Contact – StitchPano",
+        "url": "https://site.example/contact/",
+        "publisher": {
+          "@type": "Organization",
+          "name": "StitchPano"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "StitchPano",
+  "short_name": "StitchPano",
+  "description": "Free online panorama stitcher: stitch overlapping photos in your browser, no upload, no sign-up, no watermark.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#131a22",
+  "theme_color": "#131a22",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
