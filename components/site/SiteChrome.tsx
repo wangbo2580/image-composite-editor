@@ -13,7 +13,16 @@ import { uiStringsFor } from "../../lib/ui-strings";
 const withoutTrailingSlash = (path: string) =>
   path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
 
-export function SiteHeader({ config }: { config: SiteConfig }) {
+export function SiteHeader({
+  config,
+  currentPath,
+}: {
+  config: SiteConfig;
+  /** Kept optional so callers that still pass it compile; the active page
+   * comes from the router (usePathname), never from this prop. */
+  currentPath?: string;
+}) {
+  void currentPath;
   const t = uiStringsFor(config.language).chrome;
   const pathname = usePathname();
   const current = pathname ? withoutTrailingSlash(pathname) : null;

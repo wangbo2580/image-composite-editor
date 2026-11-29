@@ -82,7 +82,9 @@ export default function HomePage({
           <h1>
             {h1.slice(0, split)} <em>{h1.slice(split + 1)}</em>
           </h1>
-          {content.heroText ? <p className="lede">{content.heroText}</p> : null}
+          {content.heroText ? (
+            <p className="lede">{renderInline(content.heroText, "hero")}</p>
+          ) : null}
         </section>
 
         <div className="container">

@@ -33,7 +33,9 @@ export default function ContactPage({
       <main id="main">
         <section className="container page-hero">
           <h1>{h1}</h1>
-          {content.heroText ? <p className="lede">{content.heroText}</p> : null}
+          {content.heroText ? (
+            <p className="lede">{renderInline(content.heroText, "hero")}</p>
+          ) : null}
         </section>
 
         <div className="container contact-grid">
