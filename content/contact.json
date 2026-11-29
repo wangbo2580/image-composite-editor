@@ -19,19 +19,19 @@
     {
       "id": "write-to-us",
       "title": "Write to us",
-      "body": "Use the message form on this page. It goes straight to the person who runs StitchPano, and every message gets a reply.",
+      "body": "The form below goes straight to the person who runs StitchPano, and every message gets a reply.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Tell us which photos you used — how many, what they show, roughly how much they overlap — and what you expected the panorama to look like. That is what we need to reproduce the problem."
+          "body": "Tell us how many photos you used, what they show, and how much they overlap. The form cannot receive photos — they never leave your device — so your description is what we work from."
         },
         {
           "title": "A feature you're missing",
-          "body": "Say what you were trying to make and what the tool didn't do. Concrete requests get built sooner than general wishes."
+          "body": "Say what you tried to make and where the tool fell short. Concrete requests get built sooner."
         },
         {
           "title": "A privacy question",
-          "body": "Ask anything about [how the site handles your photos](/privacy/), including deletion requests — though note that your photos never reach us in the first place."
+          "body": "Ask anything about [how the site handles your photos](/privacy/), deletion requests included — your photos never reach us in the first place."
         }
       ]
     },

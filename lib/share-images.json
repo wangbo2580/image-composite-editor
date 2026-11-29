@@ -1,1 +1,8 @@
-{}
+{
+  "/images/hero-panorama.png": {
+    "src": "/images/derived/share/hero-panorama.84a4528c.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "84a4528c99a6b61dc24c2519aa3e78a18beaff1dfb739e315739fb88562b6c2e"
+  }
+}

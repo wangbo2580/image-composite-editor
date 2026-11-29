@@ -6,515 +6,218 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "Free Panorama Stitcher Online – No Watermark, No Upload",
-    "description": "Stitch overlapping photos into one panoramic photo right in your browser. Free, no sign-up, no watermark, and your pictures never leave your device.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Panorama Stitcher",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "ac7f9f640412c66a893d44c2f77a2788274aef64fe757c47639a5c26b09c801d",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:c026f8db300a0b461e49cfeaac2dd06d541cfa50c947c77ba3fb7d965a0cd8c6",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – StitchPano",
-    "description": "How StitchPano handles your photos and data: images are processed in your browser's memory and never uploaded; what the site does and does not collect.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "f574050a0fc33b1daab0ddc393aa8e6355bb41816c809c9fa3525bc5bcd9154b",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:cea9bfa1b5e1180c3d1a5c4253a750c82f9f4121b5ab383acbdfc3adcd4c6c91",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Use – StitchPano",
-    "description": "The terms for using StitchPano: the free browser-based panorama stitcher, provided as is, with your photos remaining your own.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5a682cbe0fb76a023a90de3fdd7cf91cf298a865bc8750ee12f94c9d57f8bdbd",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:fecc9c38ce35f4f5dfba1d05a174ab1dcd25129dbf80e8661216f658b5d3fc99",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact – StitchPano",
-    "description": "Reach StitchPano through the message form: report a stitch that came out wrong, suggest a feature, or ask a privacy question.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "778a71cc4abee749df81ca6ec57b0908c61426a9ff58411fd06336ca7f352d4e",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:1cd9333c664cadb8776a21daeabb4d695d76b6e18e8e96c64983a02f839d051a",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-29"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Free Panorama Stitcher Online – No Watermark, No Upload",
+      "description": "Stitch overlapping photos into one panoramic photo right in your browser. Free, no sign-up, no watermark, and your pictures never leave your device.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Panorama Stitcher",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "ac7f9f640412c66a893d44c2f77a2788274aef64fe757c47639a5c26b09c801d",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:c026f8db300a0b461e49cfeaac2dd06d541cfa50c947c77ba3fb7d965a0cd8c6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – StitchPano",
+      "description": "How StitchPano handles your photos and data: images are processed in your browser's memory and never uploaded; what the site does and does not collect.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f574050a0fc33b1daab0ddc393aa8e6355bb41816c809c9fa3525bc5bcd9154b",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:cea9bfa1b5e1180c3d1a5c4253a750c82f9f4121b5ab383acbdfc3adcd4c6c91",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Use – StitchPano",
+      "description": "The terms for using StitchPano: the free browser-based panorama stitcher, provided as is, with your photos remaining your own.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5a682cbe0fb76a023a90de3fdd7cf91cf298a865bc8750ee12f94c9d57f8bdbd",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:fecc9c38ce35f4f5dfba1d05a174ab1dcd25129dbf80e8661216f658b5d3fc99",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact – StitchPano",
+      "description": "Reach StitchPano through the message form: report a stitch that came out wrong, suggest a feature, or ask a privacy question.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "778a71cc4abee749df81ca6ec57b0908c61426a9ff58411fd06336ca7f352d4e",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:1cd9333c664cadb8776a21daeabb4d695d76b6e18e8e96c64983a02f839d051a",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-29"
+    }
+  ],
   "nav": [
-  {
-    "label": "Panorama Stitcher",
-    "href": "/"
-  }
-],
+    { "label": "Privacy", "href": "/privacy/" },
+    { "label": "Terms", "href": "/terms/" },
+    { "label": "Contact", "href": "/contact/" }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#131a22",
-  "surface": "#1c2630",
-  "text": "#edeff2",
-  "accent": "#e4a93c",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "A dark scroll of wide panorama bands: the tool owns screen o",
-  "navigationModel": "Quiet header: mark and wordmark left, four links grouped clo",
-  "heroComposition": "Two-line serif headline with one amber word, one lede line,",
-  "radiusFamily": "Gently rounded: 12px on panels and cards, 8px on controls, n",
-  "buttonGeometry": "Flat filled rectangles, 8px corners, 48px minimum height; on",
-  "surfaceTreatment": "Panels are one tone step up from the dark ground, no borders",
-  "backgroundTexture": "None — the dark ground stays clean; the photos themselves ca",
-  "dataDisplay": "The comparison table is the one ruled surface: hairline row",
-  "iconLanguage": "Line icons at 2px, drawn like the seam: single stroke, round",
-  "sectionSequence": [
-    "hero",
-    "tool",
-    "steps",
-    "cards-photo",
-    "prose-code-drawn-diagram",
-    "comparison-table",
-    "prose-photo",
-    "faq"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "the amber seam draws itself across the finished panorama on",
-    "progress bar fills with named stage labels ticking off",
-    "press deepens the amber fill rather than lifting"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 72,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#131a22",
     "surface": "#1c2630",
     "text": "#edeff2",
     "accent": "#e4a93c",
-    "secondary": "#8fbfcf",
-    "gradient": {
-      "angle": 195,
-      "from": "#2c2b25",
-      "to": "#52452a"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A dark scroll of wide panorama bands: the tool owns screen o",
+    "navigationModel": "Quiet header: mark and wordmark left, four links grouped clo",
+    "heroComposition": "Two-line serif headline with one amber word, one lede line,",
+    "radiusFamily": "Gently rounded: 12px on panels and cards, 8px on controls, n",
+    "buttonGeometry": "Flat filled rectangles, 8px corners, 48px minimum height; on",
+    "surfaceTreatment": "Panels are one tone step up from the dark ground, no borders",
+    "backgroundTexture": "None — the dark ground stays clean; the photos themselves ca",
+    "dataDisplay": "The comparison table is the one ruled surface: hairline row",
+    "iconLanguage": "Line icons at 2px, drawn like the seam: single stroke, round",
+    "sectionSequence": [
+      "hero",
+      "tool",
+      "steps",
+      "cards-photo",
+      "prose-code-drawn-diagram",
+      "comparison-table",
+      "prose-photo",
+      "faq"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "the amber seam draws itself across the finished panorama on",
+      "progress bar fills with named stage labels ticking off",
+      "press deepens the amber fill rather than lifting"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#131a22",
+      "surface": "#1c2630",
+      "text": "#edeff2",
+      "accent": "#e4a93c",
+      "secondary": "#8fbfcf",
+      "gradient": {
+        "angle": 195,
+        "from": "#2c2b25",
+        "to": "#52452a"
+      },
+      "font": "'Instrument Sans', 'Segoe UI', 'Helvetica Neue', sans-serif",
+      "headingFont": "'Fraunces', Georgia, serif"
     },
-    "font": "'Instrument Sans', 'Segoe UI', 'Helvetica Neue', sans-serif",
-    "headingFont": "'Fraunces', Georgia, serif"
-  },
-  "variantDefaults": {
-    "hero": "Two-line Fraunces headline, the key word in amber, one lede,",
-    "cards": "Fill-only cards one tone above the ground, heading inside, n"
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.3
+    "variantDefaults": {
+      "hero": "Two-line Fraunces headline, the key word in amber, one lede,",
+      "cards": "Fill-only cards one tone above the ground, heading inside, n"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "One photo short of the whole view.",
-    "lede": "Stitch your overlapping photos into one seamless, watermark-free panorama — right here in your browser."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.3
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "hero",
-                "variant": "two-line serif headline, key word in amber, one lede line, n",
-                "emphasis": "lead"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "tool",
-                "variant": "one wide dark-panel card: drop zone left, empty result bay r",
-                "capability": "stitch-photos"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "steps",
-        "variant": "four plainly numbered steps, generous dark space between",
-        "source": "how-it-works",
-        "span": 12
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "four tone-step cards, no icons, heading inside the card",
-                "source": "good-inputs"
-              }
-            ]
-          },
-          {
-            "type": "media",
-            "variant": "dimmed slate-toned field photograph with the amber horizon b",
-            "source": "good-inputs",
-            "span": 5
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "screenshots"
-              }
-            ]
-          },
-          {
-            "type": "media",
-            "variant": "drawn-in-code own-tool vertical stitch diagram: three screen",
-            "source": "screenshots",
-            "span": 5
-          }
-        ]
-      },
-      {
-        "type": "table",
-        "source": "how-it-compares",
-        "mobilePresentation": "cards"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "free-and-private"
-              }
-            ]
-          },
-          {
-            "type": "media",
-            "variant": "dimmed photo treated with the amber seam overlay",
-            "source": "free-and-private",
-            "span": 5
-          }
-        ]
-      },
-      {
-        "type": "faq"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "write-to-us"
-                },
-                {
-                  "type": "form",
-                  "variant": "stacked fields on a tone-step panel, one primary send button",
-                  "capability": "contact-message",
-                  "children": [
-                    {
-                      "type": "input",
-                      "label": "Your name",
-                      "name": "name",
-                      "inputType": "text"
-                    },
-                    {
-                      "type": "input",
-                      "label": "Your email",
-                      "name": "email",
-                      "required": true,
-                      "inputType": "email"
-                    },
-                    {
-                      "type": "textarea",
-                      "label": "Your message",
-                      "name": "message",
-                      "required": true
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "dimmed slate-toned photograph with amber horizon band",
-                  "source": "write-to-us"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-we-cant-help-with",
-                  "emphasis": "quiet"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "One photo short of the whole view.",
+      "lede": "Stitch your overlapping photos into one seamless, watermark-free panorama — right here in your browser."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "photos-never-uploaded",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "prose",
-                  "source": "what-we-collect"
-                },
-                {
-                  "type": "prose",
-                  "source": "your-choices"
-                },
-                {
-                  "type": "prose",
-                  "source": "changes"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 4,
-              "sticky": true,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "quiet privacy-note card pointing back to the tool",
-                  "source": "free-and-private"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "the-service",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "prose",
-                  "source": "your-photos"
-                },
-                {
-                  "type": "prose",
-                  "source": "acceptable-use"
-                },
-                {
-                  "type": "prose",
-                  "source": "no-warranty"
-                },
-                {
-                  "type": "prose",
-                  "source": "liability"
-                },
-                {
-                  "type": "prose",
-                  "source": "changes"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -636,374 +339,684 @@
         }
       ]
     }
-  }
-},
-  "capabilities": [
-  {
-    "id": "stitch-photos",
-    "title": "Stitch photos into a panorama",
-    "summary": "Reads 2-10 overlapping photos, aligns and blends them into one flat panorama entirely in the browser, and exports JPEG or PNG without a watermark.",
-    "operation": "file-transform",
-    "params": {
-      "targetMimeType": "image/jpeg",
-      "targetExtension": "jpg",
-      "maxInputBytes": 26214400,
-      "acceptMimeTypes": [
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-      ]
+  },
+  "routeCompositions": {
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "write-to-us"
+                  },
+                  {
+                    "type": "form",
+                    "variant": "stacked fields on a tone-step panel, one primary send button",
+                    "capability": "contact-message",
+                    "children": [
+                      {
+                        "type": "input",
+                        "label": "Your name",
+                        "name": "name",
+                        "inputType": "text"
+                      },
+                      {
+                        "type": "input",
+                        "label": "Your email",
+                        "name": "email",
+                        "required": true,
+                        "inputType": "email"
+                      },
+                      {
+                        "type": "textarea",
+                        "label": "Your message",
+                        "name": "message",
+                        "required": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "dimmed slate-toned photograph with amber horizon band",
+                    "source": "write-to-us"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-we-cant-help-with",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
     },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Photos are read into browser memory only; nothing is uploaded to any server or third party.",
-    "inputs": [
-      {
-        "id": "photos",
-        "kind": "file",
-        "label": "Your overlapping photos",
-        "required": true,
-        "accept": [
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "photos-never-uploaded",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-we-collect"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "your-choices"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "changes"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "sticky": true,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "quiet privacy-note card pointing back to the tool",
+                    "source": "free-and-private"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "the-service",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "your-photos"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "acceptable-use"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "no-warranty"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "liability"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "changes"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "two-line serif headline, key word in amber, one lede line, n",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "one wide dark-panel card: drop zone left, empty result bay r",
+                    "capability": "stitch-photos"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "steps",
+            "variant": "four plainly numbered steps, generous dark space between",
+            "source": "how-it-works",
+            "span": 12
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "four tone-step cards, no icons, heading inside the card",
+                    "source": "good-inputs"
+                  }
+                ]
+              },
+              {
+                "type": "media",
+                "variant": "dimmed slate-toned field photograph with the amber horizon b",
+                "source": "good-inputs",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "screenshots"
+                  }
+                ]
+              },
+              {
+                "type": "media",
+                "variant": "drawn-in-code own-tool vertical stitch diagram: three screen",
+                "source": "screenshots",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "source": "how-it-compares",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "free-and-private"
+                  }
+                ]
+              },
+              {
+                "type": "media",
+                "variant": "dimmed photo treated with the amber seam overlay",
+                "source": "free-and-private",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "faq"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "stitch-photos",
+      "title": "Stitch photos into a panorama",
+      "summary": "Reads 2-10 overlapping photos, aligns and blends them into one flat panorama entirely in the browser, and exports JPEG or PNG without a watermark.",
+      "operation": "file-transform",
+      "params": {
+        "targetMimeType": "image/jpeg",
+        "targetExtension": "jpg",
+        "maxInputBytes": 26214400,
+        "acceptMimeTypes": [
           "image/jpeg",
           "image/png",
           "image/webp"
         ]
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "file",
-        "label": "Stitched panorama",
-        "downloadName": "stitchpano-panorama.jpg",
-        "mimeType": "image/jpeg"
-      }
-    ],
-    "states": {
-      "idle": "Drop zone with Choose files button; result bay visibly empty, marked as where th",
-      "working": "Named-stage panel: Reading photos / Aligning / Blending seams, one overall bar,",
-      "success": "Panorama preview in the result bay with dimensions shown and a Download JPEG con",
-      "error": "Honest failure panel with three ways out: reshoot tips, fewer photos retry, contact link",
-      "empty": "No photos yet: drop zone ready, primary button not-ready at lowered contrast with label 'Add 2 or more photos'"
-    },
-    "validation": [
-      {
-        "id": "min-photos",
-        "rule": "at least 2 photos",
-        "message": "Add 2 or more overlapping photos."
       },
-      {
-        "id": "max-photos",
-        "rule": "at most 10 photos",
-        "message": "Stitch up to 10 photos in one pass."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 26214400,
-      "notes": "No sign-up, no quota, no watermark."
-    },
-    "telemetry": [
-      "task-start",
-      "task-complete",
-      "export"
-    ]
-  },
-  {
-    "id": "contact-message",
-    "title": "Send a message to StitchPano",
-    "summary": "Composes and hands off the visitor's contact message from the form fields, with a status line confirming it was sent.",
-    "operation": "text-transform",
-    "params": {
-      "pipeline": [
-        "trim",
-        "collapse-whitespace"
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Photos are read into browser memory only; nothing is uploaded to any server or third party.",
+      "inputs": [
+        {
+          "id": "photos",
+          "kind": "file",
+          "label": "Your overlapping photos",
+          "required": true,
+          "accept": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ],
+          "multiple": true
+        }
       ],
-      "sourceInput": "message"
-    },
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "The message itself is the only thing sent; no photos leave the device.",
-    "inputs": [
-      {
-        "id": "name",
-        "kind": "text",
-        "label": "Your name"
+      "outputs": [
+        {
+          "kind": "file",
+          "label": "Stitched panorama",
+          "downloadName": "stitchpano-panorama.jpg",
+          "mimeType": "image/jpeg"
+        }
+      ],
+      "states": {
+        "idle": "Drop zone with Choose files button; result bay visibly empty, marked as where th",
+        "working": "Named-stage panel: Reading photos / Aligning / Blending seams, one overall bar,",
+        "success": "Panorama preview in the result bay with dimensions shown and a Download JPEG con",
+        "error": "Honest failure panel with three ways out: reshoot tips, fewer photos retry, contact link",
+        "empty": "No photos yet: drop zone ready, primary button not-ready at lowered contrast with label 'Add 2 or more photos'"
       },
-      {
-        "id": "email",
-        "kind": "text",
-        "label": "Your email",
-        "required": true
+      "validation": [
+        {
+          "id": "min-photos",
+          "rule": "at least 2 photos",
+          "message": "Add 2 or more overlapping photos."
+        },
+        {
+          "id": "max-photos",
+          "rule": "at most 10 photos",
+          "message": "Stitch up to 10 photos in one pass."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 26214400,
+        "notes": "No sign-up, no quota, no watermark."
       },
-      {
-        "id": "message",
-        "kind": "text",
-        "label": "Your message",
-        "required": true
-      }
-    ],
-    "outputs": [
-      {
-        "kind": "text",
-        "label": "Message sent confirmation"
-      }
-    ],
-    "states": {
-      "idle": "Form fields ready on a tone-step panel with one primary send button",
-      "working": "Send button shows the message going out",
-      "success": "Inline status line confirming the message was sent",
-      "error": "Inline status line asking to check the email field or try again",
-      "empty": "Empty fields; the send button sits not-ready at lowered contrast"
+      "telemetry": [
+        "task-start",
+        "task-complete",
+        "export"
+      ]
     },
-    "validation": [
-      {
-        "id": "email-required",
-        "rule": "a valid email address",
-        "message": "Add your email so we can reply."
+    {
+      "id": "contact-message",
+      "title": "Send a message to StitchPano",
+      "summary": "Composes and hands off the visitor's contact message from the form fields, with a status line confirming it was sent.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim",
+          "collapse-whitespace"
+        ],
+        "sourceInput": "message"
       },
-      {
-        "id": "message-required",
-        "rule": "a non-empty message",
-        "message": "Write your message first."
-      }
-    ],
-    "limits": {
-      "maxInputBytes": 100000,
-      "notes": "Site contact form; goes to the site owner."
-    },
-    "telemetry": [
-      "contact-submit"
-    ]
-  }
-],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message itself is the only thing sent; no photos leave the device.",
+      "inputs": [
+        {
+          "id": "name",
+          "kind": "text",
+          "label": "Your name"
+        },
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Your message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Message sent confirmation"
+        }
+      ],
+      "states": {
+        "idle": "Form fields ready on a tone-step panel with one primary send button",
+        "working": "Send button shows the message going out",
+        "success": "Inline status line confirming the message was sent",
+        "error": "Inline status line asking to check the email field or try again",
+        "empty": "Empty fields; the send button sits not-ready at lowered contrast"
+      },
+      "validation": [
+        {
+          "id": "email-required",
+          "rule": "a valid email address",
+          "message": "Add your email so we can reply."
+        },
+        {
+          "id": "message-required",
+          "rule": "a non-empty message",
+          "message": "Write your message first."
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 100000,
+        "notes": "Site contact form; goes to the site owner."
+      },
+      "telemetry": [
+        "contact-submit"
+      ]
+    }
+  ],
   "toolSpecs": [],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":false,"requiresBilling":false},
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": null,
   "assetPlan": [
-  {
-    "path": "/images/hero-panorama.png",
-    "subject": "A wide panoramic landscape — a coastal mountain range seen as one long strip, the kind of finished panorama the visitor came to make",
-    "purpose": "",
-    "alt": "A wide panoramic photograph of a coastal mountain range under an amber horizon",
-    "source": "https://images.pexels.com/photos/8323002/pexels-photo-8323002.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/aerial-view-of-a-coastal-city-and-mountains-8323002/",
-    "license": "pexels-license",
-    "attribution": "Mikhail Nilov via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Full-bleed panorama band below the tool card, dimmed into the slate palette with only the horizon left in the amber light; a thin amber seam line drawn across i",
-    "shape": "A wide 3:1 band with gently rounded 12px ends",
-    "caption": "The kind of wide, seamless strip this page makes from overlapping shots."
-  },
-  {
-    "path": "/images/overlap-prints.png",
-    "subject": "Photographic prints laid overlapping on a table, one edge over the next",
-    "purpose": "",
-    "alt": "Photographic prints overlapping each other on a dark table",
-    "source": "https://images.pexels.com/photos/1226721/pexels-photo-1226721.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-printed-photos-1226721/",
-    "license": "pexels-license",
-    "attribution": "Samer Daboul via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "good-inputs",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Dimmed to slate tones in a rounded panel beside the cards; the overlapping edges read as the seam idea",
-    "shape": "4:3 panel, 12px corners"
-  },
-  {
-    "path": "/images/camera-vista.png",
-    "subject": "A person standing in one spot swinging a camera across a wide vista",
-    "purpose": "",
-    "alt": "A photographer sweeping a camera across a mountain vista",
-    "source": "https://images.pexels.com/photos/28947201/pexels-photo-28947201.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/silhouette-of-photographer-in-mountain-scenery-28947201/",
-    "license": "pexels-license",
-    "attribution": "Vincent Nguyen via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "good-inputs",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Dimmed to slate with the vista's high lights kept warm; set as a tall panel at the section's edge",
-    "shape": "3:4 tall panel, 12px corners"
-  },
-  {
-    "path": "/images/phone-gallery.png",
-    "subject": "A smartphone photo gallery in a hand, the roll of holiday shots visible",
-    "purpose": "",
-    "alt": "A hand holding a phone showing a gallery of photos",
-    "source": "https://images.pexels.com/photos/4549416/pexels-photo-4549416.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/person-holding-smartphone-4549416/",
-    "license": "pexels-license",
-    "attribution": "Plann via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "free-and-private",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Dimmed to slate, screen glow kept, placed beside the why-free prose at panel size",
-    "shape": "4:3 panel, 12px corners"
-  },
-  {
-    "path": "/images/screens-long-capture.png",
-    "subject": "A hand holding a phone showing a very long web page scrolled out tall on the screen",
-    "purpose": "",
-    "alt": "A hand holding a phone displaying a long scrolling web page",
-    "source": "https://images.pexels.com/photos/5273137/pexels-photo-5273137.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-person-taking-photo-using-a-smartphone-5273137/",
-    "license": "pexels-license",
-    "attribution": "Honye Sanges via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "screenshots",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Dimmed to slate, set as a narrow tall panel beside the prose; the drawn-in-code seam diagram of three joined tiles carries the marks",
-    "shape": "9:16 narrow tall panel, 12px corners"
-  },
-  {
-    "path": "/images/contact-post.png",
-    "subject": "A postbox or letter slot in a wall",
-    "purpose": "",
-    "alt": "A postbox set in a dark wall",
-    "source": "https://images.pexels.com/photos/32980227/pexels-photo-32980227.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/yellow-mailbox-on-rustic-stone-wall-in-germany-32980227/",
-    "license": "pexels-license",
-    "attribution": "Christina & Peter via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/contact/",
-    "sectionId": "write-to-us",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "Dimmed to slate tones, small panel above the can't-help notes",
-    "shape": "4:3 panel, 12px corners"
-  },
-  {
-    "path": "/images/entities/stitchpano-compare.svg",
-    "subject": "StitchPano",
-    "purpose": "",
-    "alt": "StitchPano",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "stitchpano-compare",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/ptgui-compare.svg",
-    "subject": "PTGui",
-    "purpose": "",
-    "alt": "PTGui",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "ptgui-compare",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/photojoiner-compare.svg",
-    "subject": "PhotoJoiner",
-    "purpose": "",
-    "alt": "PhotoJoiner",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "photojoiner-compare",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/hero-panorama.png",
+      "subject": "A wide panoramic landscape — a coastal mountain range seen as one long strip, the kind of finished panorama the visitor came to make",
+      "purpose": "",
+      "alt": "A wide panoramic photograph of a coastal mountain range under an amber horizon",
+      "source": "https://images.pexels.com/photos/8323002/pexels-photo-8323002.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/aerial-view-of-a-coastal-city-and-mountains-8323002/",
+      "license": "pexels-license",
+      "attribution": "Mikhail Nilov via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Full-bleed panorama band below the tool card, dimmed into the slate palette with only the horizon left in the amber light; a thin amber seam line drawn across i",
+      "shape": "A wide 3:1 band with gently rounded 12px ends",
+      "caption": "The kind of wide, seamless strip this page makes from overlapping shots."
+    },
+    {
+      "path": "/images/overlap-prints.png",
+      "subject": "Photographic prints laid overlapping on a table, one edge over the next",
+      "purpose": "",
+      "alt": "Photographic prints overlapping each other on a dark table",
+      "source": "https://images.pexels.com/photos/1226721/pexels-photo-1226721.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-printed-photos-1226721/",
+      "license": "pexels-license",
+      "attribution": "Samer Daboul via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "good-inputs",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Dimmed to slate tones in a rounded panel beside the cards; the overlapping edges read as the seam idea",
+      "shape": "4:3 panel, 12px corners"
+    },
+    {
+      "path": "/images/camera-vista.png",
+      "subject": "A person standing in one spot swinging a camera across a wide vista",
+      "purpose": "",
+      "alt": "A photographer sweeping a camera across a mountain vista",
+      "source": "https://images.pexels.com/photos/28947201/pexels-photo-28947201.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/silhouette-of-photographer-in-mountain-scenery-28947201/",
+      "license": "pexels-license",
+      "attribution": "Vincent Nguyen via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "good-inputs",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Dimmed to slate with the vista's high lights kept warm; set as a tall panel at the section's edge",
+      "shape": "3:4 tall panel, 12px corners"
+    },
+    {
+      "path": "/images/phone-gallery.png",
+      "subject": "A smartphone photo gallery in a hand, the roll of holiday shots visible",
+      "purpose": "",
+      "alt": "A hand holding a phone showing a gallery of photos",
+      "source": "https://images.pexels.com/photos/4549416/pexels-photo-4549416.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-holding-smartphone-4549416/",
+      "license": "pexels-license",
+      "attribution": "Plann via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "free-and-private",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Dimmed to slate, screen glow kept, placed beside the why-free prose at panel size",
+      "shape": "4:3 panel, 12px corners"
+    },
+    {
+      "path": "/images/screens-long-capture.png",
+      "subject": "A hand holding a phone showing a very long web page scrolled out tall on the screen",
+      "purpose": "",
+      "alt": "A hand holding a phone displaying a long scrolling web page",
+      "source": "https://images.pexels.com/photos/5273137/pexels-photo-5273137.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/close-up-shot-of-a-person-taking-photo-using-a-smartphone-5273137/",
+      "license": "pexels-license",
+      "attribution": "Honye Sanges via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "screenshots",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Dimmed to slate, set as a narrow tall panel beside the prose; the drawn-in-code seam diagram of three joined tiles carries the marks",
+      "shape": "9:16 narrow tall panel, 12px corners"
+    },
+    {
+      "path": "/images/contact-post.png",
+      "subject": "A postbox or letter slot in a wall",
+      "purpose": "",
+      "alt": "A postbox set in a dark wall",
+      "source": "https://images.pexels.com/photos/32980227/pexels-photo-32980227.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/yellow-mailbox-on-rustic-stone-wall-in-germany-32980227/",
+      "license": "pexels-license",
+      "attribution": "Christina & Peter via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "write-to-us",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Dimmed to slate tones, small panel above the can't-help notes",
+      "shape": "4:3 panel, 12px corners"
+    },
+    {
+      "path": "/images/entities/stitchpano-compare.svg",
+      "subject": "StitchPano",
+      "purpose": "",
+      "alt": "StitchPano",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "stitchpano-compare",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/ptgui-compare.svg",
+      "subject": "PTGui",
+      "purpose": "",
+      "alt": "PTGui",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "ptgui-compare",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/photojoiner-compare.svg",
+      "subject": "PhotoJoiner",
+      "purpose": "",
+      "alt": "PhotoJoiner",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "photojoiner-compare",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": "",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "stitch-photos",
-    "contact-message"
+    "executableCapabilityIds": [
+      "stitch-photos",
+      "contact-message"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&display=swap"],
   "ogImage": "/images/hero-panorama.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Tool",
-    "links": [
-      {
-        "label": "Panorama Stitcher",
-        "href": "/"
-      }
-    ]
-  },
-  {
-    "title": "Trust",
-    "links": [
-      {
-        "label": "Privacy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms",
-        "href": "/terms/"
-      }
-    ]
-  },
-  {
-    "title": "Reach",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      }
-    ]
-  }
-],
+    {
+      "title": "Tool",
+      "links": [
+        {
+          "label": "Panorama Stitcher",
+          "href": "/"
+        }
+      ]
+    },
+    {
+      "title": "Trust",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    },
+    {
+      "title": "Reach",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    }
+  ],
   "footerNote": "StitchPano is an independent site and is not affiliated with PTGui, PhotoJoiner or Microsoft. It stitches flat panoramic photos, not 360° virtual-tour files. Your photos are processed in your browser and never uploaded; stitching results are automatic and worth checking before you rely on them."
 }

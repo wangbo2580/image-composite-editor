@@ -110,10 +110,111 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// ---------------------------------------------------------------------------
+// Contact form (backend-contract.md, POST /api/_site/contact). Validated,
+// rate-limited in Worker memory (5 per visitor IP per hour), stored in the
+// site's D1 database under binding DB (stitchpano-preview / stitchpano-prod).
+// ---------------------------------------------------------------------------
+const CONTACT_RATE_LIMIT = 5;
+const CONTACT_RATE_WINDOW_MS = 3_600_000;
+const textEncoder = new TextEncoder();
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+function contactJson(data, status) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "strict-transport-security": "max-age=31536000; includeSubDomains; preload",
+      "x-content-type-options": "nosniff",
+    },
+  });
+}
+
+
+function sha256Hex(text) {
+  return crypto.subtle.digest("SHA-256", textEncoder.encode(text)).then((digest) =>
+    [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join(""),
+  );
+}
+
+async function handleContact(request, env) {
+  if (request.method !== "POST") return contactJson({ error: "method_not_allowed" }, 405);
+  let body;
+  try {
+    const raw = await request.text();
+    if (raw.length > 150_000) return contactJson({ error: "payload_too_large" }, 413);
+    body = JSON.parse(raw);
+  } catch {
+    return contactJson({ error: "invalid_input" }, 400);
+  }
+  if (!body || typeof body !== "object") return contactJson({ error: "invalid_input" }, 400);
+  const name = typeof body.name === "string" ? body.name.trim().slice(0, 200) : "";
+  const email = typeof body.email === "string" ? body.email.trim() : "";
+  const message = typeof body.message === "string" ? body.message.trim() : "";
+  if (!EMAIL_PATTERN.test(email) || email.length > 320 || !message || message.length > 100_000) {
+    return contactJson({ error: "invalid_input" }, 400);
+  }
+  if (!env.DB) return contactJson({ error: "store_unavailable" }, 503);
+  const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
+  const ipHash = await sha256Hex(ip);
+  // Rate limit by durable count, not Worker memory: isolates come and go, so
+  // the sixth rapid post can land on a fresh isolate and a memory counter
+  // misses it. Five stored messages from one IP within the hour → 429.
+  const since = new Date(Date.now() - CONTACT_RATE_WINDOW_MS).toISOString();
+  const counted = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip_hash = ?1 AND created_at > ?2",
+  )
+    .bind(ipHash, since)
+    .first();
+  if ((counted?.n ?? 0) >= CONTACT_RATE_LIMIT) return contactJson({ error: "rate_limited" }, 429);
+  try {
+    await env.DB.prepare(
+      "INSERT INTO shipsite_contact_messages (id, name, email, message, ip_hash, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+    )
+      .bind(crypto.randomUUID(), name || null, email, message, ipHash, new Date().toISOString())
+      .run();
+  } catch (error) {
+    console.error(`contact-store-failed: ${error?.message ?? error}`);
+    return contactJson({ error: "store_unavailable" }, 503);
+  }
+  return contactJson({ ok: true });
+}
+
+// A production Worker whose site URL is another host (the workers.dev address
+// before a domain connects) moves visitors and crawlers to it once and for
+// all, path and query kept. The preview never redirects.
+function productionHostRedirect(request, env) {
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || !env.NEXT_PUBLIC_SITE_URL) return null;
+  let url;
+  let target;
+  try {
+    url = new URL(request.url);
+    target = new URL(env.NEXT_PUBLIC_SITE_URL);
+  } catch {
+    return null;
+  }
+  const host = url.hostname.toLowerCase();
+  const targetHost = target.hostname.toLowerCase();
+  if (!host.endsWith(".workers.dev") || host === targetHost) return null;
+  url.protocol = target.protocol;
+  url.hostname = target.hostname;
+  url.port = target.port;
+  return new Response(null, { status: 301, headers: { Location: url.toString(), "Cache-Control": "public, max-age=3600" } });
+}
+
 export default {
   async fetch(request, env) {
+    const preview = env.SHIPSITE_ENVIRONMENT === "preview";
+    const noindexHeaders = preview ? { "X-Robots-Tag": "noindex, nofollow" } : {};
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600", ...noindexHeaders } });
+    const hostRedirect = productionHostRedirect(request, env);
+    if (hostRedirect) return hostRedirect;
+    if (new URL(request.url).pathname === "/api/_site/contact") {
+      return handleContact(request, env);
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -126,10 +227,10 @@ export default {
     // without a declared type is served as plain text, so the block message
     // names an honest type and the 404 stays diagnosable as a 404.
     if (!headers.has("Content-Type")) headers.set("Content-Type", "text/plain; charset=utf-8");
-    const preview = env.SHIPSITE_ENVIRONMENT === "preview";
     headers.set("Content-Security-Policy", `base-uri 'self'; object-src 'none'; frame-src 'self' https://www.youtube-nocookie.com; frame-ancestors ${preview ? "https://shipsite.ai https://www.shipsite.ai" : "'none'"}; form-action 'self' https://accounts.google.com https://connect.stripe.com`);
     headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
     headers.set("X-Content-Type-Options", "nosniff");
+    if (preview) headers.set("X-Robots-Tag", "noindex, nofollow");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));

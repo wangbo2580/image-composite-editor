@@ -1,54 +1,195 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+// Every word the site's own code writes for a visitor — tool labels, states,
+// errors, aria-labels, chrome words — comes from this file by key. Pages pass
+// uiStringsFor(config.language) to client tools as props; a client component
+// never imports lib/site-config.
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
-
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
+export type UiStrings = {
+  chrome: {
+    skipToContent: string;
+    homeAria: string;
+    navAria: string;
+    footerAria: string;
+    faqHeading: string;
+  };
+  tool: {
+    toolAria: string;
+    inputLabel: string;
+    zoneTitle: string;
+    zoneHint: string;
+    chooseFiles: string;
+    primaryNotReady: string;
+    primaryReady: string;
+    countLabel: string;
+    resultLabel: string;
+    emptyHint: string;
+    workingBayHint: string;
+    workingHeading: string;
+    stageRead: string;
+    stageAlign: string;
+    stageBlend: string;
+    readProgress: string;
+    alignProgress: string;
+    blendLabel: string;
+    progressAria: string;
+    privacyNote: string;
+    sampleLabel: string;
+    needsPhotos: string;
+    sampleLoading: string;
+    sampleError: string;
+    stitchAgain: string;
+    tooMany: string;
+    fileRejected: string;
+  };
+  result: {
+    resultAlt: string;
+    resultMeta: string;
+    seamSingular: string;
+    seamsPlural: string;
+    download: string;
+    exporting: string;
+    formatLabel: string;
+    formatJpeg: string;
+    formatPng: string;
+    qualityLabel: string;
+    widthLabel: string;
+    widthFull: string;
+    widthPx: string;
+    doneHeading: string;
+  };
+  warnings: {
+    lowConfidence: string;
+    tilt: string;
+  };
+  errors: {
+    errorTitle: string;
+    errorGeneric: string;
+    errorHelp: string;
+    errorRetryFewer: string;
+    errorReshootTips: string;
+    errorContact: string;
+    errorContactHref: string;
+  };
+  home: {
+    bandAlt: string;
+    stripOneAlt: string;
+    stripTwoAlt: string;
+    bandCaption: string;
+    pairCaption: string;
+    diagramCaption: string;
+    seamedCaption: string;
+    bandCredit: string;
+    bandCreditHref: string;
+  };
+  contact: {
+    formTitle: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    messageLabel: string;
+    messagePlaceholder: string;
+    send: string;
+    sending: string;
+    sent: string;
+    failed: string;
+    rateLimited: string;
+  };
 };
 
-/** The strings of one language, the primary text filling any key it lacks. */
+const en: UiStrings = {
+  chrome: {
+    skipToContent: "Skip to the stitcher",
+    homeAria: "StitchPano — panorama stitcher, home",
+    navAria: "Site",
+    footerAria: "Footer",
+    faqHeading: "Frequently asked questions",
+  },
+  tool: {
+    toolAria: "Panorama stitching tool",
+    inputLabel: "Your photos",
+    zoneTitle: "Drop 2–10 photos here",
+    zoneHint: "JPEG, PNG or WebP, with overlap between shots.",
+    chooseFiles: "Choose files",
+    primaryNotReady: "Add 2 or more photos",
+    primaryReady: "Stitch my panorama",
+    countLabel: "{count} added",
+    resultLabel: "Your panorama",
+    emptyHint: "Your panorama lands here, at full size.",
+    workingBayHint: "Each photo appears as it is read; the preview follows the seams.",
+    workingHeading: "Stitching…",
+    stageRead: "Read photos",
+    stageAlign: "Align overlaps",
+    stageBlend: "Blend seams",
+    readProgress: "Reading {done} of {total}",
+    alignProgress: "{done} of {total} pairs aligned",
+    blendLabel: "Blending the seams into one image",
+    progressAria: "Stitching progress",
+    privacyNote: "Nothing uploads — the photos stay in this tab, and nothing is sent anywhere.",
+    sampleLabel: "Try it with three sample shots",
+    needsPhotos: "Add two or more overlapping photos first.",
+    sampleLoading: "Loading the sample shots…",
+    sampleError: "The samples would not load — you can still add your own photos.",
+    stitchAgain: "Stitch another set",
+    tooMany: "{n} photos were dropped — only the first 10 were kept.",
+    fileRejected: "{name} could not be read as an image and was skipped.",
+  },
+  result: {
+    resultAlt: "Your stitched panorama, full width, blended from the photos you added",
+    resultMeta: "{width} × {height} px, stitched from your photos",
+    seamSingular: "1 seam blended",
+    seamsPlural: "{pairs} seams blended",
+    download: "Download panorama",
+    exporting: "Preparing…",
+    formatLabel: "Format",
+    formatJpeg: "JPEG",
+    formatPng: "PNG",
+    qualityLabel: "JPEG quality",
+    widthLabel: "Output width",
+    widthFull: "Full size",
+    widthPx: "{px} px wide",
+    doneHeading: "Stitching complete",
+  },
+  warnings: {
+    lowConfidence: "The overlap between some photos is small — check the seams before you rely on the result.",
+    tilt: "Some photos were slightly tilted — the stitcher straightened them as well as it could.",
+  },
+  errors: {
+    errorTitle: "Stitching stopped",
+    errorGeneric: "These photos could not be stitched into one panorama.",
+    errorHelp: "Three ways out:",
+    errorRetryFewer: "Retry with fewer photos — 3 to 5 shots align most reliably.",
+    errorReshootTips: "Reshoot with steadier overlap: about a third of each frame shared with the next, camera level, feet planted.",
+    errorContact: "Tell us what happened — contact us",
+    errorContactHref: "/contact/",
+  },
+  home: {
+    bandAlt: "A wide coastal panorama stitched from three overlapping photos, shown as one continuous image",
+    stripOneAlt: "First of the three sample strips: the left frame of the coastal scene",
+    stripTwoAlt: "Second of the three sample strips, overlapping the first",
+    bandCaption: "Stitched in the browser from three overlapping sample photos.",
+    pairCaption: "Two of the sample strips and the blended seam where they overlap.",
+    diagramCaption: "Three scroll captures joined top to bottom; the amber lines are the blended seams.",
+    seamedCaption:
+      "The finished strip with its two blended seams marked — each one feathered from a photo into the next.",
+    bandCredit: "Photograph: Mikhail Nilov via Pexels",
+    bandCreditHref:
+      "https://www.pexels.com/photo/aerial-view-of-a-coastal-city-and-mountains-8323002/",
+  },
+  contact: {
+    formTitle: "Send a message",
+    emailLabel: "Your email",
+    emailPlaceholder: "you@example.com",
+    messageLabel: "Message",
+    messagePlaceholder: "What happened, and which browser are you on?",
+    send: "Send message",
+    sending: "Sending…",
+    sent: "Thanks — your message is with us. We reply to most mail within two working days.",
+    failed: "That did not send. Please try again, or write to {email}.",
+    rateLimited: "A few messages arrived just now — wait a minute and try again.",
+  },
+};
+
 export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+  // The site publishes in English; the language tag selects the pack when a
+  // second one is added.
+  void language;
+  return en;
 }

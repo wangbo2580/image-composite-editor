@@ -1,0 +1,72 @@
+// Shell for the site's document pages (privacy policy, terms of use): a quiet
+// hero, the approved sections in order, and the page's own closing links.
+// Contact is drawn differently and has its own page.
+import Link from "next/link";
+import type { PageContent } from "../../lib/content";
+import type { SiteConfig } from "../../lib/site-config";
+import { uiStringsFor } from "../../lib/ui-strings";
+import { Paragraphs, renderInline } from "./inline";
+import { SiteFooter, SiteHeader } from "./SiteChrome";
+
+type DocSection = { id?: string; title?: string; body?: string; items?: { title?: string; body?: string }[] };
+
+export default function ProseDoc({
+  content,
+  config,
+  currentPath,
+}: {
+  content: PageContent;
+  config: SiteConfig;
+  currentPath: string;
+}) {
+  const t = uiStringsFor(config.language).chrome;
+  const sections = (content.sections ?? []) as unknown as DocSection[];
+  const h1 = content.h1 ?? content.title;
+  const ctas = content.ctas ?? [];
+  return (
+    <>
+      <SiteHeader config={config} currentPath={currentPath} />
+      <main id="main">
+        <section className="container page-hero">
+          <h1>{h1}</h1>
+          {content.heroText ? <p className="lede">{content.heroText}</p> : null}
+        </section>
+        <div className="container prose">
+          {sections.map((section, i) => (
+            <section key={section.id ?? i} id={section.id}>
+              {section.title ? <h2>{section.title}</h2> : null}
+              {section.body ? <Paragraphs text={section.body} /> : null}
+              {section.items?.length ? (
+                <ul>
+                  {section.items.map((item, j) => (
+                    <li key={j}>
+                      {item.title ? <strong>{item.title} — </strong> : null}
+                      {item.body ? renderInline(item.body, `li${j}`) : null}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </section>
+          ))}
+        </div>
+        {ctas.length ? (
+          <div className="container cta-strip">
+            {ctas.map((cta) =>
+              cta.primary ? (
+                <Link key={cta.href} className="button button-primary" href={cta.href}>
+                  {cta.label}
+                </Link>
+              ) : (
+                <Link key={cta.href} className="quiet-link" href={cta.href}>
+                  {cta.label}
+                </Link>
+              ),
+            )}
+          </div>
+        ) : null}
+      </main>
+      <SiteFooter config={config} />
+      {void t}
+    </>
+  );
+}

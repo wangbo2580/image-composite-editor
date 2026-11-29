@@ -28,6 +28,7 @@ export const capabilityContracts: CapabilityContract[] = [
         "kind": "file",
         "label": "Your overlapping photos",
         "required": true,
+        "multiple": true,
         "accept": [
           "image/jpeg",
           "image/png",

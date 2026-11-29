@@ -2,7 +2,7 @@
   "title": "Free Panorama Stitcher Online – No Watermark, No Upload",
   "description": "Stitch overlapping photos into one panoramic photo right in your browser. Free, no sign-up, no watermark, and your pictures never leave your device.",
   "h1": "Panorama Stitcher Online",
-  "heroText": "A free online panorama stitcher that aligns and blends your overlapping photos into one seamless panoramic photo. Nothing is uploaded, there is no sign-up, and the finished panorama downloads without a watermark — the stitching runs entirely in your browser on your own device.",
+  "heroText": "Stitch overlapping shots into one seamless panorama in your browser — the seams align and blend for you.",
   "ctas": [
     {
       "label": "Stitch my photos",
@@ -23,19 +23,19 @@
       "steps": [
         {
           "title": "Pick your photos",
-          "body": "Choose two or more photos that overlap, taken from left to right (or top to bottom for tall subjects like screenshots and scanned pages)."
+          "body": "Choose two or more photos that overlap, shot left to right — or top to bottom for screenshots and scanned pages."
         },
         {
           "title": "Automatic image alignment",
-          "body": "The tool finds matching detail in the overlapping area and positions each photo so edges and shapes line up across the whole set."
+          "body": "Matching detail in the overlap is found, and each photo is positioned so edges line up across the set."
         },
         {
           "title": "Blending the seams",
-          "body": "The joined area is blended so exposure and color carry smoothly from one photo into the next, instead of showing a hard edge."
+          "body": "The joined area is blended so light and color carry smoothly from one photo into the next."
         },
         {
           "title": "Download your panorama",
-          "body": "Save the finished panorama as a single JPEG at full size. There is no watermark and no export step that asks you to pay."
+          "body": "Save the finished panorama as one full-size JPEG — no watermark, no paywall step."
         }
       ]
     },
@@ -164,7 +164,7 @@
     },
     {
       "question": "Why is it free?",
-      "answer": "Because the stitching happens on your device, there is no processing cost per panorama to cover. The site is run independently and supported by unobtrusive sponsor placements rather than charging for the tool."
+      "answer": "Because the stitching happens on your device, there is no processing cost per panorama to cover. The site is run independently: stitching stays free, and if sponsor placements ever appear, they stay out of the stitching flow."
     },
     {
       "question": "Do I need to install anything?",
@@ -228,7 +228,7 @@
             "name": "Why is it free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Because the stitching happens on your device, there is no processing cost per panorama to cover. The site is run independently and supported by unobtrusive sponsor placements rather than charging for the tool."
+              "text": "Drop in your photos and stitch one panorama — free, in your browser, no sign-up, no watermark."
             }
           },
           {

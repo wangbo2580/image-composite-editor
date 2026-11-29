@@ -23,15 +23,15 @@
       "items": [
         {
           "title": "Not collected",
-          "body": "Your photos, sign-up details, or any record of what you stitched. The tool works without you identifying yourself."
+          "body": "Your photos, sign-up details, or any record of what you stitched."
         },
         {
           "title": "Hosting logs",
-          "body": "The static host that serves these pages records standard technical logs (such as page requests). StitchPano cannot link them to the photos on your screen."
+          "body": "The static host records standard technical request logs. StitchPano cannot link them to your photos."
         },
         {
           "title": "No tracking cookies",
-          "body": "The stitching itself sets no cookies and runs no trackers. If advertising or sponsor placements ever appear, their cookies are governed by the providers' own policies and this page will say so before that happens."
+          "body": "The stitching sets no cookies and runs no trackers. If advertising or sponsor placements ever appear, this page will say so first."
         }
       ]
     },
