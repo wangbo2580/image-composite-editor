@@ -127,9 +127,24 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-29"
+    },
+    {
+      "path": "/microsoft-image-composite-editor-alternative/",
+      "contentKey": "microsoft-image-composite-editor-alternative",
+      "role": "compare",
+      "title": "Microsoft Image Composite Editor Alternative – StitchPano",
+      "description": "Microsoft ICE is discontinued and Windows-only. Stitch photos into panoramas free in your browser instead — no install, no watermark, photos never leave your device.",
+      "index": true,
+      "navLabel": "ICE alternative",
+      "lastModified": "2026-11-30",
+      "canonical": "/microsoft-image-composite-editor-alternative/"
     }
   ],
   "nav": [
+    {
+      "label": "ICE alternative",
+      "href": "/microsoft-image-composite-editor-alternative/"
+    },
     {
       "label": "Privacy",
       "href": "/privacy/"
@@ -1000,6 +1015,10 @@
         {
           "label": "Panorama Stitcher",
           "href": "/"
+        },
+        {
+          "label": "ICE alternative",
+          "href": "/microsoft-image-composite-editor-alternative/"
         }
       ]
     },
@@ -1028,6 +1047,7 @@
   ],
   "footerNote": "StitchPano is an independent site and is not affiliated with PTGui, PhotoJoiner or Microsoft. It stitches flat panoramic photos, not 360° virtual-tour files. Your photos are processed in your browser and never uploaded; stitching results are automatic and worth checking before you rely on them.",
   "analyticsTags": {
-    "ga4": "G-F4PHL8SW3P"
+    "ga4": "G-F4PHL8SW3P",
+    "clarity": "zljavfuxa0"
   }
 }

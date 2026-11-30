@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-11-30 · The ICE-alternative page's secondary CTA points at /#how-it-compares (home comparison section), not /photo-stitching-software/ — that guide page is post-launch per the PRD and must not be linked until it ships. — why: The frozen copy's original href /photo-stitching-software/ targets a page that does not exist yet; QA's page-links check blocks any internal link that 404s. Retargeted 2026-11-30 with label and words untouched; later runs must not restore the dead href. (from run_848a5e81-22e)
 - 2026-11-29 · Maker chose build: A visitor who drops 2+ overlapping photos on the tool page can complete the route end-to-end in a real browser: stitching completes, the blended panorama render — why: Layer: build. The approved plan already specifies the download everywhere it matters (PRD f5: preview in page, then visitor downloads JPEG/PNG, no watermark, no size penalty; PRD T1 must_match: 拼接→预览→下载 end-to-end; design-direction P4: 预览长卷 (from run_b8a22b95-5df-infra-qa)
 - 2026-11-29 · StitchPano 定稿为「暗房长卷」：深石板蓝 #131A22 底＋琥珀 #E4A93C 地平线/接缝色，签名元素是 2px 羽化接缝线；排名网页工具全是白底表单＋广告，暗底长卷是本站区分位。 — why: ev_053/ev_054：PhotoJoiner/IMGonline 只做并排且流程内挂第三方广告，Hugin 是桌面软件；暗底全景第一视觉是无人占据的位置。 (from run_bbd51860-be0-design)
 
