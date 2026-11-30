@@ -52,6 +52,9 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
   const previewUrlRef = useRef<string | null>(null);
   const exportUrlRef = useRef<string | null>(null);
   const exportRunRef = useRef(0);
+  // Byte size of the preview blob the download anchor serves while the
+  // full-size export is still encoding.
+  const previewBytesRef = useRef(0);
   const pendingLoadRef = useRef<Promise<void> | null>(null);
 
   const ready = thumbs.length >= 2;
@@ -182,6 +185,7 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
       revokePreview();
       const url = URL.createObjectURL(blob);
       previewUrlRef.current = url;
+      previewBytesRef.current = blob.size;
       setResult(res);
       setPreview({ url, width: previewCanvas.width, height: previewCanvas.height });
       setWarnings(
@@ -238,12 +242,18 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
   }, [phase, result, format, quality, targetWidth, prepareExport]);
 
   const noteDownload = useCallback(() => {
-    if (!exportState) return;
+    // The anchor serves the encoded export once its blob has landed, and the
+    // preview render until then; either way a panorama file was saved at this
+    // click, so the export is reported now, for the file actually served.
+    const served = exportState ?? {
+      format: "image/jpeg" as const,
+      bytes: previewBytesRef.current,
+    };
     // The visitor downloaded the watermark-free result.
     reportEvent("export", {
-      format: exportState.format === "image/png" ? "png" : "jpeg",
+      format: served.format === "image/png" ? "png" : "jpeg",
       bytes_bucket: bucketOf(
-        exportState.bytes,
+        served.bytes,
         [
           [1_000_000, "<1MB"],
           [5_000_000, "1-5MB"],
