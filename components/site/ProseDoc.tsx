@@ -2,13 +2,51 @@
 // hero, the approved sections in order, and the page's own closing links.
 // Contact is drawn differently and has its own page.
 import Link from "next/link";
-import { formatDocDate, type PageContent } from "../../lib/content";
+import { formatDocDate, type PageContent, type PageImage } from "../../lib/content";
+import { imageDerivatives } from "../../lib/images";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { Paragraphs, renderInline } from "./inline";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 
-type DocSection = { id?: string; title?: string; body?: string; items?: { title?: string; body?: string }[] };
+type DocSection = { id?: string; title?: string; body?: string; items?: { title?: string; body?: string }[]; image?: PageImage };
+
+// A section's own figure, rendered whole ("contain" semantics: never cropped
+// into a decorative frame) — the pixels are the evidence the body copy points
+// at. When the content names a source, the credit itself is the outbound link.
+function DocFigure({ image }: { image: PageImage }) {
+  const credit = image.credit
+    ? image.sourceUrl
+      ? (
+        <>
+          {" — "}
+          <a href={image.sourceUrl}>{image.credit}</a>
+        </>
+      )
+      : ` — ${image.credit}`
+    : null;
+  const derived = imageDerivatives(image.src);
+  return (
+    <figure className="doc-figure">
+      {derived ? (
+        <picture>
+          {derived.sources.map((source) => (
+            <source key={source.type} type={source.type} srcSet={source.srcSet} />
+          ))}
+          <img src={image.src} alt={image.alt} width={derived.width} height={derived.height} loading="lazy" />
+        </picture>
+      ) : (
+        <img src={image.src} alt={image.alt} />
+      )}
+      {image.caption || credit ? (
+        <figcaption>
+          {image.caption}
+          {credit}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
 
 export default function ProseDoc({
   content,
@@ -49,6 +87,7 @@ export default function ProseDoc({
             <section key={section.id ?? i} id={section.id}>
               {section.title ? <h2>{section.title}</h2> : null}
               {section.body ? <Paragraphs text={section.body} knownPaths={knownPaths} /> : null}
+              {section.image ? <DocFigure image={section.image} /> : null}
               {section.items?.length ? (
                 <ul>
                   {section.items.map((item, j) => (

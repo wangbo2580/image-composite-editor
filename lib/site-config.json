@@ -149,12 +149,27 @@
       "navLabel": "Stitch Photos Together",
       "lastModified": "2026-12-01",
       "canonical": "/stitch-photos-together/"
+    },
+    {
+      "path": "/merge-two-photos/",
+      "contentKey": "merge-two-photos",
+      "role": "guide",
+      "title": "How to Merge Two Photos Online (Free, No Upload)",
+      "description": "Merge two photos into one aligned image right in your browser — free, no sign-up, photos never leave your device, and the result has no watermark.",
+      "index": true,
+      "navLabel": "Merge two photos",
+      "lastModified": "2026-12-03",
+      "canonical": "/merge-two-photos/"
     }
   ],
   "nav": [
     {
       "label": "Stitch Photos Together",
       "href": "/stitch-photos-together/"
+    },
+    {
+      "label": "Merge two photos",
+      "href": "/merge-two-photos/"
     },
     {
       "label": "ICE alternative",

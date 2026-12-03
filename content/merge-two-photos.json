@@ -1,0 +1,74 @@
+{
+  "title": "How to Merge Two Photos Online (Free, No Upload) – StitchPano",
+  "description": "Merge two photos into one aligned image right in your browser — free, no sign-up, photos never leave your device, and the result has no watermark.",
+  "h1": "How to Merge Two Photos into One (True Alignment, No Upload)",
+  "heroText": "Yes — two overlapping photos can be merged into one seamlessly aligned image, and it can happen entirely in your browser. No sign-up, no upload of your photos to any server, and no watermark on what you download. This guide walks through the whole job in three steps, shows you what real alignment looks like against a plain side-by-side merge, and hands you straight to the tool when you're ready to try it.",
+  "ctas": [
+    {
+      "label": "Merge your two photos now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Stitching more than two photos?",
+      "href": "/stitch-photos-together/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-to-merge-two-photos",
+      "title": "How to merge two photos, step by step",
+      "body": "The whole job takes three steps, and every one of them happens on your own device.",
+      "items": [
+        {
+          "title": "1. Add both photos",
+          "body": "Drop your two photos into the tool on the home page. Nothing is sent anywhere — the files are read directly in your browser."
+        },
+        {
+          "title": "2. Let the engine align and blend them",
+          "body": "The engine finds the overlapping area and matches the features inside it, adjusting for the small shifts in angle and position between your shots, then blends the shared region so the seam dissolves. If the photos ended up in the wrong order, drag them to swap before merging."
+        },
+        {
+          "title": "3. Download the result",
+          "body": "Preview the merged image, then save it straight to your device. It comes out clean — no watermark stamped across it."
+        }
+      ]
+    },
+    {
+      "id": "side-by-side-vs-alignment",
+      "title": "Side by side vs. true alignment: see the difference",
+      "body": "Words like \"aligned\" are easy to claim and hard to show, so here is the same pair of overlapping photos merged two ways, using StitchPano's own output from actual test runs — nothing staged, nothing borrowed. The first result is the naive merge: the two photos stacked edge to edge with no alignment, exactly what most free merge tools hand you. The second is the same pair run through real feature alignment, where the overlapping area is matched on its content and blended. In the naive merge the shared content appears twice — the edge of one photo repeats what the other already shows — and the horizon and building lines jump at the join. In the aligned merge the duplicate region is gone, the lines run on through the seam, and the two frames read as one photograph. That gap between the two results is the entire reason this page exists: if the tool you use today only places photos next to each other, it isn't merging them, it's arranging them.",
+      "image": {
+        "src": "/images/merge-two-photos/aligned-vs-stacked.jpg",
+        "alt": "The same overlapping pair merged two ways. Top: the naive merge — both frames placed edge to edge with no alignment, so the shared scene appears twice around the join. Bottom: the aligned merge — the overlap is matched on its features and blended, the duplicated region is gone, and the horizon runs on through the seam.",
+        "caption": "StitchPano's own output on the same two frames: the naive side-by-side merge above, real feature alignment and blending below.",
+        "credit": "Source photo: Mikhail Nilov via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-a-coastal-city-and-mountains-8323002/"
+      }
+    },
+    {
+      "id": "what-merging-means",
+      "title": "What \"merging\" means here",
+      "body": "It's worth being precise, because search results use the word for two very different jobs. What this guide means by merging two photos is the aligned kind: the overlap between the frames is found, the features in it are matched, and the join becomes an invisible seam inside one continuous image — a true stitch. The other kind is a collage: photos placed side by side on a canvas, frames and all, exported as a grid. If your two photos share part of the same scene, you want the first. If they are separate subjects you want displayed together, a collage maker is the honest tool for that — but it won't produce one believable picture from overlapping shots."
+    },
+    {
+      "id": "back-to-the-tool",
+      "title": "Merge your two photos now",
+      "body": "That's the whole method — add the pair, let the engine align and blend them, download the clean result. The tool lives on the home page, first screen, ready the moment you arrive: open it, drop in your two photos, and you'll have the merged image in front of you. If you find yourself with more than two frames — a wider view, a set of screenshots, a run of scanned pages — the fuller guide to stitching photos together covers the same process for longer sequences."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do photos of different sizes work?",
+      "answer": "Yes. Two photos with different dimensions merge fine — they aren't forced into one frame size or cropped to match each other."
+    },
+    {
+      "question": "Can I merge two photos taken on my phone?",
+      "answer": "Yes. Phone photos work the same as any others: shoot the pair with some shared content between them, add both to the tool, and the alignment does the rest."
+    },
+    {
+      "question": "Where are my photos processed?",
+      "answer": "In your browser, on your own device. Your photos are never uploaded to a server at any point, which is why there's no sign-up step — the tool has nothing to send anywhere."
+    }
+  ]
+}

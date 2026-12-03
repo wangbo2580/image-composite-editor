@@ -10,6 +10,7 @@ import PrivacyPage from "./PrivacyPage";
 import TermsPage from "./TermsPage";
 import IceAlternativePage from "./IceAlternativePage";
 import StitchPhotosTogetherPage from "./StitchPhotosTogetherPage";
+import MergeTwoPhotosPage from "./MergeTwoPhotosPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -28,5 +29,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/terms/": TermsPage,
   "/microsoft-image-composite-editor-alternative/": IceAlternativePage,
   "/stitch-photos-together/": StitchPhotosTogetherPage,
+  "/merge-two-photos/": MergeTwoPhotosPage,
 };
 

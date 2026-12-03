@@ -8,6 +8,7 @@ export type UiStrings = {
     skipToContent: string;
     homeAria: string;
     navAria: string;
+    menu: string;
     footerAria: string;
     faqHeading: string;
     lastUpdated: string;
@@ -101,6 +102,7 @@ const en: UiStrings = {
     skipToContent: "Skip to the stitcher",
     homeAria: "StitchPano — panorama stitcher, home",
     navAria: "Site",
+    menu: "Menu",
     footerAria: "Footer",
     faqHeading: "Frequently asked questions",
     lastUpdated: "Last updated:",

@@ -1,0 +1,12 @@
+aligned-vs-stacked.jpg
+
+Figure on /merge-two-photos/: the same two sample frames merged two ways.
+Top row: naive side-by-side merge (no alignment). Bottom row: the site's own
+aligned merge, produced by the exact pipeline the browser tool runs
+(lib/stitch/align.ts estimatePairOffset + lib/stitch/compose.ts
+layoutPanorama), rendered headlessly by scripts/make-merge-figure.mts.
+Regenerate with `node --experimental-strip-types scripts/make-merge-figure.mts`.
+
+Source photo: Mikhail Nilov via Pexels.
+Photo page: https://www.pexels.com/photo/aerial-view-of-a-coastal-city-and-mountains-8323002/
+License: pexels-license (free to use and adapt). See also public/samples/CREDITS.txt.

@@ -4,6 +4,7 @@
 // lives in app/globals.css; the words come from lib/ui-strings by key.
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import type { SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 
@@ -26,6 +27,7 @@ export function SiteHeader({
   const t = uiStringsFor(config.language).chrome;
   const pathname = usePathname();
   const current = pathname ? withoutTrailingSlash(pathname) : null;
+  const [navOpen, setNavOpen] = useState(false);
   return (
     <>
       <a className="skip-link" href="#main">
@@ -37,7 +39,16 @@ export function SiteHeader({
             {config.brandLogo ? <img src={config.brandLogo} alt="" width={30} height={30} /> : null}
             <span className="brand-name">{config.brandName}</span>
           </Link>
-          <nav className="site-nav" aria-label={t.navAria}>
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-expanded={navOpen}
+            aria-controls="site-nav"
+            onClick={() => setNavOpen((v) => !v)}
+          >
+            {t.menu}
+          </button>
+          <nav id="site-nav" className={navOpen ? "site-nav open" : "site-nav"} aria-label={t.navAria}>
             {config.nav.map((item) => (
               <Link
                 key={item.href}

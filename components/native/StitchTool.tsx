@@ -392,7 +392,18 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
                 className="button button-primary"
                 data-tool-primary
                 data-jtbd-action="stitch"
-                onClick={() => void start()}
+                onClick={() => {
+                  // The button says "Add 2 or more photos" until photos are
+                  // in, so an empty press opens the file chooser instead of
+                  // telling the visitor to do what they just tried to do.
+                  // Once files are chosen — even still decoding — it stitches.
+                  const files = inputRef.current?.files;
+                  if (!ready && !(files && files.length > 0)) {
+                    inputRef.current?.click();
+                    return;
+                  }
+                  void start();
+                }}
               >
                 {ready ? t.tool.primaryReady : t.tool.primaryNotReady}
               </button>
