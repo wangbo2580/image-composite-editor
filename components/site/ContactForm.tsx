@@ -24,6 +24,7 @@ export default function ContactForm({ t, replyEmail }: { t: UiStrings["contact"]
         body: JSON.stringify({
           email: String(data.get("email") ?? ""),
           message: String(data.get("message") ?? ""),
+          path: window.location.pathname,
         }),
       });
       if (res.ok) {

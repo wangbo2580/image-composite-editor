@@ -113,12 +113,17 @@ export function cacheControlFor(pathname, status) {
 // ---------------------------------------------------------------------------
 // Contact form (backend-contract.md, POST /api/_site/contact). Validated,
 // rate-limited in Worker memory (5 per visitor IP per hour), stored in the
-// site's D1 database under binding DB (stitchpano-preview / stitchpano-prod).
+// site's D1 database under binding DB (stitchpano-preview / stitchpano-prod)
+// in the platform contact contract's row shape (owner-accounts.md, "Contact
+// form"): id "msg_" + 16 hex, path the page it was sent from, payload one
+// JSON object with the form's fields — the shape the owner's Studio inbox
+// reads. 0001's direct columns stay for the site's rate limiter.
 // ---------------------------------------------------------------------------
 const CONTACT_RATE_LIMIT = 5;
 const CONTACT_RATE_WINDOW_MS = 3_600_000;
 const textEncoder = new TextEncoder();
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const CONTACT_PATH_PATTERN = /^\/[\w./-]{0,200}$/;
 
 function contactJson(data, status) {
   return new Response(JSON.stringify(data), {
@@ -141,16 +146,16 @@ function sha256Hex(text) {
 
 // The contact table wherever this Worker runs against a D1 database the
 // migrations have not reached yet (a fresh local stack): created on first
-// write with the exact SQL of migrations/0001_contact_messages.sql and
-// 0002_contact_ip_index.sql, which stay the canonical records applied to
-// the remote databases.
+// write with the exact SQL of migrations/0001_contact_messages.sql,
+// 0002_contact_ip_index.sql and 0004_contact_platform_shape.sql, which stay
+// the canonical records applied to the remote databases.
 let contactSchemaReady = null;
 function ensureContactSchema(db) {
   if (!contactSchemaReady) {
     contactSchemaReady = db
       .batch([
         db.prepare(
-          "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, name TEXT, email TEXT NOT NULL, message TEXT NOT NULL, ip_hash TEXT NOT NULL, created_at TEXT NOT NULL)",
+          "CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT, payload TEXT, name TEXT, email TEXT NOT NULL, message TEXT NOT NULL, ip_hash TEXT NOT NULL, created_at TEXT NOT NULL)",
         ),
         db.prepare(
           "CREATE INDEX IF NOT EXISTS idx_contact_created_at ON shipsite_contact_messages (created_at)",
@@ -159,12 +164,35 @@ function ensureContactSchema(db) {
           "CREATE INDEX IF NOT EXISTS idx_contact_ip_time ON shipsite_contact_messages (ip_hash, created_at)",
         ),
       ])
+      .then(async () => {
+        // 0004_contact_platform_shape.sql on a table still in 0001's shape;
+        // on one already migrated the ADD COLUMN answers a duplicate-column
+        // error, which is the no-op we want.
+        for (const column of ["path TEXT", "payload TEXT"]) {
+          try {
+            await db
+              .prepare(`ALTER TABLE shipsite_contact_messages ADD COLUMN ${column}`)
+              .run();
+          } catch (error) {
+            if (!/duplicate column/i.test(String(error?.message ?? error))) throw error;
+          }
+        }
+      })
       .catch((error) => {
         contactSchemaReady = null;
         throw error;
       });
   }
   return contactSchemaReady;
+}
+
+function refererPath(request) {
+  try {
+    const pathname = new URL(request.headers.get("referer") ?? "").pathname;
+    return pathname || null;
+  } catch {
+    return null;
+  }
 }
 
 async function handleContact(request, env) {
@@ -205,11 +233,36 @@ async function handleContact(request, env) {
     .bind(ipHash, since)
     .first();
   if ((counted?.n ?? 0) >= CONTACT_RATE_LIMIT) return contactJson({ error: "rate_limited" }, 429);
+  // The owner's inbox reads this table in the platform contact contract's
+  // shape (owner-accounts.md, "Contact form"): id "msg_" + 16 hex, path the
+  // page the message was sent from, payload one JSON object with the form's
+  // fields (name, email, message and any other field the form has).
+  const id = `msg_${Array.from(crypto.getRandomValues(new Uint8Array(8)))
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("")}`;
+  const sentFrom =
+    typeof body.path === "string" && CONTACT_PATH_PATTERN.test(body.path)
+      ? body.path
+      : refererPath(request) ?? "/contact/";
+  const payload = { name: name || null, email, message };
+  for (const [key, value] of Object.entries(body)) {
+    if (key === "name" || key === "email" || key === "message" || key === "path") continue;
+    if (typeof value === "string") payload[key] = value.trim().slice(0, 2000);
+  }
   try {
     await env.DB.prepare(
-      "INSERT INTO shipsite_contact_messages (id, name, email, message, ip_hash, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+      "INSERT INTO shipsite_contact_messages (id, path, payload, name, email, message, ip_hash, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8)",
     )
-      .bind(crypto.randomUUID(), name || null, email, message, ipHash, new Date().toISOString())
+      .bind(
+        id,
+        sentFrom,
+        JSON.stringify(payload),
+        name || null,
+        email,
+        message,
+        ipHash,
+        new Date().toISOString(),
+      )
       .run();
   } catch (error) {
     console.error(`contact-store-failed: ${error?.message ?? error}`);
