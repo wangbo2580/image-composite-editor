@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How stitching works here",
-      "body": "Image stitching lines photos up by the parts they share, then blends the seams. You give the tool the pictures; it does the alignment and the blending.",
+      "body": "Image stitching lines photos up by the parts they share, then blends the seams. You give the tool the pictures; it does the alignment and the blending. New to the whole job? [How to stitch photos together online](/stitch-photos-together/) walks through it step by step.",
       "steps": [
         {
           "title": "Pick your photos",
@@ -70,7 +70,7 @@
     {
       "id": "how-it-compares",
       "title": "How it compares",
-      "body": "Two well-known options cover different parts of this job. Here is where each one sits, as of 28 November 2026.",
+      "body": "Two well-known options cover different parts of this job. Here is where each one sits, as of 28 November 2026. Coming from Microsoft's retired Image Composite Editor? [StitchPano as a Microsoft Image Composite Editor alternative](/microsoft-image-composite-editor-alternative/) maps what changes and what carries over.",
       "items": [
         {
           "title": "Where PTGui fits",

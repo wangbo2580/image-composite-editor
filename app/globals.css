@@ -1028,7 +1028,7 @@ table.compare tbody tr:nth-child(even) { background: rgba(237, 239, 242, 0.03); 
   .tool .col-head { display: none; }
   .zone { padding: 14px; }
   .zone-title { font-size: 1.25rem; }
-  .site-header .bar { padding-block: 10px; gap: 4px 12px; }
+  .site-header .bar { padding-block: 6px; gap: 4px 12px; }
   .site-nav { gap: 4px; }
   .site-nav a { padding: 8px 2px; }
   .canvasbox { min-height: 140px; max-height: 240px; }

@@ -19,6 +19,10 @@ export default function ProseDoc({
 }) {
   const t = uiStringsFor(config.language).chrome;
   const sections = (content.sections ?? []) as unknown as DocSection[];
+  const faq = (content.faq ?? []) as unknown as { question?: string; answer?: string }[];
+  // Bare route paths the copy wrote flat ("/privacy/") render as links to the
+  // page they name; only this site's published routes qualify.
+  const knownPaths = new Set(config.routes.map((route) => route.path));
   const h1 = content.h1 ?? content.title;
   const ctas = content.ctas ?? [];
   // The page's last-updated marker: the date the document was last revised,
@@ -31,7 +35,7 @@ export default function ProseDoc({
         <section className="container page-hero">
           <h1>{h1}</h1>
           {content.heroText ? (
-            <p className="lede">{renderInline(content.heroText, "hero")}</p>
+            <p className="lede">{renderInline(content.heroText, "hero", knownPaths)}</p>
           ) : null}
           {updatedDate ? (
             <p className="doc-meta">
@@ -44,13 +48,13 @@ export default function ProseDoc({
           {sections.map((section, i) => (
             <section key={section.id ?? i} id={section.id}>
               {section.title ? <h2>{section.title}</h2> : null}
-              {section.body ? <Paragraphs text={section.body} /> : null}
+              {section.body ? <Paragraphs text={section.body} knownPaths={knownPaths} /> : null}
               {section.items?.length ? (
                 <ul>
                   {section.items.map((item, j) => (
                     <li key={j}>
                       {item.title ? <strong>{item.title} — </strong> : null}
-                      {item.body ? renderInline(item.body, `li${j}`) : null}
+                      {item.body ? renderInline(item.body, `li${j}`, knownPaths) : null}
                     </li>
                   ))}
                 </ul>
@@ -58,6 +62,19 @@ export default function ProseDoc({
             </section>
           ))}
         </div>
+        {faq.length ? (
+          <section className="container section" id="faq">
+            <h2>{t.faqHeading}</h2>
+            <div className="faq">
+              {faq.map((item, i) => (
+                <details key={i} className="faq-item">
+                  <summary>{item.question}</summary>
+                  <p className="answer">{renderInline(item.answer ?? "", `faq${i}`, knownPaths)}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        ) : null}
         {ctas.length ? (
           <div className="container cta-strip">
             {ctas.map((cta) =>
