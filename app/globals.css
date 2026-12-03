@@ -363,6 +363,13 @@ a:hover { color: var(--accent-strong); }
   .zone .zone-actions .button { flex: 1 1 auto; }
 }
 
+/* The empty press answers as text, not only the brief nudge flash (P6). */
+.choose-prompt {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.9375rem;
+}
+
 .thumbs {
   list-style: none;
   margin: 0;
@@ -374,7 +381,7 @@ a:hover { color: var(--accent-strong); }
   overflow-x: auto;
   scrollbar-width: thin;
 }
-.thumbs li { min-width: 0; }
+.thumbs li { min-width: 0; position: relative; }
 .thumbs img {
   width: 100%;
   aspect-ratio: 4 / 3;
@@ -401,6 +408,53 @@ a:hover { color: var(--accent-strong); }
   text-overflow: ellipsis;
   font-variant-numeric: tabular-nums;
 }
+
+/* Running-order controls (PRD s1): the position badge sits on the thumb and
+   the arrow pair under it; the row takes drag as well. */
+.order-hint {
+  margin: 0 0 var(--space-2);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.thumbs li[draggable="true"] { cursor: grab; }
+.thumb-pos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #131a22;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.thumb-order {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+.thumb-move {
+  appearance: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  width: 32px;
+  height: 32px;
+  font-size: 15px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.thumb-move:hover { border-color: var(--accent); color: var(--accent); }
 
 .notes {
   list-style: none;

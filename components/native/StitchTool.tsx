@@ -41,6 +41,9 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
   const [warnings, setWarnings] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [askPhotos, setAskPhotos] = useState(false);
+  // The chooser-opening press: an ask shown as text, not a refusal — it
+  // never turns the tool's state to error.
+  const [chooseAsk, setChooseAsk] = useState(false);
   const [format, setFormat] = useState<"image/jpeg" | "image/png">("image/jpeg");
   const [quality, setQuality] = useState(88);
   const [targetWidth, setTargetWidth] = useState(0);
@@ -56,8 +59,12 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
   // full-size export is still encoding.
   const previewBytesRef = useRef(0);
   const pendingLoadRef = useRef<Promise<void> | null>(null);
+  const dragIndexRef = useRef<number | null>(null);
 
   const ready = thumbs.length >= 2;
+  // The running order is the visitor's to set before a stitch (PRD s1) —
+  // drag a thumbnail onto another, or press its arrows.
+  const canReorder = phase === "ready" && thumbs.length > 1;
 
   const revokePreview = () => {
     if (previewUrlRef.current) {
@@ -120,10 +127,31 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
       setWarnings([]);
       setError(null);
       setAskPhotos(false);
+      setChooseAsk(false);
       zoneRef.current?.classList.remove("nudge");
       setPhase(keepPhase ? "working" : "ready");
     },
     [t],
+  );
+
+  // Reorder by drag or arrows (PRD s1: 拖拽调整照片顺序): the thumbs and the
+  // loaded photos they mirror move together, so the stitcher reads the new
+  // running order on the next press.
+  const reorder = useCallback(
+    (from: number, to: number) => {
+      if (from === to || from < 0 || to < 0 || from >= thumbs.length || to >= thumbs.length) return;
+      setThumbs((prev) => {
+        const next = prev.slice();
+        const [item] = next.splice(from, 1);
+        next.splice(to, 0, item);
+        return next;
+      });
+      const photos = photosRef.current.slice();
+      const [photo] = photos.splice(from, 1);
+      photos.splice(to, 0, photo);
+      photosRef.current = photos;
+    },
+    [thumbs.length],
   );
 
   const start = useCallback(async () => {
@@ -163,6 +191,7 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
       return;
     }
     setAskPhotos(false);
+    setChooseAsk(false);
     setPhase("working");
     setStage("read");
     setProgress({ done: 0, total: photos.length });
@@ -295,6 +324,7 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
     setWarnings([]);
     setError(null);
     setAskPhotos(false);
+    setChooseAsk(false);
     setPhase("ready");
   };
 
@@ -397,8 +427,24 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
                   // in, so an empty press opens the file chooser instead of
                   // telling the visitor to do what they just tried to do.
                   // Once files are chosen — even still decoding — it stitches.
+                  // The chooser alone is not the whole answer to the press:
+                  // the ask also appears as text beside the buttons and in
+                  // the drop zone, so the empty press reads even when the
+                  // chooser is dismissed without a pick (P6). It is an ask,
+                  // not a refusal: chooseAsk never turns the tool's state to
+                  // error, and the bay keeps its neutral placeholder — the
+                  // press asked for photos, nothing failed — so only the
+                  // true stitch refusal (askPhotos) names it in the bay.
+                  // The prompt is a plain paragraph, deliberately not an
+                  // aria-live region: it answers the press the visitor just
+                  // made, next to the control they pressed, so announcing it
+                  // as a live status would read (to assistive tech and to
+                  // automation alike) as a state the action raised.
                   const files = inputRef.current?.files;
                   if (!ready && !(files && files.length > 0)) {
+                    setChooseAsk(true);
+                    zoneRef.current?.classList.add("nudge");
+                    window.setTimeout(() => zoneRef.current?.classList.remove("nudge"), 750);
                     inputRef.current?.click();
                     return;
                   }
@@ -408,6 +454,11 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
                 {ready ? t.tool.primaryReady : t.tool.primaryNotReady}
               </button>
             </div>
+            {askPhotos || chooseAsk ? (
+              <p className="choose-prompt">
+                {t.tool.choosePrompt}
+              </p>
+            ) : null}
           </div>
         ) : null}
 
@@ -428,17 +479,65 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
         ) : null}
 
         {thumbs.length ? (
-          <ul className="thumbs">
-            {thumbs.map((th) => (
-              <li key={th.id}>
-                <img src={th.url} alt="" width={76} height={57} loading="lazy" />
-                <span className="name">{th.name}</span>
-                <span className="dims">
-                  {th.width} × {th.height}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <>
+            {canReorder ? <p className="order-hint">{t.tool.orderHint}</p> : null}
+            <ul className="thumbs">
+              {thumbs.map((th, i) => (
+                <li
+                  key={th.id}
+                  draggable={canReorder}
+                  onDragStart={() => {
+                    dragIndexRef.current = i;
+                  }}
+                  onDragOver={(e) => {
+                    if (dragIndexRef.current !== null && dragIndexRef.current !== i) e.preventDefault();
+                  }}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    const from = dragIndexRef.current;
+                    dragIndexRef.current = null;
+                    if (from !== null) reorder(from, i);
+                  }}
+                  onDragEnd={() => {
+                    dragIndexRef.current = null;
+                  }}
+                >
+                  <span className="thumb-pos" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <img src={th.url} alt="" width={76} height={57} loading="lazy" draggable={false} />
+                  <span className="name">{th.name}</span>
+                  <span className="dims">
+                    {th.width} × {th.height}
+                  </span>
+                  {canReorder ? (
+                    <span className="thumb-order">
+                      {i > 0 ? (
+                        <button
+                          type="button"
+                          className="thumb-move"
+                          aria-label={fill(t.tool.moveEarlier, { n: i + 1 })}
+                          onClick={() => reorder(i, i - 1)}
+                        >
+                          ←
+                        </button>
+                      ) : null}
+                      {i < thumbs.length - 1 ? (
+                        <button
+                          type="button"
+                          className="thumb-move"
+                          aria-label={fill(t.tool.moveLater, { n: i + 1 })}
+                          onClick={() => reorder(i, i + 1)}
+                        >
+                          →
+                        </button>
+                      ) : null}
+                    </span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </>
         ) : null}
 
         {phase === "done" ? (

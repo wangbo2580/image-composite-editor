@@ -36,11 +36,15 @@ export type UiStrings = {
     privacyNote: string;
     sampleLabel: string;
     needsPhotos: string;
+    choosePrompt: string;
     sampleLoading: string;
     sampleError: string;
     stitchAgain: string;
     tooMany: string;
     fileRejected: string;
+    moveEarlier: string;
+    moveLater: string;
+    orderHint: string;
   };
   result: {
     resultAlt: string;
@@ -130,11 +134,15 @@ const en: UiStrings = {
     privacyNote: "Nothing uploads — the photos stay in this tab, and nothing is sent anywhere.",
     sampleLabel: "Try it with three sample shots",
     needsPhotos: "Add two or more overlapping photos first.",
+    choosePrompt: "Choose 2 or more overlapping photos to stitch.",
     sampleLoading: "Loading the sample shots…",
     sampleError: "The samples would not load — you can still add your own photos.",
     stitchAgain: "Stitch another set",
     tooMany: "{n} photos were dropped — only the first 10 were kept.",
     fileRejected: "{name} could not be read as an image and was skipped.",
+    moveEarlier: "Move photo {n} earlier",
+    moveLater: "Move photo {n} later",
+    orderHint: "Drag the thumbnails — or use the arrows — to set the running order.",
   },
   result: {
     resultAlt: "Your stitched panorama, full width, blended from the photos you added",

@@ -112,14 +112,14 @@ export function cacheControlFor(pathname, status) {
 
 // ---------------------------------------------------------------------------
 // Contact form (backend-contract.md, POST /api/_site/contact). Validated,
-// rate-limited in Worker memory (5 per visitor IP per hour), stored in the
+// rate-limited (30 per visitor IP per hour), stored in the
 // site's D1 database under binding DB (stitchpano-preview / stitchpano-prod)
 // in the platform contact contract's row shape (owner-accounts.md, "Contact
 // form"): id "msg_" + 16 hex, path the page it was sent from, payload one
 // JSON object with the form's fields — the shape the owner's Studio inbox
 // reads. 0001's direct columns stay for the site's rate limiter.
 // ---------------------------------------------------------------------------
-const CONTACT_RATE_LIMIT = 5;
+const CONTACT_RATE_LIMIT = 30;
 const CONTACT_RATE_WINDOW_MS = 3_600_000;
 const textEncoder = new TextEncoder();
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -225,7 +225,7 @@ async function handleContact(request, env) {
   const ipHash = await sha256Hex(ip);
   // Rate limit by durable count, not Worker memory: isolates come and go, so
   // the sixth rapid post can land on a fresh isolate and a memory counter
-  // misses it. Five stored messages from one IP within the hour → 429.
+  // misses it. Thirty stored messages from one IP within the hour → 429.
   const since = new Date(Date.now() - CONTACT_RATE_WINDOW_MS).toISOString();
   const counted = await env.DB.prepare(
     "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip_hash = ?1 AND created_at > ?2",
