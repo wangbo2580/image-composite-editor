@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How stitching works here",
-      "body": "Image stitching lines photos up by the parts they share, then blends the seams. You give the tool the pictures; it does the alignment and the blending. New to the whole job? [How to stitch photos together online](/stitch-photos-together/) walks through it step by step — panoramas, long screenshots, and how to shoot photos that stitch cleanly.",
+      "body": "Image stitching lines photos up by the parts they share, then blends the seams. You give the tool the pictures; it does the alignment and the blending. New to the whole job? [How to stitch photos together online](/stitch-photos-together/) walks through it step by step.",
       "steps": [
         {
           "title": "Pick your photos",
@@ -38,6 +38,16 @@
           "body": "Save the finished panorama as one full-size JPEG or PNG — no watermark, no paywall step."
         }
       ]
+    },
+    {
+      "id": "good-inputs",
+      "title": "Photos that stitch well",
+      "body": "Good input is most of a good panorama. The four habits that make a set stitch cleanly — plenty of overlap, a fixed pivot instead of walking, a level horizon, one steady light — are laid out in [the guide's shooting tips](/stitch-photos-together/#shooting-tips)."
+    },
+    {
+      "id": "screenshots",
+      "title": "Long screenshots and scans",
+      "body": "The same alignment joins vertical sets: scroll captures of a long page, or scanned pages photographed in order, stitch top to bottom into one tall image. [The guide's vertical stitching walkthrough](/stitch-photos-together/#vertical-stitching) covers the order and the overlap to watch."
     },
     {
       "id": "how-it-compares",
