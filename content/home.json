@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "How stitching works here",
-      "body": "Image stitching lines photos up by the parts they share, then blends the seams. You give the tool the pictures; it does the alignment and the blending. New to the whole job? [How to stitch photos together online](/stitch-photos-together/) walks through it step by step.",
+      "body": "Image stitching lines photos up by the parts they share, then blends the seams. You give the tool the pictures; it does the alignment and the blending. New to the whole job? [How to stitch photos together online](/stitch-photos-together/) walks through it step by step — panoramas, long screenshots, and how to shoot photos that stitch cleanly.",
       "steps": [
         {
           "title": "Pick your photos",
@@ -38,34 +38,6 @@
           "body": "Save the finished panorama as one full-size JPEG or PNG — no watermark, no paywall step."
         }
       ]
-    },
-    {
-      "id": "good-inputs",
-      "title": "Photos that stitch well",
-      "body": "Good input is most of a good panorama. These four habits fix the problems that make stitching fail.",
-      "items": [
-        {
-          "title": "Plenty of overlap",
-          "body": "Let each photo share about a third of the previous one. Photos that barely touch give the alignment too little to work with."
-        },
-        {
-          "title": "Turn, don't walk",
-          "body": "Stand in one spot and swing the camera across the scene. Walking between shots changes the view and the alignment can't join the result."
-        },
-        {
-          "title": "Keep the horizon level",
-          "body": "A steady, level sweep gives straight edges. Tilting up or down between shots bends the finished panorama."
-        },
-        {
-          "title": "Same light in every shot",
-          "body": "Shoot the whole set in one go. Mixed daylight between photos makes the blend visible."
-        }
-      ]
-    },
-    {
-      "id": "screenshots",
-      "title": "Long screenshots and scans",
-      "body": "The same alignment joins vertical sets: scroll captures of a long page, or scanned pages photographed one after another. Stitch them top to bottom and save one tall image instead of a folder of pieces."
     },
     {
       "id": "how-it-compares",

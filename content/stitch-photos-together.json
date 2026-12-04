@@ -70,6 +70,10 @@
           "body": "Pivot in place from a fixed spot rather than walking sideways as you shoot. Keeping the camera at one point, turning it like a hand on a clock, keeps every frame in the same perspective — which is exactly what the alignment expects."
         },
         {
+          "title": "Keep the horizon level",
+          "body": "Hold the horizon at the same height in every frame as you turn. Tilting up or down between shots bends the finished panorama, and the blend cannot straighten it."
+        },
+        {
           "title": "Keep exposure consistent",
           "body": "Let the camera settle on one exposure and keep it there across the set. Frames that jump from bright to dark make neighbouring photos disagree about the sky, and the blend between them shows it."
         },
