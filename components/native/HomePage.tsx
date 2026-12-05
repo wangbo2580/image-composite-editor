@@ -98,30 +98,6 @@ export default function HomePage({
           />
         </div>
 
-        <figure className="band container">
-          <picture>
-            <source
-              type="image/avif"
-              srcSet="/images/derived/hero-panorama.w480.avif 480w, /images/derived/hero-panorama.w960.avif 960w, /images/derived/hero-panorama.w1440.avif 1440w"
-              sizes="(min-width: 1264px) 1136px, 92vw"
-            />
-            <source
-              type="image/webp"
-              srcSet="/images/derived/hero-panorama.w480.webp 480w, /images/derived/hero-panorama.w960.webp 960w, /images/derived/hero-panorama.w1440.webp 1440w"
-              sizes="(min-width: 1264px) 1136px, 92vw"
-            />
-            <img
-              src="/images/hero-panorama.png"
-              alt={t.home.bandAlt}
-              loading="eager"
-              fetchPriority="high"
-              width={1880}
-              height={1253}
-            />
-          </picture>
-          <figcaption>{t.home.bandCaption}{photoCredit}</figcaption>
-        </figure>
-
         {sections.map((section, i) => {
           const key = section.id ?? i;
           if (section.steps?.length) {
@@ -285,7 +261,7 @@ export default function HomePage({
                     />
                   </picture>
                 </div>
-                <figcaption>{t.home.seamedCaption}</figcaption>
+                <figcaption>{t.home.seamedCaption}{photoCredit}</figcaption>
               </figure>
             ) : null;
           if (media) {
@@ -348,6 +324,9 @@ export default function HomePage({
 
         {ctas.length ? (
           <div className="container cta-strip">
+            {content.closingLine ? (
+              <p className="closing-line">{renderInline(content.closingLine, "closing")}</p>
+            ) : null}
             {ctas.map((cta) =>
               cta.primary ? (
                 <a key={cta.href} className="button button-primary" href={cta.href}>

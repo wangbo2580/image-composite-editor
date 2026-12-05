@@ -72,6 +72,7 @@ export type PageContent = {
   h1: string;
   heroText: string;
   ctas: PageCta[];
+  closingLine?: string;
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
   /** The page's own last-updated date (ISO yyyy-mm-dd), rendered as a visible
@@ -195,6 +196,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
     eyebrow: page.eyebrow ? sanitizeHeading(page.eyebrow) : page.eyebrow,
     h1: sanitizeHeading(page.h1),
     heroText: sanitizeProse(page.heroText),
+    closingLine: page.closingLine ? sanitizeProse(page.closingLine) : undefined,
     sections: (page.sections ?? []).map((section) => ({
       ...section,
       title: sanitizeHeading(section.title) || "Overview",

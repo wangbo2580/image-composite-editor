@@ -3,16 +3,12 @@
   "description": "Stitch overlapping photos into one panoramic photo right in your browser. Free, no sign-up, no watermark, and your pictures never leave your device.",
   "h1": "Panorama Stitcher Online",
   "heroText": "Stitch overlapping shots into one seamless panorama in your browser — the seams align and blend for you.",
+  "closingLine": "Two or more overlapping photos are all it takes — the stitching runs right here in your browser.",
   "ctas": [
     {
-      "label": "Stitch my photos",
-      "href": "/",
+      "label": "Add 2 or more photos",
+      "href": "#stitch",
       "primary": true
-    },
-    {
-      "label": "Terms",
-      "href": "/terms/",
-      "primary": false
     }
   ],
   "sections": [
