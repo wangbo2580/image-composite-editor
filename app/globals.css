@@ -51,7 +51,7 @@
   --text-lead: 1.15rem;
   --text-h3: 1.25rem;
   --text-h2: clamp(1.6rem, 3vw, 2.1rem);
-  --text-h1: clamp(34px, 5vw, 64px);
+  --text-h1: clamp(34px, 4.4vw, 56px);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -62,7 +62,7 @@
   --space-8: 64px;
   --space-9: 96px;
   --container: 1200px;
-  --measure: 44rem; /* 704px: one reading measure, keeps prose at about 75 characters a line */
+  --measure: 40rem; /* 640px: one reading measure site-wide — home sections, doc prose and the CTA strip's inner text all set here */
   --measure-wide: 880px;
 }
 
@@ -248,19 +248,18 @@ a:hover { color: var(--accent-strong); }
   padding-block: var(--space-5);
   color: var(--muted-deep);
   font-size: var(--text-sm);
-  max-width: 78ch;
+  max-width: var(--measure);
 }
 
 /* ---------- home first screen ---------- */
 
-.lead { margin-top: var(--space-5); }
+.lead { margin-top: var(--space-4); }
 .lead h1 {
   font-family: var(--font-display);
   font-weight: 600;
   font-size: var(--text-h1);
   line-height: 1.08;
   letter-spacing: -0.01em;
-  max-width: 720px;
 }
 .lead h1 em { font-style: normal; color: var(--accent); }
 .lead .lede {
@@ -268,7 +267,7 @@ a:hover { color: var(--accent-strong); }
   font-size: var(--text-lead);
   line-height: 1.55;
   max-width: var(--measure);
-  margin-top: 14px;
+  margin-top: var(--space-3);
   text-wrap: balance;
 }
 
@@ -281,7 +280,7 @@ a:hover { color: var(--accent-strong); }
   background: var(--surface);
   border-radius: var(--radius);
   padding: var(--space-5);
-  margin-top: var(--space-6);
+  margin-top: var(--space-5);
 }
 .tool-seam {
   width: 2px;
@@ -318,7 +317,7 @@ a:hover { color: var(--accent-strong); }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: flex-start;
   gap: var(--space-4);
   cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease;
@@ -475,14 +474,14 @@ a:hover { color: var(--accent-strong); }
   border-radius: var(--radius-control);
   background: var(--bg);
   overflow: hidden;
-  min-height: 240px;
+  min-height: 330px;
   display: grid;
   place-items: center;
 }
 .canvasbox img,
 .canvasbox canvas {
   max-width: 100%;
-  max-height: 260px;
+  max-height: 290px;
   width: auto;
   height: auto;
   display: block;
@@ -754,6 +753,7 @@ a:hover { color: var(--accent-strong); }
 
 .tool-note {
   margin-top: var(--space-4);
+  max-width: var(--measure);
   color: var(--muted);
   font-size: var(--text-sm);
 }
@@ -784,6 +784,7 @@ a:hover { color: var(--accent-strong); }
 }
 @media (max-width: 900px) {
   .split { grid-template-columns: 1fr; gap: var(--space-6); }
+  .split-compare { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* numbered steps, plainly numbered at the size of their text */
@@ -1054,12 +1055,12 @@ table.compare tbody tr:nth-child(even) { background: rgba(237, 239, 242, 0.03); 
   font-weight: 600;
   font-size: clamp(2rem, 4vw, 2.8rem);
   line-height: 1.1;
+  max-width: var(--measure);
 }
 .page-hero .lede { color: var(--muted); font-size: var(--text-lead); line-height: 1.55; max-width: var(--measure); margin-top: var(--space-4); text-wrap: balance; }
 
 /* prose documents (privacy, terms) */
 .prose { max-width: var(--measure); margin-inline: auto; }
-.prose.prose-narrow { max-width: 56ch; }
 .prose h2 {
   margin-top: var(--space-8);
   margin-bottom: var(--space-4);
@@ -1082,7 +1083,7 @@ table.compare tbody tr:nth-child(even) { background: rgba(237, 239, 242, 0.03); 
 .prose .doc-figure figcaption { color: var(--muted); font-size: var(--text-sm); margin-top: 10px; }
 .prose .doc-figure figcaption a { color: var(--accent); }
 
-.doc-meta { color: var(--muted); font-size: var(--text-sm); margin-bottom: var(--space-6); }
+.doc-meta { color: var(--muted); font-size: var(--text-sm); margin-bottom: var(--space-6); max-width: var(--measure); }
 
 /* band figure under the tool: joins the 96px section rhythm (48 padding + 48) */
 .band { margin-top: var(--space-9); margin-bottom: var(--space-7); }
@@ -1112,10 +1113,18 @@ table.compare tbody tr:nth-child(even) { background: rgba(237, 239, 242, 0.03); 
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  max-width: var(--measure);
+  max-width: calc(var(--measure) + 2 * var(--space-6));
   margin-top: var(--space-6);
 }
 .cta-strip p { margin: 0; color: var(--muted); }
+.closing-line { max-width: var(--measure); margin-top: 10px; }
+
+/* the comparison section: reading text at the measure, the key facts in an
+   aside beside it, the table below at the same measure */
+@media (min-width: 901px) {
+  .split-compare { grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr); align-items: start; }
+}
+.key-facts { display: grid; gap: var(--space-4); align-content: start; }
 
 /* Phone tightening: drop zone and the stitch button in the first screen's upper half. */
 @media (max-width: 560px) {

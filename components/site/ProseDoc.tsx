@@ -90,6 +90,7 @@ export default function ProseDoc({
               {section.title ? <h2>{section.title}</h2> : null}
               {section.body ? <Paragraphs text={section.body} knownPaths={knownPaths} /> : null}
               {section.image ? <DocFigure image={section.image} /> : null}
+              {null}
               {section.items?.length ? (
                 <ul>
                   {section.items.map((item, j) => (

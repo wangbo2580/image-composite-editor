@@ -5,23 +5,18 @@
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
+import CompareTableBox, { type CompareTableData } from "../site/CompareTable";
 import { Paragraphs, renderInline } from "../site/inline";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import StitchTool from "./StitchTool";
 
-type CompareTable = {
-  caption?: string;
-  columns: string[];
-  rows: { cells: string[]; sourceUrl?: string }[];
-  lastCheckedAt?: string;
-};
 type Section = {
   id?: string;
   title?: string;
   body?: string;
   steps?: { title: string; body: string }[];
   items?: { title: string; body: string }[];
-  table?: CompareTable;
+  table?: CompareTableData;
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -168,56 +163,30 @@ export default function HomePage({
             const table = section.table;
             return (
               <section className="container section" key={key} id={section.id}>
-                <h2>{section.title}</h2>
-                {section.body ? (
-                  <div className="section-body">
-                    <Paragraphs text={section.body} />
+                <div className="split split-compare">
+                  <div>
+                    <h2>{section.title}</h2>
+                    {section.body ? (
+                      <div className="section-body">
+                        <Paragraphs text={section.body} />
+                      </div>
+                    ) : null}
                   </div>
-                ) : null}
-                {section.items?.length ? (
-                  <div className="section-body">
-                    {section.items.map((item, j) => (
-                      <p key={j}>
-                        <strong>{item.title} — </strong>
-                        {renderInline(item.body, `cmp${j}`)}
-                      </p>
-                    ))}
-                  </div>
-                ) : null}
-                <div className="table-wrap">
-                  <table className="compare">
-                    {table.caption ? <caption>{table.caption}</caption> : null}
-                    <thead>
-                      <tr>
-                        {table.columns.map((col) => (
-                          <th key={col} scope="col">
-                            {col}
-                          </th>
+                  {section.items?.length ? (
+                    <aside className="key-facts">
+                      <ul className="habit-cards">
+                        {section.items.map((item, j) => (
+                          <li key={j}>
+                            <strong>{item.title}</strong>
+                            <p>{renderInline(item.body, `cmp${j}`)}</p>
+                          </li>
                         ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {table.rows.map((row, r) => (
-                        <tr key={r}>
-                          {row.cells.map((cell, c) =>
-                            c === 0 ? (
-                              <th key={c} scope="row">
-                                {row.sourceUrl && cell !== "StitchPano" ? (
-                                  <a href={row.sourceUrl}>{cell}</a>
-                                ) : (
-                                  cell
-                                )}
-                              </th>
-                            ) : (
-                              <td key={c} data-label={table.columns[c]}>
-                                {cell}
-                              </td>
-                            ),
-                          )}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                      </ul>
+                    </aside>
+                  ) : null}
+                </div>
+                <div className="table-wrap">
+                  <CompareTableBox table={table} />
                 </div>
                 {checked ? (
                   <p className="doc-meta">
