@@ -31,7 +31,7 @@
         },
         {
           "title": "Download your panorama",
-          "body": "Save the finished panorama as one full-size JPEG or PNG — no watermark, no paywall step."
+          "body": "Save the finished panorama as one full-size JPEG or PNG — a watermark free panorama, with no paywall step."
         }
       ]
     },
@@ -142,7 +142,7 @@
     {
       "id": "free-and-private",
       "title": "Free, and why",
-      "body": "StitchPano does the whole job on your device, so there is no server bill to pass on and no paid plan. Your photos are processed in memory and are gone when you close the tab — [the privacy page](/privacy/) explains exactly what is and is not collected. Stitch photos together as often as you like; if a join comes out wrong, [write to us](/contact/) with the photos you used and the result you expected."
+      "body": "StitchPano does the whole job on your device, so there is no server bill to pass on and no paid plan. Your photos are processed in memory and are gone when you close the tab — [the privacy page](/privacy/) explains exactly what is and is not collected. Searches for a panorama stitcher online mostly turn up desktop installs or services that take an upload, and neither fits a one-off holiday stitch — this tool is deliberately neither. Stitch photos together as often as you like; if a join comes out wrong, [write to us](/contact/) with the photos you used and the result you expected."
     }
   ],
   "faq": [
@@ -156,7 +156,7 @@
     },
     {
       "question": "Can I make 360-degree panoramas?",
-      "answer": "No. StitchPano makes flat panoramic photos from a row of overlapping shots, the kind you view as one wide image. It is not a 360 virtual tour tool and does not produce equirectangular files."
+      "answer": "No. StitchPano makes flat panoramic photos from a row of overlapping shots, the kind you view as one wide image. It is not a 360 panorama tool and does not output files in equirectangular projection."
     },
     {
       "question": "Why is it free?",
@@ -216,7 +216,7 @@
             "name": "Can I make 360-degree panoramas?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. StitchPano makes flat panoramic photos from a row of overlapping shots, the kind you view as one wide image. It is not a 360 virtual tour tool and does not produce equirectangular files."
+              "text": "No. StitchPano makes flat panoramic photos from a row of overlapping shots, the kind you view as one wide image. It is not a 360 panorama tool and does not output files in equirectangular projection."
             }
           },
           {

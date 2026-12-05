@@ -15,5 +15,5 @@ export default function IceAlternativePage({
   config: SiteConfig;
 }) {
   void route;
-  return <ProseDoc content={content} config={config} />;
+  return <ProseDoc content={content} config={config} proseClassName="prose-narrow" />;
 }

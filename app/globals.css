@@ -1059,6 +1059,7 @@ table.compare tbody tr:nth-child(even) { background: rgba(237, 239, 242, 0.03); 
 
 /* prose documents (privacy, terms) */
 .prose { max-width: var(--measure); margin-inline: auto; }
+.prose.prose-narrow { max-width: 56ch; }
 .prose h2 {
   margin-top: var(--space-8);
   margin-bottom: var(--space-4);

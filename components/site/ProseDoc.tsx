@@ -51,9 +51,11 @@ function DocFigure({ image }: { image: PageImage }) {
 export default function ProseDoc({
   content,
   config,
+  proseClassName,
 }: {
   content: PageContent;
   config: SiteConfig;
+  proseClassName?: string;
 }) {
   const t = uiStringsFor(config.language).chrome;
   const sections = (content.sections ?? []) as unknown as DocSection[];
@@ -82,7 +84,7 @@ export default function ProseDoc({
             </p>
           ) : null}
         </section>
-        <div className="container prose">
+        <div className={`container prose${proseClassName ? ` ${proseClassName}` : ""}`}>
           {sections.map((section, i) => (
             <section key={section.id ?? i} id={section.id}>
               {section.title ? <h2>{section.title}</h2> : null}

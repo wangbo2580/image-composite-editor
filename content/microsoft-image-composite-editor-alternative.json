@@ -19,12 +19,12 @@
     {
       "id": "what-happened-to-ice",
       "title": "What happened to Microsoft Image Composite Editor",
-      "body": "Microsoft Image Composite Editor was a free desktop stitcher from Microsoft Research that many photographers kept on their machines for years. It is no longer developed or offered for download, and it was built for Windows only — there was never a Mac, Linux or Chromebook version. That leaves two groups searching for a replacement: Windows users who upgraded to a machine where ICE no longer fits their setup, and everyone on macOS, Linux or Chromebook who never had a local option to begin with. The need itself has not gone away. You still come back from a trip with overlapping shots, or a set of scans, or a long screenshot split into pieces, and you still want one finished panorama. The difference is that the tool no longer has to sit on your desktop. StitchPano does the same core job — aligning overlapping photos into one panorama — entirely in your browser, on whatever system you are using right now."
+      "body": "Microsoft Image Composite Editor was a free desktop stitcher from Microsoft Research that many photographers kept on their machines for years. It is no longer developed or offered for download (Microsoft retired it — [Wikipedia's Image Composite Editor entry](https://en.wikipedia.org/wiki/Image_Composite_Editor) records the timeline), and it was built for Windows only — there was never a Mac, Linux or Chromebook version.\n\nThat leaves two groups searching for a replacement: Windows users who upgraded to a machine where ICE no longer fits their setup, and everyone on macOS, Linux or Chromebook who never had a local option to begin with. The need itself has not gone away. You still come back from a trip with overlapping shots, or a set of scans, or a long screenshot split into pieces, and you still want one finished panorama. The difference is that the tool no longer has to sit on your desktop. StitchPano does the same core job — aligning overlapping photos into one panorama — entirely in your browser, on whatever system you are using right now."
     },
     {
       "id": "comparison",
       "title": "Honest comparison: desktop stitcher vs. browser stitching",
-      "body": "We will say it plainly: a desktop stitcher like ICE still wins on a few fronts. If you are combining hundreds of photos into a gigapixel panorama, need to nudge control points by hand, or want advanced projections for a professional 360° rig, desktop software earns its install. StitchPano is not trying to replace that workflow. What it replaces is the everyday job: a handful of overlapping photos, one panorama, done in a minute without touching an installer. Here is where each one stands.",
+      "body": "We will say it plainly: a desktop stitcher like ICE still wins on a few fronts. If you are combining hundreds of photos into a gigapixel panorama, need to nudge control points by hand, or want equirectangular projection for a 360 panorama rig or an HDR panorama blend, desktop software such as [PTGui](https://www.ptgui.com/) earns its install. StitchPano is not trying to replace that workflow. What it replaces is the everyday job: a handful of overlapping photos, one panorama, done in a minute without touching an installer. Here is where each one stands.",
       "items": [
         {
           "title": "Desktop stitchers like ICE",
@@ -44,7 +44,7 @@
     {
       "id": "no-install",
       "title": "The switch is just opening a page",
-      "body": "There is no installer to find, no compatibility check, no account to create. StitchPano is free, watermark-free and sign-up-free: open the page, drop in your photos, download the panorama. That is the whole move from a discontinued desktop tool to a working one."
+      "body": "There is no installer to find, no compatibility check, no account to create. StitchPano is free, watermark-free and sign-up-free: open the page, drop in your photos, download the panorama. That is the whole move from a discontinued desktop tool to a working one. It is also a Microsoft Image Composite Editor alternative that never needs an update check of its own, because a browser tab loads its current version every time you open it."
     },
     {
       "id": "how-to",
