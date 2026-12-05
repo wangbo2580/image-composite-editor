@@ -450,7 +450,10 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
                   // as a live status would read (to assistive tech and to
                   // automation alike) as a state the action raised.
                   const files = inputRef.current?.files;
-                  if (!ready && !(files && files.length > 0)) {
+                  // A dropped set counts too: the drop may still be decoding
+                  // and input.files stays empty after a drop, but the photos
+                  // are the visitor's chosen input (P17), so stitch them.
+                  if (!ready && !(files && files.length > 0) && !pendingLoadRef.current) {
                     setChooseAsk(true);
                     zoneRef.current?.classList.add("nudge");
                     window.setTimeout(() => zoneRef.current?.classList.remove("nudge"), 750);
