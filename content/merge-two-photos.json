@@ -38,14 +38,15 @@
     {
       "id": "side-by-side-vs-alignment",
       "title": "Side by side vs. true alignment: see the difference",
-      "body": "Words like \"aligned\" are easy to claim and hard to show, so here is the same pair of overlapping photos merged two ways, using StitchPano's own output from actual test runs — nothing staged, nothing borrowed. The first result is the naive merge: the two photos stacked edge to edge with no alignment, exactly what most free merge tools hand you. The second is the same pair run through real feature alignment, where the overlapping area is matched on its content and blended. In the naive merge the shared content appears twice — the edge of one photo repeats what the other already shows — and the horizon and building lines jump at the join. In the aligned merge the duplicate region is gone, the lines run on through the seam, and the two frames read as one photograph. That gap between the two results is the entire reason this page exists: if the tool you use today only places photos next to each other, it isn't merging them, it's arranging them.",
+      "body": "Words like \"aligned\" are easy to claim and hard to show, so here is the same pair of overlapping photos merged two ways, using StitchPano's own output from actual test runs — nothing staged, nothing borrowed.\n\nThe first result is the naive merge: the two photos stacked edge to edge with no alignment, exactly what most free merge tools hand you.\n\nThe second is the same pair run through real feature alignment, where the overlapping area is matched on its content and blended.\n\nIn the naive merge the shared content appears twice — the edge of one photo repeats what the other already shows — and the horizon and building lines jump at the join.\n\nIn the aligned merge the duplicate region is gone, the lines run on through the seam, and the two frames read as one photograph.\n\nThat gap between the two results is the entire reason this page exists: if the tool you use today only places photos next to each other, it isn't merging them, it's arranging them.",
       "image": {
         "src": "/images/merge-two-photos/aligned-vs-stacked.jpg",
         "alt": "The same overlapping pair merged two ways. Top: the naive merge — both frames placed edge to edge with no alignment, so the shared scene appears twice around the join. Bottom: the aligned merge — the overlap is matched on its features and blended, the duplicated region is gone, and the horizon runs on through the seam.",
         "caption": "StitchPano's own output on the same two frames: the naive side-by-side merge above, real feature alignment and blending below.",
         "credit": "Source photo: Mikhail Nilov via Pexels",
         "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-a-coastal-city-and-mountains-8323002/"
-      }
+      },
+      "splitBody": true
     },
     {
       "id": "what-merging-means",

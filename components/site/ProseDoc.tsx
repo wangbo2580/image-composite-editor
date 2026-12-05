@@ -9,7 +9,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { Paragraphs, renderInline } from "./inline";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 
-type DocSection = { id?: string; title?: string; body?: string; items?: { title?: string; body?: string }[]; image?: PageImage };
+type DocSection = { id?: string; title?: string; body?: string; items?: { title?: string; body?: string }[]; splitBody?: boolean; image?: PageImage };
 
 // A section's own figure, rendered whole ("contain" semantics: never cropped
 // into a decorative frame) — the pixels are the evidence the body copy points
@@ -88,7 +88,15 @@ export default function ProseDoc({
           {sections.map((section, i) => (
             <section key={section.id ?? i} id={section.id}>
               {section.title ? <h2>{section.title}</h2> : null}
-              {section.body ? <Paragraphs text={section.body} knownPaths={knownPaths} /> : null}
+              {section.body ? (
+                section.splitBody ? (
+                  <div className="doc-split">
+                    <Paragraphs text={section.body} knownPaths={knownPaths} />
+                  </div>
+                ) : (
+                  <Paragraphs text={section.body} knownPaths={knownPaths} />
+                )
+              ) : null}
               {section.image ? <DocFigure image={section.image} /> : null}
               {null}
               {section.items?.length ? (

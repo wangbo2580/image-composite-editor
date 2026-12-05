@@ -59,6 +59,9 @@ export type PageSection = {
   title: string;
   body: string;
   items?: { title: string; body: string }[];
+  /** The section's approved body paragraphs set as a two-column split —
+   *  presentation only (CSS); the copy itself stays one `body` field. */
+  splitBody?: boolean;
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;

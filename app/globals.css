@@ -313,6 +313,7 @@ a:hover { color: var(--accent-strong); }
 .zone {
   border: 1.5px dashed var(--line-strong);
   border-radius: var(--radius);
+  background-color: var(--surface-2);
   padding: var(--space-5);
   display: flex;
   flex-direction: column;
@@ -322,10 +323,10 @@ a:hover { color: var(--accent-strong); }
   cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease;
 }
-.zone:hover { border-color: #5a6774; background: rgba(255, 255, 255, 0.03); }
+.zone:hover { border-color: #5a6774; background: linear-gradient(rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.04)), var(--surface-2); }
 .zone.dragging {
   border-color: var(--accent);
-  background: rgba(228, 169, 60, 0.08);
+  background: linear-gradient(rgba(228, 169, 60, 0.08), rgba(228, 169, 60, 0.08)), var(--surface-2);
 }
 .zone:focus-within {
   outline: 2px solid var(--ink);
@@ -472,7 +473,7 @@ a:hover { color: var(--accent-strong); }
 .canvasbox {
   position: relative;
   border-radius: var(--radius-control);
-  background: var(--bg);
+  background: var(--surface-2);
   overflow: hidden;
   min-height: 330px;
   display: grid;
@@ -487,11 +488,10 @@ a:hover { color: var(--accent-strong); }
   display: block;
 }
 .canvasbox.placeholder {
-  border: 1.5px solid var(--line-strong);
   padding: var(--space-6);
 }
 .canvasbox.placeholder p {
-  color: var(--muted-deep);
+  color: var(--muted);
   font-size: 0.9375rem;
   max-width: 34ch;
   text-align: center;
@@ -699,11 +699,12 @@ a:hover { color: var(--accent-strong); }
 .button-primary:hover { background: #f2c066; }
 .button-primary:active { background: var(--accent-deep); }
 .button-choose {
-  background: var(--surface-2);
+  background: #3e5266;
+  border-color: #5a6774;
   color: var(--ink);
 }
-.button-choose:hover { background: #33455a; }
-.button-choose:active { background: #3e5266; }
+.button-choose:hover { background: #46566a; border-color: #6b7c8f; }
+.button-choose:active { background: #52637a; }
 .button-secondary {
   background: transparent;
   color: var(--ink);
@@ -886,9 +887,6 @@ a:hover { color: var(--accent-strong); }
   width: 100%;
   height: auto;
   display: block;
-  border-radius: var(--radius);
-  background: var(--bg);
-  border: 1px solid var(--line);
 }
 
 .media-frame { position: relative; border-radius: var(--radius); overflow: hidden; }
@@ -1091,6 +1089,20 @@ table.compare tbody tr:nth-child(even) { background: rgba(237, 239, 242, 0.03); 
 .prose .doc-figure img { width: 100%; height: auto; display: block; border-radius: var(--radius); }
 .prose .doc-figure figcaption { color: var(--muted); font-size: var(--text-sm); margin-top: 10px; }
 .prose .doc-figure figcaption a { color: var(--accent); }
+
+/* a comparison body presented as two balanced columns: the approved copy's
+   paragraphs kept word for word — the split is presentation (CSS), not a
+   content shape, so the frozen copy check still reads every word */
+.doc-split {
+  columns: 2;
+  column-gap: var(--space-6);
+  margin: 0 0 var(--space-4);
+}
+.doc-split p { margin: 0; break-inside: avoid; }
+.doc-split p + p { margin-top: var(--space-3); }
+@media (max-width: 900px) {
+  .doc-split { columns: 1; }
+}
 
 .doc-meta { color: var(--muted); font-size: var(--text-sm); margin-bottom: var(--space-6); max-width: var(--measure); }
 
