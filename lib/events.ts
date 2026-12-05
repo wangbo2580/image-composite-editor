@@ -24,8 +24,38 @@ declare global {
   }
 }
 
+// Attempt semantics (owner-accounts.md "Events"): one attempt per page-load
+// job. task_start opens it (a later start inside it carries retry=true),
+// task_complete/task_error close it. Every task event carries the attempt's
+// in-memory id — no cookie, no storage, nothing across visits.
+let attemptId = "";
+let attemptOpen = false;
+
+function newAttemptId(): string {
+  return [...crypto.getRandomValues(new Uint8Array(8))]
+    .map((byte) => byte.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function withAttempt(name: string, props: EventProps): EventProps {
+  if (!name.startsWith("task_")) return props;
+  if (name === "task_start") {
+    if (attemptOpen) {
+      props = { ...props, retry: true };
+    } else {
+      attemptId = newAttemptId();
+      attemptOpen = true;
+    }
+  } else {
+    attemptOpen = false;
+    if (!attemptId) attemptId = newAttemptId();
+  }
+  return { ...props, attempt_id: attemptId };
+}
+
 export function reportEvent(name: string, props: EventProps = {}): void {
   if (typeof window === "undefined") return;
+  props = withAttempt(name, props);
   const path = window.location.pathname;
 
   // 1. The in-page record (preview and production).
@@ -46,14 +76,19 @@ export function reportEvent(name: string, props: EventProps = {}): void {
   try {
     const body = JSON.stringify({ name, path, props });
     if (typeof navigator.sendBeacon === "function") {
-      navigator.sendBeacon("/api/_site/events", body);
+      navigator.sendBeacon("/api/_site/events", new Blob([body], { type: "application/json" }));
     } else {
-      void fetch("/api/_site/events", {
-        method: "POST",
-        body,
-        keepalive: true,
-        headers: { "Content-Type": "text/plain;charset=UTF-8" },
-      });
+      void (async () => {
+        const r = await fetch("/api/_site/events", {
+          method: "POST",
+          body,
+          keepalive: true,
+          headers: { "Content-Type": "application/json" },
+        });
+        // A keepalive fetch whose response is never read stays open and keeps
+        // the page from going network-idle; cancel it (owner-accounts.md).
+        r.body?.cancel();
+      })();
     }
   } catch {
     // A lost measurement never blocks the visitor's task.

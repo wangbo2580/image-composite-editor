@@ -237,6 +237,15 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
       });
       setPhase("done");
     } catch (err) {
+      // The core action failed: one task_error with a short reason code of
+      // the site's own — never the error's text or what the visitor gave.
+      const message = err instanceof Error ? err.message : "";
+      const reason = /large|size/i.test(message)
+        ? "too_large"
+        : /format|decode/i.test(message)
+          ? "unsupported_format"
+          : "stitch_failed";
+      reportEvent("task_error", { photo_count: photoCount, reason });
       setError(err instanceof StitchError ? err.message : t.errors.errorGeneric);
       setPhase("ready");
     }
