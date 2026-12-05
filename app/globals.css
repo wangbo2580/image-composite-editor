@@ -786,6 +786,13 @@ a:hover { color: var(--accent-strong); }
   .split { grid-template-columns: 1fr; gap: var(--space-6); }
   .split-compare { grid-template-columns: minmax(0, 1fr); }
 }
+/* steps beside a photo: one step per row inside the narrower column */
+@media (min-width: 901px) {
+  .split .steps { grid-template-columns: 1fr; }
+}
+/* tall portrait panels capped inside their column, left on the shared column
+   line so every split section's column 2 starts at the same x */
+.side-narrow { max-width: 360px; }
 
 /* numbered steps, plainly numbered at the size of their text */
 .steps {
@@ -1059,8 +1066,10 @@ table.compare tbody tr:nth-child(even) { background: rgba(237, 239, 242, 0.03); 
 }
 .page-hero .lede { color: var(--muted); font-size: var(--text-lead); line-height: 1.55; max-width: var(--measure); margin-top: var(--space-4); text-wrap: balance; }
 
-/* prose documents (privacy, terms) */
-.prose { max-width: var(--measure); margin-inline: auto; }
+/* prose documents (privacy, terms, guides): narrowed to the 45–75
+   characters-per-line reading range — at --measure (640px) a paragraph runs
+   about 79 characters a line, too long for comfortable reading */
+.prose { max-width: 36rem; margin-inline: auto; }
 .prose h2 {
   margin-top: var(--space-8);
   margin-bottom: var(--space-4);
@@ -1085,8 +1094,10 @@ table.compare tbody tr:nth-child(even) { background: rgba(237, 239, 242, 0.03); 
 
 .doc-meta { color: var(--muted); font-size: var(--text-sm); margin-bottom: var(--space-6); max-width: var(--measure); }
 
-/* band figure under the tool: joins the 96px section rhythm (48 padding + 48) */
-.band { margin-top: var(--space-9); margin-bottom: var(--space-7); }
+/* band figure under the tool: joins the 96px section rhythm (48 padding + 48);
+   the shorthand zeroes the browser figure's default 40px side margins, so the
+   picture and its caption sit on the container edge like every other block */
+.band { margin: var(--space-9) 0 var(--space-7); }
 .band img {
   width: 100%;
   max-height: 380px;

@@ -1,7 +1,9 @@
 // The home page: the stitcher first (one bounded card, one path), the site's
-// own panorama as the evidence band, then the approved sections in order —
-// numbered steps, tone-step cards beside the sample-strip pair, the drawn
-// vertical diagram, the comparison table, the marked panorama, the FAQ.
+// own panorama as the full-width evidence band, then the approved sections in
+// order — numbered steps beside the overlapping-prints photo, tone-step cards
+// beside the sample-strip pair, the drawn vertical diagram beside a long
+// scroll capture, the comparison table, why-free prose beside the phone
+// gallery, the FAQ.
 import type { PageContent } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -50,16 +52,20 @@ export default function HomePage({
 }) {
   void route;
   const t = uiStringsFor(config.language);
-  // The sample photograph's licence credit, linked to its source page.
-  const photoCredit = (
+  // A photograph's licence credit, linked to its source page.
+  const credit = (label: string, href: string) => (
     <>
       {" "}
-      <a href={t.home.bandCreditHref} target="_blank" rel="noopener noreferrer">
-        {t.home.bandCredit}
+      <a href={href} target="_blank" rel="noopener noreferrer">
+        {label}
       </a>
       .
     </>
   );
+  const photoCredit = credit(t.home.bandCredit, t.home.bandCreditHref);
+  const printsCredit = credit(t.home.printsCredit, t.home.printsCreditHref);
+  const captureCredit = credit(t.home.captureCredit, t.home.captureCreditHref);
+  const galleryCredit = credit(t.home.galleryCredit, t.home.galleryCreditHref);
   const sections = (content.sections ?? []) as unknown as Section[];
   const h1 = content.h1 ?? content.title;
   const split = h1.lastIndexOf(" ");
@@ -93,25 +99,80 @@ export default function HomePage({
           />
         </div>
 
+        <div className="container">
+          <figure className="band">
+            <div className="seamed">
+              <picture>
+                <source
+                  type="image/avif"
+                  srcSet="/images/derived/hero-panorama.w480.avif 480w, /images/derived/hero-panorama.w960.avif 960w, /images/derived/hero-panorama.w1440.avif 1440w"
+                  sizes="(min-width: 901px) 1136px, 92vw"
+                />
+                <source
+                  type="image/webp"
+                  srcSet="/images/derived/hero-panorama.w480.webp 480w, /images/derived/hero-panorama.w960.webp 960w, /images/derived/hero-panorama.w1440.webp 1440w"
+                  sizes="(min-width: 901px) 1136px, 92vw"
+                />
+                <img
+                  src="/images/hero-panorama.png"
+                  alt={t.home.bandAlt}
+                  loading="lazy"
+                  width={1880}
+                  height={1253}
+                />
+              </picture>
+            </div>
+            <figcaption>{t.home.seamedCaption}{photoCredit}</figcaption>
+          </figure>
+        </div>
+
         {sections.map((section, i) => {
           const key = section.id ?? i;
           if (section.steps?.length) {
+            // The steps and the overlapping-prints photo share one split row:
+            // the prints' shared edges are the overlap the stitcher reads.
             return (
               <section className="container section" key={key} id={section.id}>
-                <h2>{section.title}</h2>
-                {section.body ? (
-                  <div className="section-body">
-                    <Paragraphs text={section.body} />
+                <div className="split">
+                  <div>
+                    <h2>{section.title}</h2>
+                    {section.body ? (
+                      <div className="section-body">
+                        <Paragraphs text={section.body} />
+                      </div>
+                    ) : null}
+                    <ol className="steps">
+                      {section.steps.map((step, j) => (
+                        <li key={j}>
+                          <strong>{step.title}</strong>
+                          <p>{renderInline(step.body, `step${j}`)}</p>
+                        </li>
+                      ))}
+                    </ol>
                   </div>
-                ) : null}
-                <ol className="steps">
-                  {section.steps.map((step, j) => (
-                    <li key={j}>
-                      <strong>{step.title}</strong>
-                      <p>{renderInline(step.body, `step${j}`)}</p>
-                    </li>
-                  ))}
-                </ol>
+                  <figure className="side-media">
+                    <picture>
+                      <source
+                        type="image/avif"
+                        srcSet="/images/derived/overlap-prints.w480.avif 480w, /images/derived/overlap-prints.w960.avif 960w"
+                        sizes="(min-width: 901px) 453px, 92vw"
+                      />
+                      <source
+                        type="image/webp"
+                        srcSet="/images/derived/overlap-prints.w480.webp 480w, /images/derived/overlap-prints.w960.webp 960w"
+                        sizes="(min-width: 901px) 453px, 92vw"
+                      />
+                      <img
+                        src="/images/overlap-prints.png"
+                        alt={t.home.printsAlt}
+                        loading="lazy"
+                        width={1880}
+                        height={1253}
+                      />
+                    </picture>
+                    <figcaption>{t.home.printsCaption}{printsCredit}</figcaption>
+                  </figure>
+                </div>
               </section>
             );
           }
@@ -201,67 +262,83 @@ export default function HomePage({
           }
           // Body-only sections: long screenshots and free-and-private, each
           // beside its own evidence.
-          const media =
-            section.id === "screenshots" ? (
-              <figure className="side-media media-inline">
-                <StitchDiagram />
-                <figcaption>{t.home.diagramCaption}</figcaption>
-              </figure>
-            ) : section.id === "free-and-private" ? (
-              <figure className="side-media">
-                <div className="seamed media-frame">
-                  <picture>
-                    <source
-                      type="image/avif"
-                      srcSet="/images/derived/hero-panorama.w480.avif 480w, /images/derived/hero-panorama.w960.avif 960w, /images/derived/hero-panorama.w1440.avif 1440w"
-                      sizes="(min-width: 901px) 453px, 92vw"
-                    />
-                    <source
-                      type="image/webp"
-                      srcSet="/images/derived/hero-panorama.w480.webp 480w, /images/derived/hero-panorama.w960.webp 960w, /images/derived/hero-panorama.w1440.webp 1440w"
-                      sizes="(min-width: 901px) 453px, 92vw"
-                    />
-                    <img
-                      src="/images/hero-panorama.png"
-                      alt={t.home.bandAlt}
-                      loading="lazy"
-                      width={1880}
-                      height={1253}
-                    />
-                  </picture>
-                </div>
-                <figcaption>{t.home.seamedCaption}{photoCredit}</figcaption>
-              </figure>
-            ) : null;
-          if (media) {
-            // Long screenshots read as one column with its diagram below;
-            // free-and-private keeps text and the marked panorama side by side.
-            const inline = section.id === "screenshots";
+          if (section.id === "screenshots") {
             return (
               <section className="container section" key={key} id={section.id}>
-                {inline ? (
-                  <>
+                <div className="split">
+                  <div>
                     <h2>{section.title}</h2>
                     {section.body ? (
                       <div className="section-body">
                         <Paragraphs text={section.body} />
                       </div>
                     ) : null}
-                    {media}
-                  </>
-                ) : (
-                  <div className="split">
-                    <div>
-                      <h2>{section.title}</h2>
-                      {section.body ? (
-                        <div className="section-body">
-                          <Paragraphs text={section.body} />
-                        </div>
-                      ) : null}
-                    </div>
-                    {media}
+                    <figure className="side-media media-inline">
+                      <StitchDiagram />
+                      <figcaption>{t.home.diagramCaption}</figcaption>
+                    </figure>
                   </div>
-                )}
+                  <figure className="side-media side-narrow">
+                    <picture>
+                      <source
+                        type="image/avif"
+                        srcSet="/images/derived/screens-long-capture.w480.avif 480w"
+                        sizes="(min-width: 901px) 360px, 92vw"
+                      />
+                      <source
+                        type="image/webp"
+                        srcSet="/images/derived/screens-long-capture.w480.webp 480w"
+                        sizes="(min-width: 901px) 360px, 92vw"
+                      />
+                      <img
+                        src="/images/screens-long-capture.png"
+                        alt={t.home.captureAlt}
+                        loading="lazy"
+                        width={867}
+                        height={1300}
+                      />
+                    </picture>
+                    <figcaption>{t.home.captureCaption}{captureCredit}</figcaption>
+                  </figure>
+                </div>
+              </section>
+            );
+          }
+          if (section.id === "free-and-private") {
+            return (
+              <section className="container section" key={key} id={section.id}>
+                <div className="split">
+                  <div>
+                    <h2>{section.title}</h2>
+                    {section.body ? (
+                      <div className="section-body">
+                        <Paragraphs text={section.body} />
+                      </div>
+                    ) : null}
+                  </div>
+                  <figure className="side-media side-narrow">
+                    <picture>
+                      <source
+                        type="image/avif"
+                        srcSet="/images/derived/phone-gallery.w480.avif 480w"
+                        sizes="(min-width: 901px) 360px, 92vw"
+                      />
+                      <source
+                        type="image/webp"
+                        srcSet="/images/derived/phone-gallery.w480.webp 480w"
+                        sizes="(min-width: 901px) 360px, 92vw"
+                      />
+                      <img
+                        src="/images/phone-gallery.png"
+                        alt={t.home.galleryAlt}
+                        loading="lazy"
+                        width={867}
+                        height={1300}
+                      />
+                    </picture>
+                    <figcaption>{t.home.galleryCaption}{galleryCredit}</figcaption>
+                  </figure>
+                </div>
               </section>
             );
           }
