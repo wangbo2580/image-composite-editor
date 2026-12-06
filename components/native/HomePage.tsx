@@ -260,8 +260,9 @@ export default function HomePage({
               </section>
             );
           }
-          // Body-only sections: long screenshots and free-and-private, each
-          // beside its own evidence.
+          // Body-only sections: long screenshots beside its own evidence;
+          // free-and-private stacks its gallery under the text so no short
+          // column sits beside a tall one.
           if (section.id === "screenshots") {
             return (
               <section className="container section" key={key} id={section.id}>
@@ -307,38 +308,34 @@ export default function HomePage({
           if (section.id === "free-and-private") {
             return (
               <section className="container section" key={key} id={section.id}>
-                <div className="split">
-                  <div>
-                    <h2>{section.title}</h2>
-                    {section.body ? (
-                      <div className="section-body">
-                        <Paragraphs text={section.body} />
-                      </div>
-                    ) : null}
+                <h2>{section.title}</h2>
+                {section.body ? (
+                  <div className="section-body">
+                    <Paragraphs text={section.body} />
                   </div>
-                  <figure className="side-media side-narrow">
-                    <picture>
-                      <source
-                        type="image/avif"
-                        srcSet="/images/derived/phone-gallery.w480.avif 480w"
-                        sizes="(min-width: 901px) 360px, 92vw"
-                      />
-                      <source
-                        type="image/webp"
-                        srcSet="/images/derived/phone-gallery.w480.webp 480w"
-                        sizes="(min-width: 901px) 360px, 92vw"
-                      />
-                      <img
-                        src="/images/phone-gallery.png"
-                        alt={t.home.galleryAlt}
-                        loading="lazy"
-                        width={867}
-                        height={1300}
-                      />
-                    </picture>
-                    <figcaption>{t.home.galleryCaption}{galleryCredit}</figcaption>
-                  </figure>
-                </div>
+                ) : null}
+                <figure className="side-media side-fall">
+                  <picture>
+                    <source
+                      type="image/avif"
+                      srcSet="/images/derived/phone-gallery.w480.avif 480w"
+                      sizes="(min-width: 901px) 360px, 92vw"
+                    />
+                    <source
+                      type="image/webp"
+                      srcSet="/images/derived/phone-gallery.w480.webp 480w"
+                      sizes="(min-width: 901px) 360px, 92vw"
+                    />
+                    <img
+                      src="/images/phone-gallery.png"
+                      alt={t.home.galleryAlt}
+                      loading="lazy"
+                      width={867}
+                      height={1300}
+                    />
+                  </picture>
+                  <figcaption>{t.home.galleryCaption}{galleryCredit}</figcaption>
+                </figure>
               </section>
             );
           }

@@ -141,7 +141,6 @@ a:hover { color: var(--accent-strong); }
 .skip-link:focus { transform: translateY(0); }
 
 .site-header {
-  border-bottom: 1px solid var(--line);
   background: var(--bg);
 }
 .site-header .bar {
@@ -215,7 +214,6 @@ a:hover { color: var(--accent-strong); }
 }
 
 .site-footer {
-  border-top: 1px solid var(--line);
   margin-top: var(--space-9);
   background: var(--bg);
 }
@@ -244,7 +242,6 @@ a:hover { color: var(--accent-strong); }
 .site-footer .group a { color: var(--ink); text-decoration: none; font-size: var(--text-sm); display: inline-block; padding-block: 4px; }
 .site-footer .group a:hover { color: var(--accent-strong); text-decoration: underline; }
 .site-footer .smallprint {
-  border-top: 1px solid var(--line);
   padding-block: var(--space-5);
   color: var(--muted-deep);
   font-size: var(--text-sm);
@@ -794,6 +791,13 @@ a:hover { color: var(--accent-strong); }
 /* tall portrait panels capped inside their column, left on the shared column
    line so every split section's column 2 starts at the same x */
 .side-narrow { max-width: 360px; }
+
+/* stacked evidence: a tall portrait panel set under its section's text, on
+   the section's own left edge — no short column left beside a tall one */
+.side-fall {
+  max-width: 360px;
+  margin-top: var(--space-5);
+}
 
 /* numbered steps, plainly numbered at the size of their text */
 .steps {
