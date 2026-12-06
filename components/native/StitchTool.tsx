@@ -91,12 +91,15 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
   const addFiles = useCallback(
     async (fileList: FileList | File[], keepPhase = false) => {
       const all = Array.from(fileList);
-      const images = all.filter((f) => f.type.startsWith("image/"));
+      // An image candidate: the browser named it an image, or named it
+      // nothing at all — some drag-and-drop hand-offs and files built in
+      // page carry no MIME type. The decoder decides, not the label (P17).
+      const images = all.filter((f) => !f.type || f.type.startsWith("image/"));
       const capped = images.slice(0, MAX_PHOTOS);
       const nextNotes: string[] = [];
       if (images.length > MAX_PHOTOS) nextNotes.push(fill(t.tool.tooMany, { n: images.length }));
       if (all.length > images.length) {
-        const rejected = all.find((f) => !f.type.startsWith("image/"));
+        const rejected = all.find((f) => f.type && !f.type.startsWith("image/"));
         if (rejected) nextNotes.push(fill(t.tool.fileRejected, { name: rejected.name }));
       }
       const loaded: LoadedPhoto[] = [];
@@ -164,7 +167,7 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
       // reading it instead of refusing.
       const files = inputRef.current?.files;
       const imageCount = files
-        ? Array.from(files).filter((f) => f.type.startsWith("image/")).length
+        ? Array.from(files).filter((f) => !f.type || f.type.startsWith("image/")).length
         : 0;
       const pending = pendingLoadRef.current;
       if (pending || imageCount >= 2) {
