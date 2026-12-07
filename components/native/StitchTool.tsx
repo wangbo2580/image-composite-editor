@@ -36,6 +36,20 @@ function fill(template: string, values: Record<string, string | number>): string
   return template.replace(/\{(\w+)\}/g, (_, k) => String(values[k] ?? ""));
 }
 
+// An in-flight input load (chosen files, a drop, the samples) is registered
+// here so a press that lands while it runs can wait for it (P17) instead of
+// reading a half-updated state. The ref is cleared the moment the load
+// settles, so a settled load can never masquerade as pending input on a
+// later press and end that press in the ask-for-photos state.
+function trackLoad(ref: { current: Promise<void> | null }, load: Promise<void>) {
+  ref.current = load;
+  void load
+    .finally(() => {
+      if (ref.current === load) ref.current = null;
+    })
+    .catch(() => {});
+}
+
 export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls: string[] }) {
   const [phase, setPhase] = useState<Phase>("ready");
   const [thumbs, setThumbs] = useState<Thumb[]>([]);
@@ -70,6 +84,10 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
   // full-size export is still encoding.
   const previewBytesRef = useRef(0);
   const pendingLoadRef = useRef<Promise<void> | null>(null);
+  // True while a stitch is under way: a second press inside the same tick
+  // (before the working state has painted) must not start a second
+  // concurrent pipeline run over the same photos.
+  const stitchRunRef = useRef(false);
   const dragIndexRef = useRef<number | null>(null);
 
   const ready = thumbs.length >= 2;
@@ -169,7 +187,7 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
     [thumbs.length],
   );
 
-  const start = useCallback(async () => {
+  const runStitch = useCallback(async () => {
     setError(null);
     let photos = photosRef.current;
     if (photos.length < 2) {
@@ -266,6 +284,21 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
     }
   }, [t, addFiles]);
 
+  // One pipeline run at a time. A racing press inside the same tick (before
+  // the working state has painted) must not start a second concurrent run
+  // over the same photos: the run already under way answers it, and a
+  // transient failure of one of two concurrent runs can never paint the
+  // error state over a healthy job.
+  const start = useCallback(async () => {
+    if (stitchRunRef.current) return;
+    stitchRunRef.current = true;
+    try {
+      await runStitch();
+    } finally {
+      stitchRunRef.current = false;
+    }
+  }, [runStitch]);
+
   // The download click always hands over the full-size encoded file the
   // current settings name (PRD f5, P1: what the preview shows is what the
   // export is). The encode starts the moment the result exists, and if the
@@ -353,21 +386,28 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
 
   const loadSamples = useCallback(async () => {
     setNotes([t.tool.sampleLoading]);
-    try {
-      const files: File[] = [];
-      for (const url of sampleUrls) {
-        const res = await fetch(url);
-        if (!res.ok) throw new Error(String(res.status));
-        const blob = await res.blob();
-        files.push(new File([blob], url.split("/").pop() ?? "sample.jpg", { type: blob.type || "image/jpeg" }));
+    // The whole load — fetch and decode alike — is one pending load, tracked
+    // from the outset: a press on the primary that lands while the samples
+    // are still in flight waits for it (P17) instead of finding no photos
+    // and refusing. trackLoad clears the ref when it settles, so a settled
+    // load is never mistaken for pending input on a later press.
+    const load = (async () => {
+      try {
+        const files: File[] = [];
+        for (const url of sampleUrls) {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(String(res.status));
+          const blob = await res.blob();
+          files.push(new File([blob], url.split("/").pop() ?? "sample.jpg", { type: blob.type || "image/jpeg" }));
+        }
+        await addFiles(files);
+        setNotes([]);
+      } catch {
+        setNotes([t.tool.sampleError]);
       }
-      const reading = addFiles(files);
-      pendingLoadRef.current = reading;
-      await reading;
-      setNotes([]);
-    } catch {
-      setNotes([t.tool.sampleError]);
-    }
+    })();
+    trackLoad(pendingLoadRef, load);
+    return load;
   }, [addFiles, sampleUrls, t]);
 
   const reset = () => {
@@ -438,9 +478,7 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
         aria-label={t.tool.chooseFiles}
         onChange={(e) => {
           if (e.target.files?.length) {
-            const reading = addFiles(e.target.files);
-            pendingLoadRef.current = reading;
-            void reading;
+            trackLoad(pendingLoadRef, addFiles(e.target.files));
           }
         }}
       />
@@ -459,9 +497,7 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
               e.preventDefault();
               zoneRef.current?.classList.remove("dragging");
               if (e.dataTransfer.files.length) {
-                const reading = addFiles(e.dataTransfer.files);
-                pendingLoadRef.current = reading;
-                void reading;
+                trackLoad(pendingLoadRef, addFiles(e.dataTransfer.files));
               }
             }}
             onDragOver={(e) => {
