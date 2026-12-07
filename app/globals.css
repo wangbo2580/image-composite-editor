@@ -307,9 +307,11 @@ a:hover { color: var(--accent-strong); }
   padding: 0;
 }
 
+/* Not a card: the dashed frame is an outline region inside the tool panel,
+   so it takes a corner too small to read as a rounded card (design-tell). */
 .zone {
   border: 1.5px dashed var(--line-strong);
-  border-radius: var(--radius);
+  border-radius: 3px;
   background-color: var(--surface-2);
   padding: var(--space-5);
   display: flex;
@@ -467,10 +469,12 @@ a:hover { color: var(--accent-strong); }
 
 .bay { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
 .bay .col-head strong { font-size: var(--text-sm); color: var(--muted); font-weight: 600; }
+/* The bay is an open stage on the panel, not a card inside it: same surface
+   as the tool panel, so the placeholder (and the result later) are regions. */
 .canvasbox {
   position: relative;
   border-radius: var(--radius-control);
-  background: var(--surface-2);
+  background: transparent;
   overflow: hidden;
   min-height: 330px;
   display: grid;
