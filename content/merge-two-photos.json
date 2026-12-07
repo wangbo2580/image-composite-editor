@@ -12,6 +12,10 @@
     {
       "label": "Stitching more than two photos?",
       "href": "/stitch-photos-together/"
+    },
+    {
+      "label": "Photo merger: how to combine any photos",
+      "href": "/photo-merger/"
     }
   ],
   "updated": "2026-12-03",

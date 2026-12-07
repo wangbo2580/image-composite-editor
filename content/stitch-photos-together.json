@@ -13,6 +13,10 @@
       "label": "Microsoft ICE alternative",
       "href": "/microsoft-image-composite-editor-alternative/",
       "primary": false
+    },
+    {
+      "label": "Photo merger: how to combine any photos",
+      "href": "/photo-merger/"
     }
   ],
   "updated": "2026-12-03",

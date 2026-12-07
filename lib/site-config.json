@@ -160,6 +160,17 @@
       "navLabel": "Merge two photos",
       "lastModified": "2026-12-03",
       "canonical": "/merge-two-photos/"
+    },
+    {
+      "path": "/photo-merger/",
+      "contentKey": "photo-merger",
+      "role": "guide",
+      "title": "Photo Merger – Merge Photos Online Free, No Upload",
+      "description": "Merge photos online free with no upload and no watermark. Learn side-by-side merging vs panorama stitching, and combine photos in your browser in 3 steps.",
+      "index": true,
+      "navLabel": "Photo Merger",
+      "lastModified": "2026-12-07",
+      "canonical": "/photo-merger/"
     }
   ],
   "nav": [
@@ -170,6 +181,10 @@
     {
       "label": "Merge two photos",
       "href": "/merge-two-photos/"
+    },
+    {
+      "label": "Photo Merger",
+      "href": "/photo-merger/"
     },
     {
       "label": "ICE alternative",
@@ -1053,6 +1068,10 @@
         {
           "label": "ICE alternative",
           "href": "/microsoft-image-composite-editor-alternative/"
+        },
+        {
+          "label": "Photo Merger",
+          "href": "/photo-merger/"
         }
       ]
     },
