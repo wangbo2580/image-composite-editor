@@ -74,9 +74,15 @@ export default function ProseDoc({
       <main id="main">
         <section className="container page-hero">
           <h1>{h1}</h1>
-          {content.heroText ? (
-            <p className="lede">{renderInline(content.heroText, "hero", knownPaths)}</p>
-          ) : null}
+          {content.heroText
+            ? content.heroText
+                .split(/\n\n+/)
+                .map((part, hi) => (
+                  <p key={`hero-${hi}`} className="lede">
+                    {renderInline(part, `hero${hi}`, knownPaths)}
+                  </p>
+                ))
+            : null}
           {updatedDate ? (
             <p className="doc-meta">
               {t.lastUpdated}{" "}
@@ -103,9 +109,11 @@ export default function ProseDoc({
                 <ul>
                   {section.items.map((item, j) => (
                     <li key={j}>
-                      {item.title ? <strong>{item.title} — </strong> : null}
-                      {item.body ? renderInline(item.body, `li${j}`, knownPaths) : null}
-                    </li>
+                    {item.title ? <strong>{item.title}</strong> : null}
+                    {item.body ? (
+                      <Paragraphs text={item.body} knownPaths={knownPaths} />
+                    ) : null}
+                  </li>
                   ))}
                 </ul>
               ) : null}

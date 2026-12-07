@@ -19,7 +19,13 @@ import { bucketOf, reportEvent } from "../../lib/events";
 type Phase = "ready" | "working" | "done";
 type StageKey = "read" | "align" | "blend";
 type Thumb = { id: string; name: string; width: number; height: number; url: string };
-type ExportFile = { url: string; bytes: number; format: "image/jpeg" | "image/png"; width: number };
+type ExportFile = {
+  url: string;
+  bytes: number;
+  format: "image/jpeg" | "image/png";
+  width: number;
+  key: string;
+};
 
 const STAGES: StageKey[] = ["read", "align", "blend"];
 const PREVIEW_WIDTH = 1400;
@@ -48,6 +54,7 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
   const [quality, setQuality] = useState(88);
   const [targetWidth, setTargetWidth] = useState(0);
   const [exportState, setExportState] = useState<ExportFile | null>(null);
+  const [exporting, setExporting] = useState(false);
 
   const photosRef = useRef<LoadedPhoto[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -55,6 +62,10 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
   const previewUrlRef = useRef<string | null>(null);
   const exportUrlRef = useRef<string | null>(null);
   const exportRunRef = useRef(0);
+  // The encoded export, mirrored in a ref so a click handler reads its
+  // freshness synchronously, without waiting for a re-render.
+  const exportFileRef = useRef<ExportFile | null>(null);
+  const downloadRef = useRef<HTMLAnchorElement>(null);
   // Byte size of the preview blob the download anchor serves while the
   // full-size export is still encoding.
   const previewBytesRef = useRef(0);
@@ -121,6 +132,7 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
       }
       revokePreview();
       revokeExport();
+      exportFileRef.current = null;
       setExportState(null);
       photosRef.current = loaded;
       setThumbs(nextThumbs);
@@ -254,43 +266,45 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
     }
   }, [t, addFiles]);
 
-  // The export file is prepared ahead of the click, so the download control
-  // is a real <a download> holding a blob URL of the stitched canvas — a
-  // click always saves a file (PRD f5: full-size JPEG/PNG, no watermark).
-  // While a new encoding is being prepared the anchor keeps the previous
-  // blob (or the preview blob), so it is never a dead control.
-  const prepareExport = useCallback(
-    async (res: StitchResult, fmt: "image/jpeg" | "image/png", q: number, w: number) => {
+  // The download click always hands over the full-size encoded file the
+  // current settings name (PRD f5, P1: what the preview shows is what the
+  // export is). The encode starts the moment the result exists, and if the
+  // visitor presses Download before it has landed, the press itself finishes
+  // the encode and then serves it — a click never silently saves the
+  // downscaled preview render.
+  const exportKey = result ? `${format}|${quality}|${targetWidth || result.width}` : "";
+  const ensureExport = useCallback(
+    async (
+      res: StitchResult,
+      fmt: "image/jpeg" | "image/png",
+      q: number,
+      w: number,
+      key: string,
+    ): Promise<ExportFile | null> => {
       const run = ++exportRunRef.current;
       const out = await exportPanorama(res, fmt, q / 100, w || res.width);
-      if (run !== exportRunRef.current) return; // a newer encode superseded this one
+      if (run !== exportRunRef.current) return null; // a newer encode superseded this one
       revokeExport();
       const url = URL.createObjectURL(out.blob);
       exportUrlRef.current = url;
-      setExportState({ url, bytes: out.blob.size, format: fmt, width: w || res.width });
+      const next: ExportFile = { url, bytes: out.blob.size, format: fmt, width: w || res.width, key };
+      exportFileRef.current = next;
+      setExportState(next);
+      return next;
     },
     [],
   );
 
   useEffect(() => {
     if (phase !== "done" || !result) return;
-    const timer = window.setTimeout(() => {
-      void prepareExport(result, format, quality, targetWidth).catch(() => {
-        // The anchor keeps serving the preview blob until an export succeeds.
-      });
-    }, 250);
-    return () => window.clearTimeout(timer);
-  }, [phase, result, format, quality, targetWidth, prepareExport]);
+    void ensureExport(result, format, quality, targetWidth, exportKey).catch(() => {
+      // A failed background encode is retried by the Download press itself.
+    });
+  }, [phase, result, format, quality, targetWidth, exportKey, ensureExport]);
 
-  const noteDownload = useCallback(() => {
-    // The anchor serves the encoded export once its blob has landed, and the
-    // preview render until then; either way a panorama file was saved at this
-    // click, so the export is reported now, for the file actually served.
-    const served = exportState ?? {
-      format: "image/jpeg" as const,
-      bytes: previewBytesRef.current,
-    };
-    // The visitor downloaded the watermark-free result.
+  const noteDownload = useCallback((served: ExportFile) => {
+    // A panorama file was saved at this click; report the export for the
+    // file actually served.
     reportEvent("export", {
       format: served.format === "image/png" ? "png" : "jpeg",
       bytes_bucket: bucketOf(
@@ -303,7 +317,39 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
         "20MB+",
       ),
     });
-  }, [exportState]);
+  }, []);
+
+  const onDownloadClick = useCallback(
+    async (e: React.MouseEvent<HTMLAnchorElement>) => {
+      if (!result) return;
+      const fresh = exportFileRef.current;
+      if (fresh && fresh.key === exportKey) {
+        noteDownload(fresh);
+        return; // the anchor's own action serves the encoded file
+      }
+      // The encode for these settings has not landed yet: finish it on this
+      // press (the control shows it is working) and serve the real file.
+      e.preventDefault();
+      setExporting(true);
+      try {
+        const served = await ensureExport(result, format, quality, targetWidth, exportKey);
+        if (served) {
+          noteDownload(served);
+          downloadRef.current?.click();
+        }
+      } catch {
+        // The encode failed here: fall back to the on-screen preview render
+        // rather than a dead press.
+        const a = document.createElement("a");
+        a.href = preview?.url ?? "#";
+        a.download = `stitchpano-panorama.${format === "image/png" ? "png" : "jpg"}`;
+        a.click();
+      } finally {
+        setExporting(false);
+      }
+    },
+    [result, exportKey, format, quality, targetWidth, ensureExport, noteDownload, preview],
+  );
 
   const loadSamples = useCallback(async () => {
     setNotes([t.tool.sampleLoading]);
@@ -327,6 +373,7 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
   const reset = () => {
     revokePreview();
     revokeExport();
+    exportFileRef.current = null;
     setExportState(null);
     photosRef.current = [];
     setThumbs([]);
@@ -644,14 +691,18 @@ export default function StitchTool({ t, sampleUrls }: { t: UiStrings; sampleUrls
                 </select>
               </div>
               <a
+                ref={downloadRef}
                 className="button button-primary"
                 data-tool-download
-                data-download-format={exportState?.format === "image/png" ? "png" : "jpeg"}
+                data-download-format={format === "image/png" ? "png" : "jpeg"}
+                aria-busy={!exportState || exporting || undefined}
                 href={exportState?.url ?? preview.url}
-                download={`stitchpano-panorama.${exportState?.format === "image/png" ? "png" : "jpg"}`}
-                onClick={noteDownload}
+                download={`stitchpano-panorama.${format === "image/png" ? "png" : "jpg"}`}
+                onClick={(e) => void onDownloadClick(e)}
               >
-                {exportState && exportState.format === format ? t.result.download : t.result.exporting}
+                {exportState && exportState.format === format && !exporting
+                  ? t.result.download
+                  : t.result.exporting}
               </a>
               <p className="no-watermark">{t.result.noWatermark}</p>
             </div>

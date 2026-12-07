@@ -2,7 +2,7 @@
   "title": "Photo Merger – Merge Photos Online Free, No Upload",
   "description": "Merge photos online free with no upload and no watermark. Learn side-by-side merging vs panorama stitching, and combine photos in your browser in 3 steps.",
   "h1": "Photo Merger: Merge Photos Online, Free and Without Uploading",
-  "heroText": "Merging photos means turning several separate images into one file — but there are two very different jobs hiding under that word. Side-by-side merging joins photos at their edges into a single combined picture, with no overlap and no attempt to blend them. Panorama stitching takes photos that overlap, aligns them on the shared content, and blends the seams into one continuous scene. Which one you need depends on whether your photos are separate subjects you want arranged together, or one scene split across frames. This guide walks you through both, then shows you how to merge photos in your browser in three steps — with nothing to install and nothing to sign up for.",
+  "heroText": "Merging photos means turning several separate images into one file — but there are two very different jobs hiding under that word.\n\nSide-by-side merging joins photos at their edges into a single combined picture, with no overlap and no attempt to blend them.\n\nPanorama stitching takes photos that overlap, aligns them on the shared content, and blends the seams into one continuous scene. Which one you need depends on whether your photos are separate subjects you want arranged together, or one scene split across frames.\n\nThis guide walks you through both, then shows you how to merge photos in your browser in three steps — with nothing to install and nothing to sign up for.",
   "ctas": [
     {
       "label": "Merge your photos now",
@@ -22,18 +22,18 @@
       "items": [
         {
           "title": "Side-by-side combining",
-          "body": "The photos are placed edge to edge on a canvas and exported as one rectangle. The edges are simply joined — there is no overlap, nothing is aligned, and each photo keeps its own exposure, angle and scale. This is the right choice when your photos are separate subjects: a before-and-after pair, a travel grid, a set of scans of different pages. You want one file, but you still want to see each photo as itself."
+          "body": "The photos are placed edge to edge on a canvas and exported as one rectangle. The edges are simply joined — there is no overlap, nothing is aligned, and each photo keeps its own exposure, angle and scale.\n\nThis is the right choice when your photos are separate subjects: a before-and-after pair, a travel grid, a set of scans of different pages. You want one file, but you still want to see each photo as itself."
         },
         {
           "title": "Overlapping panorama stitching",
-          "body": "The photos overlap — the edge of one shows part of the same scene as the edge of the next — and the stitcher aligns them on that shared content, adjusting for the small shifts in angle and position between shots, then blends the seams away. This is the right choice when your photos are fragments of one scene: a wide view shot in pieces, a long webpage captured in several screenshots, a tall document scanned in sections. You want one believable picture, not a visible grid of pictures."
+          "body": "The photos overlap — the edge of one shows part of the same scene as the edge of the next — and the stitcher aligns them on that shared content, adjusting for the small shifts in angle and position between shots, then blends the seams away.\n\nThis is the right choice when your photos are fragments of one scene: a wide view shot in pieces, a long webpage captured in several screenshots, a tall document scanned in sections. You want one believable picture, not a visible grid of pictures."
         }
       ]
     },
     {
       "id": "private-and-free",
       "title": "The merge runs in your browser — your photos never leave your device",
-      "body": "Everything on this page happens entirely in your browser. The merging, aligning and rendering all run locally on your own device: your photos are never uploaded to any server, so nothing leaves your machine at any point in the process. There is no account to create, and the image you download comes out clean, with no watermark stamped on it. That means you can merge private photos — family shots, personal documents, work screenshots — with the same confidence a desktop app gave you, without installing anything. Most online mergers cannot say this: they send your images to a third-party server to process them. If you want the detail of what is and is not collected, the /privacy/ page spells it out."
+      "body": "Everything on this page happens entirely in your browser. The merging, aligning and rendering all run locally on your own device: your photos are never uploaded to any server, so nothing leaves your machine at any point in the process.\n\nThere is no account to create, and the image you download comes out clean, with no watermark stamped on it. That means you can merge private photos — family shots, personal documents, work screenshots — with the same confidence a desktop app gave you, without installing anything.\n\nMost online mergers cannot say this: they send your images to a third-party server to process them. If you want the detail of what is and is not collected, the /privacy/ page spells it out."
     },
     {
       "id": "how-to-merge",
@@ -57,22 +57,36 @@
     {
       "id": "merge-two-photos",
       "title": "Merging exactly two photos",
-      "body": "Two photos are the smallest complete merge, and it covers a surprising number of jobs: a before-and-after, two halves of a scanned spread, a wide frame split in two that you want back as one. If that pair-sized job is what you have, the merge two photos guide walks it end to end, with the tool's own merged output shown as a worked example. The same three steps above apply — you just feed the tool a pair instead of a series."
+      "body": "Two photos are the smallest complete merge, and it covers a surprising number of jobs: a before-and-after, two halves of a scanned spread, a wide frame split in two that you want back as one.\n\nIf that pair-sized job is what you have, the merge two photos guide walks it end to end, with the tool's own merged output shown as a worked example. The same three steps above apply — you just feed the tool a pair instead of a series."
     },
     {
       "id": "stitch-overlapping-photos",
       "title": "Merging overlapping photos the right way",
-      "body": "When your photos overlap, plain side-by-side combining will produce a visible seam — or worse, doubled and jumbled content where the overlap should be, because nothing was aligned. These photos need real alignment on their shared content. If that is the job in front of you, the stitch photos together guide explains how alignment works and how to shoot photos that stitch cleanly the next time. The short version: give each neighbouring pair a generous shared area, and let the stitcher match the features across it."
+      "body": "When your photos overlap, plain side-by-side combining will produce a visible seam — or worse, doubled and jumbled content where the overlap should be, because nothing was aligned. These photos need real [image stitching](https://en.wikipedia.org/wiki/Image_stitching) — alignment computed on their shared content.\n\nIf that is the job in front of you, the stitch photos together guide explains how alignment works and how to shoot photos that stitch cleanly the next time. The short version: give each neighbouring pair a generous shared area, and let the stitcher match the features across it.",
+      "image": {
+        "src": "/images/overlap-prints.png",
+        "alt": "Photographic prints overlapping each other on a dark table",
+        "caption": "The everyday job: overlapping prints that still need to become one panorama.",
+        "credit": "Samer Daboul via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/close-up-shot-of-printed-photos-1226721/"
+      }
     },
     {
       "id": "panorama-from-photos",
       "title": "Making a panorama from multiple photos",
-      "body": "A panorama is the multi-photo version of the stitching job: several frames of one wide view, each sharing content with its neighbour, joined into a single continuous image. Order matters — feed the frames in the sequence the scene actually runs — and the overlap between each pair is what gives the alignment something to lock onto. The panorama maker on our home page does this whole job in the browser: drag in your series, let it align and blend, preview, and download the finished panorama."
+      "body": "A panorama — the classic subject of [panoramic photography](https://en.wikipedia.org/wiki/Panoramic_photography) — is the multi-photo version of the stitching job: several frames of one wide view, each sharing content with its neighbour, joined into a single continuous image.\n\nOrder matters — feed the frames in the sequence the scene actually runs — and the overlap between each pair is what gives the alignment something to lock onto.\n\nThe panorama maker on our home page does this whole job in the browser: drag in your series, let it align and blend, preview, and download the finished panorama."
     },
     {
       "id": "when-merger-is-not-enough",
       "title": "When a photo merger is not enough",
-      "body": "There is a point where any merger — side-by-side or simple — runs out. If your shots overlap heavily and the camera moved between them, or the scene has strong lines that must stay straight across the joins, you need genuine feature alignment and blending, not edges joined together. If you have arrived here from a desktop stitching program and are looking for what does that job without the install, the Microsoft ICE alternative page is written for exactly that reader: it covers how this tool compares on real alignment, watermark-free output and privacy."
+      "body": "There is a point where any merger — side-by-side or simple — runs out. If your shots overlap heavily and the camera moved between them, or the scene has strong lines that must stay straight across the joins, you need genuine feature alignment and blending, not edges joined together.\n\nIf you have arrived here from a desktop stitching program and are looking for what does that job without the install, the Microsoft ICE alternative page is written for exactly that reader: it covers how this tool compares on real alignment, watermark-free output and privacy.",
+      "image": {
+        "src": "/images/hero-panorama.png",
+        "alt": "A wide coastal panorama stitched from three overlapping photos, shown as one continuous image",
+        "caption": "Stitched in the browser from three overlapping sample photos.",
+        "credit": "Photograph: Mikhail Nilov via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-a-coastal-city-and-mountains-8323002/"
+      }
     }
   ],
   "faq": [

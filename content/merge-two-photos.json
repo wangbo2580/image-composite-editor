@@ -2,7 +2,7 @@
   "title": "How to Merge Two Photos Online (Free, No Upload) – StitchPano",
   "description": "Merge two photos into one aligned image right in your browser — free, no sign-up, photos never leave your device, and the result has no watermark.",
   "h1": "How to Merge Two Photos into One (True Alignment, No Upload)",
-  "heroText": "Yes — two overlapping photos can be merged into one seamlessly aligned image, and it can happen entirely in your browser. No sign-up, no upload of your photos to any server, and no watermark on what you download. This guide walks through the whole job in three steps, shows you what real alignment looks like against a plain side-by-side merge, and hands you straight to the tool when you're ready to try it.",
+  "heroText": "Yes — two overlapping photos can be merged into one seamlessly aligned image, and it can happen entirely in your browser.\n\nNo sign-up, no upload of your photos to any server, and no watermark on what you download. This guide walks through the whole job in three steps, shows you what real alignment looks like against a plain side-by-side merge, and hands you straight to the tool when you're ready to try it.",
   "ctas": [
     {
       "label": "Merge your two photos now",
@@ -55,12 +55,19 @@
     {
       "id": "what-merging-means",
       "title": "What \"merging\" means here",
-      "body": "It's worth being precise, because search results use the word for two very different jobs. What this guide means by merging two photos is the aligned kind: the overlap between the frames is found, the features in it are matched, and the join becomes an invisible seam inside one continuous image — a true stitch, [the process Wikipedia describes as image stitching](https://en.wikipedia.org/wiki/Image_stitching). The other kind is a collage: photos placed side by side on a canvas, frames and all, exported as a grid. If your two photos share part of the same scene, you want the first. If they are separate subjects you want displayed together, a collage maker is the honest tool for that — but it won't produce one believable picture from overlapping shots."
+      "body": "It's worth being precise, because search results use the word for two very different jobs.\n\nWhat this guide means by merging two photos is the aligned kind: the overlap between the frames is found, the features in it are matched, and the join becomes an invisible seam inside one continuous image — a true stitch, [the process Wikipedia describes as image stitching](https://en.wikipedia.org/wiki/Image_stitching).\n\nThe other kind is a collage: photos placed side by side on a canvas, frames and all, exported as a grid. If your two photos share part of the same scene, you want the first.\n\nIf they are separate subjects you want displayed together, a collage maker is the honest tool for that — but it won't produce one believable picture from overlapping shots.",
+      "image": {
+        "src": "/images/hero-panorama.png",
+        "alt": "A wide coastal panorama stitched from three overlapping photos, shown as one continuous image",
+        "caption": "Stitched in the browser from three overlapping sample photos.",
+        "credit": "Photograph: Mikhail Nilov via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-a-coastal-city-and-mountains-8323002/"
+      }
     },
     {
       "id": "back-to-the-tool",
       "title": "Merge your two photos now",
-      "body": "That's the whole method — add the pair, let the engine align and blend them, download the clean result. The tool lives on the home page, first screen, ready the moment you arrive: open it, drop in your two photos, and you'll have the merged image in front of you. If you find yourself with more than two frames — a wider view, a set of screenshots, a run of scanned pages — the fuller guide to stitching photos together covers the same process for longer sequences."
+      "body": "That's the whole method — add the pair, let the engine align and blend them, download the clean result. The tool lives on the home page, first screen, ready the moment you arrive: open it, drop in your two photos, and you'll have the merged image in front of you.\n\nIf you find yourself with more than two frames — a wider view, a set of screenshots, a run of scanned pages — the fuller guide to stitching photos together covers the same process for longer sequences."
     }
   ],
   "faq": [

@@ -24,12 +24,12 @@
     {
       "id": "what-stitching-means",
       "title": "What stitching photos together actually means",
-      "body": "Stitching is the process of taking photos that overlap — where the edge of one shows part of the same scene as the edge of the next — and aligning them on that shared content so the seams dissolve into a single image. Real alignment matches the features themselves: the horizon line stays level, buildings line up, curves continue across the join. It is worth knowing how this differs from the tools most search results offer you. A collage maker or a photo merge tool places images side by side on a canvas, edge to edge, and simply exports the combined rectangle. Nothing is aligned; each photo keeps its own exposure, angle and scale, and the seams are exactly as visible as the gaps between the frames ([image stitching](https://en.wikipedia.org/wiki/Image_stitching) is the technique a real stitcher performs). A stitcher does the harder job, and it is the one you want when the goal is one believable picture rather than a grid of pictures."
+      "body": "Stitching is the process of taking photos that overlap — where the edge of one shows part of the same scene as the edge of the next — and aligning them on that shared content so the seams dissolve into a single image.\n\nReal alignment matches the features themselves: the horizon line stays level, buildings line up, curves continue across the join. It is worth knowing how this differs from the tools most search results offer you.\n\nA collage maker or a photo merge tool places images side by side on a canvas, edge to edge, and simply exports the combined rectangle.\n\nNothing is aligned; each photo keeps its own exposure, angle and scale, and the seams are exactly as visible as the gaps between the frames ([image stitching](https://en.wikipedia.org/wiki/Image_stitching) is the technique a real stitcher performs).\n\nA stitcher does the harder job, and it is the one you want when the goal is one believable picture rather than a grid of pictures."
     },
     {
       "id": "stitch-two-photos",
       "title": "How to stitch 2 photos together, step by step",
-      "body": "Two overlapping photos are the smallest complete stitch, and the process is the same whether you are joining two frames of a wide view or starting a bigger project. Only merging exactly two frames? The [merge two photos guide](/merge-two-photos/) walks that pair-sized job end to end, with the tool's own aligned-versus-naive output shown as proof. Here is the whole job.",
+      "body": "Two overlapping photos are the smallest complete stitch, and the process is the same whether you are joining two frames of a wide view or starting a bigger project. Only merging exactly two frames?\n\nThe [merge two photos guide](/merge-two-photos/) walks that pair-sized job end to end, with the tool's own aligned-versus-naive output shown as proof. Here is the whole job.",
       "items": [
         {
           "title": "1. Add both photos",
@@ -52,17 +52,31 @@
     {
       "id": "stitch-a-panorama",
       "title": "Stitching a series of overlapping photos into one wide panorama",
-      "body": "[Panoramas](https://en.wikipedia.org/wiki/Panoramic_photography) work the same way, just with more frames: between 2 and 10 photos can be joined into one continuous wide image, each aligned on the overlap with its neighbour and then with the next. The order you feed them in matters, so drag them into the sequence the scene actually runs — left to right or right to left, whichever way you shot it. What decides whether a multi-photo stitch comes out clean is the overlap you captured. Aim for each photo to share roughly 20–30% of its frame with the next one: enough shared content for the alignment to lock onto, without so much that consecutive photos are nearly identical. Too little overlap and the tool has almost nothing to match; the seams drift or fail outright. With generous, even overlaps between every neighbouring pair, the tool handles the rest."
+      "body": "[Panoramas](https://en.wikipedia.org/wiki/Panoramic_photography) work the same way, just with more frames: between 2 and 10 photos can be joined into one continuous wide image, each aligned on the overlap with its neighbour and then with the next.\n\nThe order you feed them in matters, so drag them into the sequence the scene actually runs — left to right or right to left, whichever way you shot it. What decides whether a multi-photo stitch comes out clean is the overlap you captured.\n\nAim for each photo to share roughly 20–30% of its frame with the next one: enough shared content for the alignment to lock onto, without so much that consecutive photos are nearly identical. Too little overlap and the tool has almost nothing to match; the seams drift or fail outright.\n\nWith generous, even overlaps between every neighbouring pair, the tool handles the rest.",
+      "image": {
+        "src": "/images/hero-panorama.png",
+        "alt": "A wide coastal panorama stitched from three overlapping photos, shown as one continuous image",
+        "caption": "Stitched in the browser from three overlapping sample photos.",
+        "credit": "Photograph: Mikhail Nilov via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-a-coastal-city-and-mountains-8323002/"
+      }
     },
     {
       "id": "vertical-stitching",
       "title": "Vertical stitching: joining screenshots and scanned pages",
-      "body": "The same process works top to bottom. When you want one continuous long image out of scrolling screenshots — a long article, a chat thread, a recipe spread over several captures — or out of scanned document pages, add the pieces in reading order and the stitcher joins them on their shared edges into a single uninterrupted column. This is also how you stitch screenshots: capture each screenful with a little of the previous one showing, and the tool fuses them into one tall image. The two things to watch: keep the order right, and make sure each pair actually shares some content. A missing middle screenshot shows up immediately as a visible break, and two captures that overlap only in a sliver give the alignment very little to work with. Screenshot in sequence, then let the tool stitch them into the long image you were after."
+      "body": "The same process works top to bottom.\n\nWhen you want one continuous long image out of scrolling screenshots — a long article, a chat thread, a recipe spread over several captures — or out of scanned document pages, add the pieces in reading order and the stitcher joins them on their shared edges into a single uninterrupted column.\n\nThis is also how you stitch screenshots: capture each screenful with a little of the previous one showing, and the tool fuses them into one tall image. The two things to watch: keep the order right, and make sure each pair actually shares some content.\n\nA missing middle screenshot shows up immediately as a visible break, and two captures that overlap only in a sliver give the alignment very little to work with. Screenshot in sequence, then let the tool stitch them into the long image you were after.",
+      "image": {
+        "src": "/images/screens-long-capture.png",
+        "alt": "A hand holding a phone displaying a long scrolling web page",
+        "caption": "A long scroll capture: the tall kind of input this tool joins top to bottom.",
+        "credit": "Photograph: Honye Sanges via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-holding-smartphone-4549416/"
+      }
     },
     {
       "id": "free-and-private",
       "title": "Free, online, and your photos stay yours",
-      "body": "Every step above happens in your browser. The alignment and rendering run locally on your own device — your photos are never uploaded to a server, which means nothing leaves your machine at any point in the process. There is no sign-up to create and no watermark on what you download, and the tool is free to use. If you want the detail of what is and is not collected, the /privacy/ page spells it out. The practical upshot: you can stitch private photos — family shots, personal documents, work screenshots — with the same confidence a desktop app gave you, without installing anything."
+      "body": "Every step above happens in your browser. The alignment and rendering run locally on your own device — your photos are never uploaded to a server, which means nothing leaves your machine at any point in the process.\n\nThere is no sign-up to create and no watermark on what you download, and the tool is free to use. If you want the detail of what is and is not collected, the /privacy/ page spells it out.\n\nThe practical upshot: you can stitch private photos — family shots, personal documents, work screenshots — with the same confidence a desktop app gave you, without installing anything."
     },
     {
       "id": "shooting-tips",
