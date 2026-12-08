@@ -1,0 +1,108 @@
+{
+  "title": "Combine Two Photos in One Frame Online Free – StitchPano",
+  "description": "Put two photos into one image, side by side or stacked, free in your browser. No upload, no watermark — download your combined frame in seconds.",
+  "h1": "Combine Two Photos in One Frame Online, Free",
+  "heroText": "Combining two photos in one frame means producing a single image that holds two distinct pictures — side by side or stacked — with the spacing and borders of one finished frame. It is a diptych, not a collage: no stickers, no decorations, just two photos sharing one canvas. This page shows you how to do it in your browser in a few steps, then how to get the combined frame looking deliberate rather than accidental.",
+  "ctas": [
+    {
+      "label": "Combine your two photos now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Merge two photos: the guide for overlapping shots",
+      "href": "/merge-two-photos/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-means",
+      "title": "Two photos, one frame: what this task actually is",
+      "body": "The job is simple to state and easy to get wrong with the wrong tool: you have two separate pictures and you want one image file that contains both, arranged deliberately — next to each other, or one above the other.\n\nIt is worth drawing the line against panorama stitching, because the two tasks get searched interchangeably and they are not the same. Stitching takes photos that overlap — where each frame shows part of the same scene — and aligns them on that shared content so the seam dissolves into one continuous view. Combining two photos in one frame does none of that: your pictures stay exactly as they are, and the frame presents them together.\n\nSo the question to ask yourself before you start: do your two photos show different subjects or moments (a before and an after, two angles of a room, two portraits)? You want the frame — this page. Do they show one scene continued across both, with overlapping content? Then they need true alignment instead, and the merge two photos guide covers that job."
+    },
+    {
+      "id": "how-to-combine",
+      "title": "How to combine two photos in one frame with StitchPano",
+      "body": "The whole task is three moves, and every one of them happens in your browser — the photos are processed on your own device, nothing is uploaded to a server, there is nothing to sign up for, and the finished image downloads clean, with no watermark.",
+      "items": [
+        {
+          "title": "1. Pick your two photos",
+          "body": "Open the tool and add both photos. Different sizes are fine — neither photo gets cropped or forced to match the other before placement."
+        },
+        {
+          "title": "2. Choose the placement",
+          "body": "Side by side for pictures that read across, stacked for pictures that read down — tall images, screenshots, or pairs where width matters more than height. Pick the arrangement that suits the pair and adjust the spacing between them."
+        },
+        {
+          "title": "3. Download the combined image",
+          "body": "Preview the frame, then save it straight to your device as one file. What you preview is what you get."
+        }
+      ]
+    },
+    {
+      "id": "common-uses",
+      "title": "What people combine into one frame",
+      "body": "The two-photo frame earns its keep wherever one picture alone tells half the story.",
+      "items": [
+        {
+          "title": "Before and after",
+          "body": "A renovation, a haircut, a cleaned-up photo, a project at day one and day thirty — two frames placed side by side make the change legible at a glance."
+        },
+        {
+          "title": "Two-frame stories",
+          "body": "The wide shot and the detail, the cause and the effect, the two faces of a portrait session. A pair in one frame reads as one thought instead of two separate posts."
+        },
+        {
+          "title": "Printing two pictures as one print",
+          "body": "When you want both photos in a single physical print — one frame to hang, one card to send — combining them into one image means one file to hand to the printer."
+        },
+        {
+          "title": "Social media posts",
+          "body": "Many platforms crop multi-photo posts unpredictably; one pre-combined image shows exactly the arrangement you chose, wherever it is posted."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Tips for a combined frame that looks deliberate",
+      "body": "Placement is three clicks; what separates a tidy diptych from a slapdash one is a little care before you download.",
+      "items": [
+        {
+          "title": "Match aspect ratios and heights",
+          "body": "Two photos of similar shape sit together far better than a landscape next to a tall portrait. If your pair is mismatched, cropping them to a common aspect ratio first — or stacking instead of placing side by side — usually fixes the frame."
+        },
+        {
+          "title": "Keep spacing and borders consistent",
+          "body": "Whatever gap you leave between the photos, keep it even, and treat any border the same on both sides of the frame. Uneven margins are the single most obvious tell of a rushed combine."
+        },
+        {
+          "title": "Check the resolution before downloading",
+          "body": "The combined image is as tall or as wide as its two photos together, so the result has plenty of resolution for most uses — but if you plan to print it, preview at full size first and make sure the detail holds up at the print dimensions you have in mind."
+        }
+      ]
+    },
+    {
+      "id": "combine-yours-now",
+      "title": "Combine your two photos now",
+      "body": "You have the placement and the spacing sorted in your head — the rest takes a minute. Open the [StitchPano home tool](/) and turn your two photos into one frame, free, right in your browser.\n\nAnd if you came here with photos that actually overlap — two frames of the same view, shot in sequence — don't combine them side by side; that pair wants alignment. The [merge two photos guide](/merge-two-photos/) walks through that job instead."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it really free?",
+      "answer": "Yes — combining two photos into one frame costs nothing on StitchPano, with no sign-up standing between you and the download."
+    },
+    {
+      "question": "Do my photos leave my device?",
+      "answer": "No. Everything runs locally in your browser — your photos are never uploaded to any server, so nothing about them leaves your device at any point."
+    },
+    {
+      "question": "Which photo formats are supported?",
+      "answer": "The standard formats your camera or phone saves work fine — the same files that open in your browser open in the tool. The combined result downloads as one standard image file."
+    },
+    {
+      "question": "Does it work on mobile?",
+      "answer": "Yes. The tool runs in your mobile browser the same as on a desktop, and the combining happens on your phone itself — your photos go nowhere."
+    }
+  ]
+}

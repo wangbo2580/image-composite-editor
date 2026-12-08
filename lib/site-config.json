@@ -171,6 +171,17 @@
       "navLabel": "Photo Merger",
       "lastModified": "2026-12-07",
       "canonical": "/photo-merger/"
+    },
+    {
+      "path": "/combine-two-photos-in-one-frame/",
+      "contentKey": "combine-two-photos-in-one-frame",
+      "role": "guide",
+      "title": "Combine Two Photos in One Frame Online Free – StitchPano",
+      "description": "Put two photos into one image, side by side or stacked, free in your browser. No upload, no watermark — download your combined frame in seconds.",
+      "index": true,
+      "navLabel": "Combine Two Photos",
+      "lastModified": "2026-12-08",
+      "canonical": "/combine-two-photos-in-one-frame/"
     }
   ],
   "nav": [
@@ -185,6 +196,10 @@
     {
       "label": "Photo Merger",
       "href": "/photo-merger/"
+    },
+    {
+      "label": "Combine Two Photos",
+      "href": "/combine-two-photos-in-one-frame/"
     },
     {
       "label": "ICE alternative",
@@ -1072,6 +1087,10 @@
         {
           "label": "Photo Merger",
           "href": "/photo-merger/"
+        },
+        {
+          "label": "Combine Two Photos",
+          "href": "/combine-two-photos-in-one-frame/"
         }
       ]
     },

@@ -22,7 +22,7 @@
       "items": [
         {
           "title": "Side-by-side combining",
-          "body": "The photos are placed edge to edge on a canvas and exported as one rectangle. The edges are simply joined — there is no overlap, nothing is aligned, and each photo keeps its own exposure, angle and scale.\n\nThis is the right choice when your photos are separate subjects: a before-and-after pair, a travel grid, a set of scans of different pages. You want one file, but you still want to see each photo as itself."
+          "body": "The photos are placed edge to edge on a canvas and exported as one rectangle. The edges are simply joined — there is no overlap, nothing is aligned, and each photo keeps its own exposure, angle and scale.\n\nThis is the right choice when your photos are separate subjects: a before-and-after pair, a travel grid, a set of scans of different pages. You want one file, but you still want to see each photo as itself.\n\nOne frame holding two separate pictures, side by side or stacked, is exactly that job — the [combine two photos in one frame](/combine-two-photos-in-one-frame/) guide walks it with the same browser tool."
         },
         {
           "title": "Overlapping panorama stitching",

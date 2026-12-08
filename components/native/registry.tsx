@@ -12,6 +12,7 @@ import IceAlternativePage from "./IceAlternativePage";
 import StitchPhotosTogetherPage from "./StitchPhotosTogetherPage";
 import MergeTwoPhotosPage from "./MergeTwoPhotosPage";
 import PhotoMergerPage from "./PhotoMergerPage";
+import CombineTwoPhotosInOneFramePage from "./CombineTwoPhotosInOneFramePage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -32,5 +33,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/stitch-photos-together/": StitchPhotosTogetherPage,
   "/merge-two-photos/": MergeTwoPhotosPage,
   "/photo-merger/": PhotoMergerPage,
+  "/combine-two-photos-in-one-frame/": CombineTwoPhotosInOneFramePage,
 };
 
