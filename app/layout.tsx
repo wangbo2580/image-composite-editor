@@ -15,6 +15,11 @@ export const metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
+      {/* Self-hosted fonts: preload so font-display:optional lands the real
+          face within its first-paint window (no fallback-swap layout shift). */}
+      <link rel="preload" href="/fonts/fraunces-latin-600.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      <link rel="preload" href="/fonts/instrument-sans-latin-400.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      <link rel="preload" href="/fonts/instrument-sans-latin-600.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       {children}
       {/* The site's measurement: analytics tags and page_view, once per page. */}
       <AnalyticsTags />

@@ -57,7 +57,7 @@ export default function ContactPage({
               <h2>{write?.title}</h2>
               {write?.body ? <Paragraphs text={write.body} /> : null}
               {write?.items?.length ? (
-                <ul>
+                <ul className="habit-cards">
                   {write.items.map((item, i) => (
                     <li key={i}>
                       <strong>{item.title}</strong>

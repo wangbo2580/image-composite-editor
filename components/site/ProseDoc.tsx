@@ -9,7 +9,7 @@ import { uiStringsFor } from "../../lib/ui-strings";
 import { Paragraphs, renderInline } from "./inline";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 
-type DocSection = { id?: string; title?: string; body?: string; items?: { title?: string; body?: string }[]; image?: PageImage };
+type DocSection = { id?: string; title?: string; body?: string; items?: { title?: string; body?: string }[]; splitBody?: boolean; image?: PageImage };
 
 // A section's own figure, rendered whole ("contain" semantics: never cropped
 // into a decorative frame) — the pixels are the evidence the body copy points
@@ -51,9 +51,11 @@ function DocFigure({ image }: { image: PageImage }) {
 export default function ProseDoc({
   content,
   config,
+  proseClassName,
 }: {
   content: PageContent;
   config: SiteConfig;
+  proseClassName?: string;
 }) {
   const t = uiStringsFor(config.language).chrome;
   const sections = (content.sections ?? []) as unknown as DocSection[];
@@ -72,9 +74,15 @@ export default function ProseDoc({
       <main id="main">
         <section className="container page-hero">
           <h1>{h1}</h1>
-          {content.heroText ? (
-            <p className="lede">{renderInline(content.heroText, "hero", knownPaths)}</p>
-          ) : null}
+          {content.heroText
+            ? content.heroText
+                .split(/\n\n+/)
+                .map((part, hi) => (
+                  <p key={`hero-${hi}`} className="lede">
+                    {renderInline(part, `hero${hi}`, knownPaths)}
+                  </p>
+                ))
+            : null}
           {updatedDate ? (
             <p className="doc-meta">
               {t.lastUpdated}{" "}
@@ -82,19 +90,30 @@ export default function ProseDoc({
             </p>
           ) : null}
         </section>
-        <div className="container prose">
+        <div className={`container prose${proseClassName ? ` ${proseClassName}` : ""}`}>
           {sections.map((section, i) => (
             <section key={section.id ?? i} id={section.id}>
               {section.title ? <h2>{section.title}</h2> : null}
-              {section.body ? <Paragraphs text={section.body} knownPaths={knownPaths} /> : null}
+              {section.body ? (
+                section.splitBody ? (
+                  <div className="doc-split">
+                    <Paragraphs text={section.body} knownPaths={knownPaths} />
+                  </div>
+                ) : (
+                  <Paragraphs text={section.body} knownPaths={knownPaths} />
+                )
+              ) : null}
               {section.image ? <DocFigure image={section.image} /> : null}
+              {null}
               {section.items?.length ? (
                 <ul>
                   {section.items.map((item, j) => (
                     <li key={j}>
-                      {item.title ? <strong>{item.title} — </strong> : null}
-                      {item.body ? renderInline(item.body, `li${j}`, knownPaths) : null}
-                    </li>
+                    {item.title ? <strong>{item.title}</strong> : null}
+                    {item.body ? (
+                      <Paragraphs text={item.body} knownPaths={knownPaths} />
+                    ) : null}
+                  </li>
                   ))}
                 </ul>
               ) : null}

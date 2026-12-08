@@ -86,6 +86,18 @@ export type UiStrings = {
     seamedCaption: string;
     bandCredit: string;
     bandCreditHref: string;
+    printsAlt: string;
+    printsCaption: string;
+    printsCredit: string;
+    printsCreditHref: string;
+    captureAlt: string;
+    captureCaption: string;
+    captureCredit: string;
+    captureCreditHref: string;
+    galleryAlt: string;
+    galleryCaption: string;
+    galleryCredit: string;
+    galleryCreditHref: string;
   };
   contact: {
     formTitle: string;
@@ -186,6 +198,19 @@ const en: UiStrings = {
     bandCredit: "Photograph: Mikhail Nilov via Pexels",
     bandCreditHref:
       "https://www.pexels.com/photo/aerial-view-of-a-coastal-city-and-mountains-8323002/",
+    printsAlt: "Photographic prints overlapping each other on a dark table",
+    printsCaption: "Overlapping prints on a table: the shared edges are the overlap the stitcher reads.",
+    printsCredit: "Photograph: Samer Daboul via Pexels",
+    printsCreditHref: "https://www.pexels.com/photo/close-up-shot-of-printed-photos-1226721/",
+    captureAlt: "A hand holding a phone displaying a long scrolling web page",
+    captureCaption: "A long scroll capture: the tall kind of input this tool joins top to bottom.",
+    captureCredit: "Photograph: Honye Sanges via Pexels",
+    captureCreditHref:
+      "https://www.pexels.com/photo/close-up-shot-of-a-person-taking-photo-using-a-smartphone-5273137/",
+    galleryAlt: "A hand holding a phone showing a gallery of photos",
+    galleryCaption: "The photos stay on your phone: the stitcher reads them in this tab and sends nothing anywhere.",
+    galleryCredit: "Photograph: Plann via Pexels",
+    galleryCreditHref: "https://www.pexels.com/photo/person-holding-smartphone-4549416/",
   },
   contact: {
     formTitle: "Send a message",

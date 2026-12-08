@@ -59,6 +59,9 @@ export type PageSection = {
   title: string;
   body: string;
   items?: { title: string; body: string }[];
+  /** The section's approved body paragraphs set as a two-column split —
+   *  presentation only (CSS); the copy itself stays one `body` field. */
+  splitBody?: boolean;
   image?: PageImage;
   video?: PageVideo;
   table?: PageTable;
@@ -72,6 +75,7 @@ export type PageContent = {
   h1: string;
   heroText: string;
   ctas: PageCta[];
+  closingLine?: string;
   sections: PageSection[];
   faq?: { question: string; answer: string }[];
   /** The page's own last-updated date (ISO yyyy-mm-dd), rendered as a visible
@@ -174,13 +178,24 @@ function stripEvidenceMarkers(value: string): string {
 }
 
 function sanitizeProse(value: string): string {
-  const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
-  if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-    .map((sentence) => sentence.trim())
+  // The copy writes paragraphs as blank-line breaks; the pages render each as
+  // its own <p>. Sanitize per paragraph so the breaks survive the sentence
+  // pass — joining the whole body with " " collapsed multi-paragraph sections
+  // into single unreadable walls (162-word "Coming from ICE", 2026-12-02).
+  return String(value ?? "")
+    .split(/\n\n+/)
+    .map((paragraph) => {
+      const normalized = stripEvidenceMarkers(paragraph).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
+      if (!normalized) return "";
+      return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+        .map((sentence) => sentence.trim())
+        .filter(Boolean)
+        .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+        .join(" ")
+        .trim();
+    })
     .filter(Boolean)
-    .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-    .join(" ")
+    .join("\n\n")
     .trim();
 }
 
@@ -195,6 +210,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
     eyebrow: page.eyebrow ? sanitizeHeading(page.eyebrow) : page.eyebrow,
     h1: sanitizeHeading(page.h1),
     heroText: sanitizeProse(page.heroText),
+    closingLine: page.closingLine ? sanitizeProse(page.closingLine) : undefined,
     sections: (page.sections ?? []).map((section) => ({
       ...section,
       title: sanitizeHeading(section.title) || "Overview",

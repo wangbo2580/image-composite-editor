@@ -19,7 +19,13 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-604fb6eb-ea7-image-composite.shipsite-preview.dev"
+# The production Worker's own address until the owner connects a domain (the
+# domain rules: the site's public address is the owner's domain once it
+# serves, until then this). The preview URL here made productionHostRedirect
+# 301 the whole production site — pages and the /api/_site/events beacon
+# POST alike — onto the noindex preview, so the live event record never saw
+# task_start/task_complete/export (2026-12-06).
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-604fb6eb-ea7-image-composite.wbo861496.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
 [env.preview]
@@ -59,7 +65,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-604fb6eb-ea7-image-composite.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://shipsite-site-prj-604fb6eb-ea7-image-composite.wbo861496.workers.dev"
 SHIPSITE_ENVIRONMENT = "production"
 
 [[env.preview.d1_databases]]
