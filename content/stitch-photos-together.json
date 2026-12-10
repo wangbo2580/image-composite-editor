@@ -76,7 +76,14 @@
     {
       "id": "free-and-private",
       "title": "Free, online, and your photos stay yours",
-      "body": "Every step above happens in your browser. The alignment and rendering run locally on your own device — your photos are never uploaded to a server, which means nothing leaves your machine at any point in the process.\n\nThere is no sign-up to create and no watermark on what you download, and the tool is free to use. If you want the detail of what is and is not collected, the /privacy/ page spells it out.\n\nThe practical upshot: you can stitch private photos — family shots, personal documents, work screenshots — with the same confidence a desktop app gave you, without installing anything."
+      "body": "Every step above happens in your browser. The alignment and rendering run locally on your own device — your photos are never uploaded to a server, which means nothing leaves your machine at any point in the process.\n\nThere is no sign-up to create and no watermark on what you download, and the tool is free to use. If you want the detail of what is and is not collected, the /privacy/ page spells it out.\n\nThe practical upshot: you can stitch private photos — family shots, personal documents, work screenshots — with the same confidence a desktop app gave you, without installing anything.",
+      "image": {
+        "caption": "The photos are read and stitched in this tab — nothing is uploaded anywhere, and the saved panorama carries no watermark.",
+        "src": "/images/phone-gallery.png",
+        "alt": "A hand holding a phone showing a gallery of photos",
+        "credit": "Photograph: Plann via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-holding-smartphone-4549416/"
+      }
     },
     {
       "id": "shooting-tips",
@@ -95,7 +102,14 @@
           "title": "Capture a clear overlap in every pair",
           "body": "Before moving the camera to the next frame, make sure roughly a quarter of what you just shot is still in view. No pair of neighbours should meet only at an edge — every junction needs shared content to align on."
         }
-      ]
+      ],
+      "image": {
+        "caption": "Each frame pivots around one spot, so neighbouring shots overlap and the stitcher has shared content to align.",
+        "src": "/images/camera-vista.png",
+        "alt": "A photographer sweeping a camera across a mountain vista",
+        "credit": "Photograph: Vincent Nguyen via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/silhouette-of-photographer-in-mountain-scenery-28947201/"
+      }
     },
     {
       "id": "panorama-vs-collage",

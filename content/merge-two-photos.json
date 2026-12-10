@@ -67,7 +67,14 @@
     {
       "id": "back-to-the-tool",
       "title": "Merge your two photos now",
-      "body": "That's the whole method — add the pair, let the engine align and blend them, download the clean result. The tool lives on the home page, first screen, ready the moment you arrive: open it, drop in your two photos, and you'll have the merged image in front of you.\n\nIf you find yourself with more than two frames — a wider view, a set of screenshots, a run of scanned pages — the fuller guide to stitching photos together covers the same process for longer sequences."
+      "body": "That's the whole method — add the pair, let the engine align and blend them, download the clean result. The tool lives on the home page, first screen, ready the moment you arrive: open it, drop in your two photos, and you'll have the merged image in front of you.\n\nIf you find yourself with more than two frames — a wider view, a set of screenshots, a run of scanned pages — the fuller guide to stitching photos together covers the same process for longer sequences.",
+      "image": {
+        "caption": "The finished file comes straight out of the browser to your device — no upload, and no watermark.",
+        "src": "/images/phone-gallery.png",
+        "alt": "A hand holding a phone showing a gallery of photos",
+        "credit": "Photograph: Plann via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/person-holding-smartphone-4549416/"
+      }
     }
   ],
   "faq": [
