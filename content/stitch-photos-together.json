@@ -24,7 +24,14 @@
     {
       "id": "what-stitching-means",
       "title": "What stitching photos together actually means",
-      "body": "Stitching is the process of taking photos that overlap — where the edge of one shows part of the same scene as the edge of the next — and aligning them on that shared content so the seams dissolve into a single image.\n\nReal alignment matches the features themselves: the horizon line stays level, buildings line up, curves continue across the join. It is worth knowing how this differs from the tools most search results offer you.\n\nA collage maker or a photo merge tool places images side by side on a canvas, edge to edge, and simply exports the combined rectangle.\n\nNothing is aligned; each photo keeps its own exposure, angle and scale, and the seams are exactly as visible as the gaps between the frames ([image stitching](https://en.wikipedia.org/wiki/Image_stitching) is the technique a real stitcher performs).\n\nA stitcher does the harder job, and it is the one you want when the goal is one believable picture rather than a grid of pictures."
+      "body": "Stitching is the process of taking photos that overlap — where the edge of one shows part of the same scene as the edge of the next — and aligning them on that shared content so the seams dissolve into a single image.\n\nReal alignment matches the features themselves: the horizon line stays level, buildings line up, curves continue across the join. It is worth knowing how this differs from the tools most search results offer you.\n\nA collage maker or a photo merge tool places images side by side on a canvas, edge to edge, and simply exports the combined rectangle.\n\nNothing is aligned; each photo keeps its own exposure, angle and scale, and the seams are exactly as visible as the gaps between the frames ([image stitching](https://en.wikipedia.org/wiki/Image_stitching) is the technique a real stitcher performs).\n\nA stitcher does the harder job, and it is the one you want when the goal is one believable picture rather than a grid of pictures.",
+      "image": {
+        "src": "/images/overlap-prints.png",
+        "alt": "Two printed photos lying on a table so their edges overlap, the second showing part of the same scene as the first",
+        "caption": "Two frames sharing part of the same scene: that shared strip is exactly what the stitcher aligns on — and what a collage maker simply leaves as a visible edge.",
+        "credit": "Photograph: Samer Daboul via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/close-up-shot-of-printed-photos-1226721/"
+      }
     },
     {
       "id": "stitch-two-photos",
@@ -115,6 +122,13 @@
       "id": "panorama-vs-collage",
       "title": "Stitcher or collage maker: choosing before you start",
       "body": "It is worth deciding which kind of tool you need before you upload anything, because they solve different problems and it is easy to land on the wrong one. The tell is in what you want out.\n\nIf the photos should read as one scene — a wide view continued across frames, a long page continued down captures — you want a stitcher: it aligns the overlaps so the joins disappear.\n\nIf the photos are separate subjects and you want them arranged together — a travel grid, a before-and-after — you want a collage maker: it lays images side by side and the frames stay visible by design.\n\nA quick self-check before you start: hold two neighbouring photos up to each other. If the overlapping edge shows the same content from slightly different angles, stitch. If they share nothing, collage.\n\nOnce you know which job you have, the rest is just the steps above — and if it is a stitch you are after, you can start at the tool on our home page.",
+      "image": {
+        "src": "/images/merge-two-photos/aligned-vs-stacked.jpg",
+        "alt": "The same overlapping pair merged two ways: naive stacking above with the scene repeated around the join, real alignment below with the seam dissolved",
+        "caption": "The stitcher's job and the collage maker's, side by side: naive stacking above (scene repeated, lines jumping at the join), real alignment below (one continuous photograph).",
+        "credit": "Source photo: Mikhail Nilov via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-a-coastal-city-and-mountains-8323002/"
+      },
       "splitBody": true
     }
   ],
