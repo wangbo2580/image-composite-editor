@@ -37,6 +37,13 @@
       "id": "stitch-two-photos",
       "title": "How to stitch 2 photos together, step by step",
       "body": "Two overlapping photos are the smallest complete stitch, and the process is the same whether you are joining two frames of a wide view or starting a bigger project. Only merging exactly two frames?\n\nThe [merge two photos guide](/merge-two-photos/) walks that pair-sized job end to end, with the tool's own aligned-versus-naive output shown as proof. Here is the whole job.",
+      "image": {
+        "src": "/images/merge-two-photos/aligned-vs-stacked.jpg",
+        "alt": "The same overlapping pair merged two ways. Top: the naive merge — both frames placed edge to edge with no alignment, so the shared scene appears twice around the join. Bottom: the aligned merge — the overlap is matched on its features and blended, the duplicated region is gone, and the horizon runs on through the seam.",
+        "caption": "The proof the guide points at: StitchPano's own output on the same two frames — the naive side-by-side merge above, real feature alignment and blending below.",
+        "credit": "Source photo: Mikhail Nilov via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-a-coastal-city-and-mountains-8323002/"
+      },
       "items": [
         {
           "title": "1. Add both photos",
